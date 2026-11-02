@@ -1,16 +1,28 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   async headers() {
     const base = [
       { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     ];
+    // No third-party scripts/analytics/external images on this site (self-hosted
+    // only, JSON-LD is data not executable script) — safe to keep this tight.
+    const siteCsp =
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
+      "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; " +
+      "base-uri 'self'; form-action 'self'; frame-ancestors 'self';";
     return [
       {
-        // Everything except the embeddable widgets keeps the frame lock.
+        // Everything except the embeddable widgets keeps the frame lock + full CSP.
         source: "/((?!embed/).*)",
-        headers: [...base, { key: "X-Frame-Options", value: "SAMEORIGIN" }],
+        headers: [
+          ...base,
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: siteCsp },
+        ],
       },
       {
         // The /embed/* widgets are meant to be iframed on third-party sites,

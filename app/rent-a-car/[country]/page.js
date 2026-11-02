@@ -13,7 +13,9 @@ export async function generateMetadata({ params }) {
   const c = getCountry(slug);
   if (!c) return {};
   return {
-    title: c.metaTitle,
+    // `absolute` skips the root layout's "%s | CarPriceRadar" template — see
+    // the same fix on the airport page template.
+    title: { absolute: c.metaTitle },
     description: c.metaDescription,
     alternates: { canonical: `/rent-a-car/${c.slug}` },
     openGraph: { title: `${c.metaTitle} | ${SITE.name}`, type: "article" },

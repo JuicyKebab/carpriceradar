@@ -27,7 +27,10 @@ export async function generateMetadata({ params }) {
   const short = `${a.city} Airport (${a.iata}) car rental & return`;
   const title = long.length <= 60 ? long : short.length <= 60 ? short : `${a.city} (${a.iata}) car rental & return`;
   return {
-    title,
+    // `absolute` skips the root layout's "%s | CarPriceRadar" template, so the
+    // <title> Google sees is exactly this (already tuned to <=60 chars) rather
+    // than that plus the brand suffix, left to Google's truncation to drop.
+    title: { absolute: title },
     description: `Car rental at ${a.name} (${a.iata}): compare supplier rates, find the rental car center, and see how pickup, return and fees work.`,
     alternates: { canonical: `/car-rental/${a.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
@@ -114,14 +117,6 @@ export default async function AirportPage({ params }) {
           { "@type": "ListItem", position: 2, name: "Airports", item: `${SITE.domain}/car-rental` },
           { "@type": "ListItem", position: 3, name: `${a.city} (${a.iata})`, item: `${SITE.domain}/car-rental/${a.slug}` },
         ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
       },
       // Only claim an offer when we have real price data — never fabricate.
       ...(latest
