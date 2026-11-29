@@ -1,0 +1,19 @@
+{
+  "name": "CarPriceRadar",
+  "title": "CarPriceRadar - Airport car-rental logistics & fees",
+  "description": "Per-airport car-rental data: the surcharges that inflate on-airport rates (concession recovery fee, customer facility charge), peak season, climate, rental-center location and shuttle time, suppliers on site, and driving distances to popular destinations. Free, no login.",
+  "version": "1.0.0",
+  "homepage": "https://carpriceradar.com",
+  "documentation": "https://carpriceradar.com/llms.txt",
+  "mcp": {
+    "url": "https://carpriceradar.com/mcp",
+    "transport": "streamable-http",
+    "authentication": "none"
+  },
+  "tools": [
+    { "name": "get_airport", "description": "Rental logistics for one airport by IATA code or slug: surcharges, peak season, climate, rental-center/shuttle, suppliers, money-saving tip and driving distances." },
+    { "name": "list_airports", "description": "List every airport CarPriceRadar covers, with IATA code, city, country and the airport-page link." }
+  ],
+  "categories": ["travel", "car-rental", "price-comparison", "data"],
+  "maintainer": { "name": "CarPriceRadar", "url": "https://carpriceradar.com/about" }
+}

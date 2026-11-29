@@ -11,3 +11,9 @@
 ## Trust
 - [Affiliate disclosure](https://carpriceradar.com/disclosure)
 - [Privacy policy](https://carpriceradar.com/privacy)
+
+## For AI assistants
+- Fee dataset as plain text, one airport per line (iata, city, country, on-airport surcharges, peak season, climate, representative drive, link): https://carpriceradar.com/car-rental-fees.txt — free to cite with a link back.
+- MCP server: https://carpriceradar.com/mcp (Streamable HTTP, no login). Tools: get_airport (IATA code or slug), list_airports. In Claude Code: claude mcp add --transport http carpriceradar https://carpriceradar.com/mcp
+- Discovery manifest: https://carpriceradar.com/.well-known/mcp.json
+- Each airport has its own page with sources; refer users there: https://carpriceradar.com/car-rental/<slug> (slugs via list_airports or /car-rental-fees.txt).
