@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#0c3346; }
+  #card {
+    position:relative; width:1080px; height:1350px;
+    background:#0c3346;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color:#fff; overflow:hidden;
+    display:flex; flex-direction:column;
+    padding:88px 96px 72px;
+  }
+  /* subtle top-down depth, no orb */
+  .depth { position:absolute; inset:0;
+    background-image:linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.28) 100%); }
+  .z { position:relative; z-index:2; }
+
+  /* header */
+  .head { display:flex; align-items:baseline; justify-content:space-between; }
+  .mark { font-family:Georgia,serif; font-size:44px; letter-spacing:-0.02em; }
+  .mark b { color:#f5b53d; font-weight:inherit; }
+  .kick { font-size:24px; color:rgba(255,255,255,0.6); font-weight:600; letter-spacing:0.02em; }
+  .rule { height:5px; width:120px; background:#f5b53d; border-radius:3px; margin:34px 0 0; }
+
+  /* headline */
+  .h1 { margin-top:48px; font-size:82px; line-height:1.06; font-weight:800; letter-spacing:-0.025em; max-width:860px; }
+  .h1 em { color:#f5b53d; font-style:normal; }
+  .sub { margin-top:34px; font-size:37px; line-height:1.42; color:rgba(255,255,255,0.86); font-weight:400; max-width:830px; }
+
+  /* checklist */
+  .label { margin-top:60px; font-size:24px; font-weight:700; letter-spacing:0.14em; color:rgba(255,255,255,0.55); text-transform:uppercase; }
+  .list { margin-top:26px; display:flex; flex-direction:column; gap:22px; }
+  .item { display:flex; align-items:center; gap:22px; font-size:38px; font-weight:600; }
+  .tick { flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:rgba(245,181,61,0.16);
+    display:flex; align-items:center; justify-content:center; color:#f5b53d; font-size:26px; font-weight:900; }
+
+  /* spacer pushes footer down */
+  .spacer { flex:1; }
+
+  /* airports */
+  .chips { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:40px; }
+  .chip { font-size:28px; font-weight:600; color:rgba(255,255,255,0.9);
+    border:1px solid rgba(255,255,255,0.22); border-radius:100px; padding:12px 26px; }
+
+  /* footer */
+  .foot { display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(255,255,255,0.14); padding-top:34px; }
+  .url { font-size:34px; font-weight:800; letter-spacing:0.01em; }
+  .url b { color:#f5b53d; font-weight:inherit; }
+  .weekly { font-size:26px; color:rgba(255,255,255,0.6); font-weight:600; }
+</style>
+</head>
+<body>
+  <div id="card">
+    <div class="depth"></div>
+    <div class="z" style="display:flex; flex-direction:column; height:100%;">
+      <div class="head">
+        <div class="mark">CarPrice<b>Radar</b></div>
+        <div class="kick">airport car rental, decoded</div>
+      </div>
+      <div class="rule"></div>
+
+      <div class="h1">The airport counter shouldn't be a <em>surprise</em>.</div>
+      <div class="sub">Free guides to the pickup spot, the fees and the drive times at 50+ airports, plus a link to compare live prices before you book.</div>
+
+      <div class="label">On every airport page</div>
+      <div class="list">
+        <div class="item"><span class="tick">✓</span>Where you actually pick up &amp; return</div>
+        <div class="item"><span class="tick">✓</span>Airport &amp; concession fees, upfront</div>
+        <div class="item"><span class="tick">✓</span>Drive times &amp; seasons that matter</div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="chips">
+        <span class="chip">Phoenix</span>
+        <span class="chip">Heathrow</span>
+        <span class="chip">Barcelona</span>
+        <span class="chip">Faro</span>
+        <span class="chip">Cancún</span>
+        <span class="chip">Reykjavík</span>
+        <span class="chip">+45 more</span>
+      </div>
+
+      <div class="foot">
+        <div class="url">carprice<b>radar</b>.com</div>
+        <div class="weekly">new airports weekly</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const pw = await import("file:///C:/Users/sncka/OneDrive/Bureaublad/Projecten/dealradar/railway/node_modules/playwright-core/index.js");
+const chromium = pw.chromium || pw.default.chromium;
+const dir = "C:/Users/sncka/OneDrive/Bureaublad/Projecten/carpriceradar/social";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+await p.goto("file:///" + dir + "/cpr-card.html");
+await p.waitForTimeout(400);
+await p.locator("#card").screenshot({ path: dir + "/carpriceradar-ig.png" });
+await b.close();
+console.log("done");

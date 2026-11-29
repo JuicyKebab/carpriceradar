@@ -1,0 +1,214 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --surface-2: #f1f3f7; --border: #e3e7ee;
+    --ink: #141a24; --soft: #5a6472; --faint: #80899a;
+    --brand: #0b5cff; --brand-ink: #063aa8; --accent: #ff6b3d; --good: #0f9d58;
+    --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); position: relative; -webkit-font-smoothing: antialiased; }
+  .stage { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 96px; opacity: 0; will-change: opacity, transform; }
+  .wrap { width: 100%; max-width: 888px; }
+
+  .eyebrow { font-weight: 700; color: var(--brand); font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; }
+  h1 { font-size: 92px; line-height: 1.03; letter-spacing: -0.03em; font-weight: 800; }
+  .lead { font-size: 40px; line-height: 1.32; color: var(--soft); font-weight: 450; }
+  .big { font-size: 112px; line-height: 1.0; letter-spacing: -0.035em; font-weight: 850; }
+
+  /* logo */
+  .logo { display: inline-flex; align-items: center; gap: 20px; font-weight: 850; font-size: 60px; letter-spacing: -0.03em; color: var(--ink); }
+  .logo .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 20%, transparent); }
+
+  /* alert chip */
+  .alert { display: inline-flex; flex-direction: column; gap: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 2px solid color-mix(in srgb, var(--accent) 42%, var(--border)); border-radius: 22px; padding: 30px 38px; box-shadow: 0 18px 44px rgba(255,107,61,0.14); }
+  .alert .lab { font-size: 26px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+  .alert .fee { font-size: 46px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 16px; }
+  .alert .fee b { color: var(--accent); }
+
+  /* airport tiles */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 30px 26px; box-shadow: 0 1px 2px rgba(20,26,36,.04), 0 10px 26px rgba(20,26,36,.05); }
+  .tile .iata { font-weight: 850; font-size: 56px; letter-spacing: -0.01em; }
+  .tile .city { font-weight: 650; font-size: 30px; color: var(--ink); margin-top: 2px; }
+  .tile .country { font-size: 24px; color: var(--faint); }
+  .tile.pick { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent), 0 18px 40px rgba(11,92,255,.18); }
+
+  /* briefing rows */
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 26px; padding: 44px 48px; box-shadow: 0 2px 4px rgba(20,26,36,.05), 0 24px 60px rgba(20,26,36,.09); }
+  .ptitle { display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
+  .ptitle .iata2 { color: var(--brand); }
+  .row { display: flex; gap: 22px; align-items: flex-start; padding: 26px 0; border-top: 1.5px solid var(--border); }
+  .row:first-of-type { border-top: 0; }
+  .row .k { flex: 0 0 300px; font-weight: 750; font-size: 32px; color: var(--ink); }
+  .row .v { font-size: 32px; color: var(--soft); line-height: 1.28; }
+  .row.warn .k { color: var(--accent); }
+  .icon { width: 44px; height: 44px; flex: none; }
+
+  /* supplier compare */
+  .srow { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 24px 32px; font-size: 36px; font-weight: 700; }
+  .srow .nm { color: var(--ink); }
+  .srow .pr { color: var(--soft); font-weight: 650; }
+  .btn { display: inline-flex; align-items: center; gap: 16px; background: var(--brand); color: #fff; font-weight: 750; font-size: 40px; padding: 30px 46px; border-radius: 999px; box-shadow: 0 16px 40px rgba(11,92,255,.32); }
+  .btn .arr { font-size: 36px; }
+
+  .nolist { display: flex; flex-direction: column; gap: 26px; }
+  .nol { display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; color: var(--ink); }
+  .nol .x { width: 54px; height: 54px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; flex: none; }
+
+  .center { text-align: center; }
+  .url { font-size: 42px; font-weight: 750; color: var(--brand); letter-spacing: -0.01em; }
+  .sub { font-size: 36px; color: var(--soft); font-weight: 500; }
+  .stack { display: flex; flex-direction: column; gap: 30px; }
+  .gap56 { gap: 56px; } .gap40 { gap: 40px; } .gap28 { gap: 28px; }
+</style>
+
+<div class="stage">
+  <!-- S1 HOOK -->
+  <section class="scene" id="s1">
+    <div class="wrap stack gap56">
+      <div class="big" id="s1a">You land.<br>You rent a car.</div>
+      <div id="s1b" class="stack gap28">
+        <div class="lead" style="font-weight:600;color:var(--ink)">Then the counter adds fees you never saw coming.</div>
+        <div class="alert" id="s1chip">
+          <span class="lab">At the airport counter</span>
+          <span class="fee"><b>+11.11%</b> concession recovery fee</span>
+          <span class="fee" style="font-size:38px;color:var(--soft)">plus a facility charge per day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 REVEAL -->
+  <section class="scene" id="s2">
+    <div class="wrap center stack gap40">
+      <div class="logo" id="s2logo" style="margin:0 auto"><span class="dot"></span>CarPriceRadar</div>
+      <div class="eyebrow">Independent airport car-rental price checker</div>
+      <h1 id="s2h">Compare airport car rental prices.<br>Know exactly where to go when you land.</h1>
+    </div>
+  </section>
+
+  <!-- S3 PRODUCT: pick + briefing -->
+  <section class="scene" id="s3">
+    <div class="wrap stack gap40">
+      <div class="eyebrow" style="color:var(--soft)">Pick your airport</div>
+      <div class="grid" id="s3grid">
+        <div class="tile" data-i="0"><div class="iata">LAX</div><div class="city">Los Angeles</div><div class="country">United States</div></div>
+        <div class="tile" data-i="1"><div class="iata">LHR</div><div class="city">London</div><div class="country">United Kingdom</div></div>
+        <div class="tile" data-i="2"><div class="iata">FAO</div><div class="city">Faro</div><div class="country">Portugal</div></div>
+        <div class="tile" data-i="3"><div class="iata">PHX</div><div class="city">Phoenix</div><div class="country">United States</div></div>
+        <div class="tile" data-i="4"><div class="iata">BCN</div><div class="city">Barcelona</div><div class="country">Spain</div></div>
+        <div class="tile" data-i="5"><div class="iata">CUN</div><div class="city">Cancun</div><div class="country">Mexico</div></div>
+      </div>
+      <div class="card" id="s3brief">
+        <div class="ptitle"><span class="iata2">PHX</span> pickup briefing</div>
+        <div class="row" data-r="0"><div class="k">Rental center</div><div class="v">Five-story facility connected to Terminal 2</div></div>
+        <div class="row" data-r="1"><div class="k">Suppliers</div><div class="v">Alamo, Avis, Enterprise, Hertz, Sixt and more</div></div>
+        <div class="row warn" data-r="2"><div class="k">Watch for</div><div class="v">$6/day facility charge + 11.11% concession fee</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 NO TRICKS / compare -->
+  <section class="scene" id="s4">
+    <div class="wrap stack gap40">
+      <h1 style="font-size:72px">No countdown tricks.</h1>
+      <div class="nolist" id="s4list">
+        <div class="nol" data-n="0"><span class="x">&times;</span>No fake &ldquo;1 seat left&rdquo; timers</div>
+        <div class="nol" data-n="1"><span class="x">&times;</span>No inflated strike-through prices</div>
+      </div>
+      <div class="stack gap28" id="s4yes">
+        <div class="lead" style="color:var(--ink);font-weight:650">Just current rates across suppliers, for your dates.</div>
+        <div class="btn" style="align-self:flex-start">Compare on DiscoverCars <span class="arr">&rarr;</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 HONEST -->
+  <section class="scene" id="s5">
+    <div class="wrap center stack gap40">
+      <h1 id="s5h" style="font-size:78px">We don&rsquo;t sell the rental.</h1>
+      <div class="lead" id="s5p" style="font-size:44px">We compare suppliers, show you the pickup, then send you to DiscoverCars to lock the rate. Same price for you.</div>
+    </div>
+  </section>
+
+  <!-- S6 CTA -->
+  <section class="scene" id="s6">
+    <div class="wrap center stack gap40">
+      <div class="logo" id="s6logo" style="margin:0 auto;font-size:76px"><span class="dot" style="width:42px;height:42px"></span>CarPriceRadar</div>
+      <div class="big" id="s6h" style="font-size:72px">Prices + pickup,<br>for your airport.</div>
+      <div class="url" id="s6url" style="font-size:52px">carpriceradar.com</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const easeOut = x=>1-Math.pow(1-x,3);
+  const easeIO = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  // fade-in/out envelope for a scene window
+  function sceneEnv(t, start, end, fin=0.45, fout=0.4){
+    if(t<start-0.02||t>end+0.02) return 0;
+    const i = clamp((t-start)/fin);
+    const o = clamp((end-t)/fout);
+    return Math.min(easeIO(i), easeIO(o));
+  }
+  // rise helper: returns {o, y}
+  function rise(local, delay, dur=0.5, dist=38){
+    const p = easeOut(clamp((local-delay)/dur));
+    return { o:p, y:(1-p)*dist };
+  }
+  const S = {
+    s1:[0.0,3.25], s2:[3.25,6.7], s3:[6.7,11.1], s4:[11.1,14.3], s5:[14.3,16.5], s6:[16.5,19.0]
+  };
+  function set(el,o,y=0,s=1){ el.style.opacity=o; el.style.transform=`translateY(${y}px) scale(${s})`; }
+
+  window.seek = function(t){
+    for(const id in S){ document.getElementById(id).style.opacity = sceneEnv(t, S[id][0], S[id][1]); }
+
+    // S1
+    { const l=t-S.s1[0];
+      const a=rise(l,0.05,0.55,44); set(document.getElementById('s1a'),a.o,a.y);
+      const b=rise(l,0.95,0.5,34); set(document.getElementById('s1b'),b.o,b.y);
+      const c=rise(l,1.5,0.55,30); const chip=document.getElementById('s1chip');
+      chip.style.opacity=c.o; chip.style.transform=`translateY(${c.y}px) scale(${0.96+0.04*c.o})`;
+    }
+    // S2
+    { const l=t-S.s2[0];
+      const lg=rise(l,0.05,0.55,0); set(document.getElementById('s2logo'),lg.o, (1-lg.o)*-24);
+      const h=rise(l,0.55,0.6,40); set(document.getElementById('s2h'),h.o,h.y);
+    }
+    // S3
+    { const l=t-S.s3[0];
+      const tiles=document.querySelectorAll('#s3grid .tile');
+      tiles.forEach((el,i)=>{ const r=rise(l,0.15+i*0.07,0.45,30); el.style.opacity=r.o; el.style.transform=`translateY(${r.y}px)`;
+        el.classList.toggle('pick', i===3 && l>1.5); });
+      // briefing slides up after grid, rows stagger
+      const brief=document.getElementById('s3brief'); const bp=rise(l,1.75,0.5,50);
+      brief.style.opacity=bp.o; brief.style.transform=`translateY(${bp.y}px)`;
+      const rows=brief.querySelectorAll('.row');
+      rows.forEach((el,i)=>{ const r=rise(l,2.3+i*0.42,0.4,22); el.style.opacity=r.o; el.style.transform=`translateY(${r.y}px)`; });
+    }
+    // S4
+    { const l=t-S.s4[0];
+      const h=rise(l,0.05,0.5,30); set(document.querySelector('#s4 h1'),h.o,h.y);
+      document.querySelectorAll('#s4list .nol').forEach((el,i)=>{ const r=rise(l,0.5+i*0.4,0.4,24); el.style.opacity=r.o; el.style.transform=`translateY(${r.y}px)`; });
+      const y=rise(l,1.65,0.5,30); set(document.getElementById('s4yes'),y.o,y.y);
+    }
+    // S5
+    { const l=t-S.s5[0];
+      const h=rise(l,0.05,0.5,28); set(document.getElementById('s5h'),h.o,h.y);
+      const p=rise(l,0.5,0.55,28); set(document.getElementById('s5p'),p.o,p.y);
+    }
+    // S6
+    { const l=t-S.s6[0];
+      const lg=rise(l,0.1,0.55,0); set(document.getElementById('s6logo'),lg.o,(1-lg.o)*22,0.96+0.04*lg.o);
+      const h=rise(l,0.55,0.55,30); set(document.getElementById('s6h'),h.o,h.y);
+      const u=rise(l,1.05,0.5,22); set(document.getElementById('s6url'),u.o,u.y);
+    }
+  };
+  window.seek(0);
+</script>
