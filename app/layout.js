@@ -70,7 +70,7 @@ function Footer() {
             <a href="https://www.instagram.com/carpriceradar/" target="_blank" rel="me noopener">Instagram</a>
             <a href="https://www.facebook.com/profile.php?id=61595340780773" target="_blank" rel="me noopener">Facebook</a>
             <br />
-            <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">MCP server</a>
+            <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
           </p>
           <p className="faint">© {"2026"} {SITE.name}</p>
         </div>
