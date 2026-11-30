@@ -4,6 +4,7 @@ import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySym
 import PriceAlertForm from "@/app/components/PriceAlertForm";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
+import { buildFeeTable } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
 import { metroKey, isCityReady } from "@/lib/cities";
@@ -35,55 +36,6 @@ function heroLead(a) {
     `Pick up at ${a.city} (${a.iata}) without the surprises: compare supplier rates for your dates, and read the rental-center and toll detail before you go.`,
   ];
   return variants[slugHash(a.slug) % variants.length];
-}
-
-// Build the quantified fee table + worked example from the structured, source-
-// transcribed AIRPORT_FEES. Returns null when no clean numbers exist for the
-// airport so the whole section is omitted (never fabricated). `sym` is the
-// airport's currency symbol.
-function buildFeeTable(fees, sym) {
-  if (!fees) return null;
-  const rows = [];
-  if (typeof fees.concessionPct === "number") {
-    rows.push({ k: "Airport concession recovery fee", v: `${fees.concessionPct}% of the base rate` });
-  }
-  if (fees.cfcNone) {
-    rows.push({ k: "Customer facility charge", v: "None — this airport publishes no facility charge" });
-  } else if (typeof fees.cfcPerDay === "number") {
-    rows.push({
-      k: "Customer facility charge",
-      v: `${sym}${fees.cfcPerDay.toFixed(2)} per rental day${fees.cfcCapDays ? ` (capped at ${fees.cfcCapDays} days)` : ""}`,
-    });
-  } else if (typeof fees.cfcPerContract === "number") {
-    rows.push({ k: "Customer facility charge", v: `${sym}${fees.cfcPerContract.toFixed(2)} per rental (a flat charge, not per day)` });
-  }
-  if (typeof fees.vatPct === "number") {
-    rows.push({ k: "VAT (already in the quoted rate)", v: `${fees.vatPct}%` });
-  }
-  if (fees.taxNote) {
-    rows.push({ k: "Other taxes & charges", v: fees.taxNote });
-  }
-
-  // Worked example: honest arithmetic on the real rates, only naming the
-  // components that actually exist. Only for the US-style concession/CFC model
-  // (VAT is already inside the EU quote, so there is nothing to add on top).
-  let example = null;
-  const hasConcession = typeof fees.concessionPct === "number";
-  const hasCfcDay = typeof fees.cfcPerDay === "number";
-  if (typeof fees.vatPct !== "number" && (hasConcession || hasCfcDay)) {
-    const base = 50;
-    const concessionAmt = hasConcession ? (base * fees.concessionPct) / 100 : 0;
-    const cfcAmt = hasCfcDay ? fees.cfcPerDay : 0;
-    const total = base + concessionAmt + cfcAmt;
-    const parts = [];
-    if (hasConcession) parts.push(`the ${fees.concessionPct}% concession recovery fee (${sym}${concessionAmt.toFixed(2)})`);
-    if (hasCfcDay) parts.push(`the ${sym}${cfcAmt.toFixed(2)}/day facility charge`);
-    const joined = parts.length === 2 ? `${parts[0]} and ${parts[1]}` : parts[0];
-    const verb = parts.length === 2 ? "are" : "is";
-    example = `A ${sym}${base}/day base rate becomes about ${sym}${Math.round(total)}/day once ${joined} ${verb} added — before state and local tax, which stacks on top.`;
-  }
-
-  return rows.length ? { rows, example } : null;
 }
 
 export function generateStaticParams() {

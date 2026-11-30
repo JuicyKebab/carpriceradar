@@ -1,0 +1,241 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { READY_AIRPORTS, currencySymbol } from "@/lib/airports";
+import { AIRPORT_FEES } from "@/lib/airportDetails";
+import { perDayFeeBite } from "@/lib/feeTable";
+
+// Every ready airport that has a structured fee entry. We only ever read the
+// transcribed AIRPORT_FEES numbers — no prose is parsed and nothing is averaged
+// or guessed. An airport with no fee entry simply never appears.
+const COVERED = READY_AIRPORTS.map((a) => ({ a, f: AIRPORT_FEES[a.slug] })).filter((r) => r.f);
+
+// US-style model: a per-day customer facility charge and/or a concession fee
+// charged as a % of the base rate. These are the airports where the add-on is a
+// recurring daily bite, so they can be ranked honestly on one number: what a
+// $50/day base rate gains per day once the documented fees are applied.
+const BASE = 50;
+const RANKED = COVERED
+  .map((r) => ({ ...r, bite: perDayFeeBite(r.f, BASE) }))
+  .filter((r) => r.bite != null)
+  .sort((x, y) => y.bite - x.bite);
+
+// The notable zero: airports that explicitly publish NO customer facility charge.
+const NO_CFC = COVERED.filter((r) => r.f.cfcNone);
+
+// EU/UK/other markets quote VAT-inclusive, with a real but unpublished location
+// surcharge — there is no single add-on figure to rank them on, so they are
+// listed, not ranked. (We never invent the surcharge number.)
+const VAT_ONLY = COVERED.filter((r) => typeof r.f.vatPct === "number");
+
+const top = RANKED[0];
+const topSym = top ? currencySymbol(top.a.currency) : "$";
+
+export const metadata = {
+  title: "Airport car rental fee index 2026: where fees cost you most",
+  description:
+    "We documented the real on-airport car-rental fees — concession recovery fees and customer facility charges — at every airport we cover, and ranked them. Here is where the fees sting most, and where they barely register.",
+  alternates: { canonical: "/car-rental-fee-index" },
+  openGraph: { title: `Airport car rental fee index 2026 | ${SITE.name}`, type: "article" },
+};
+
+const datasetJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Airport car rental fee index",
+  description:
+    "Documented on-airport car-rental fees (airport concession recovery fee and customer facility charge) at airports covered by CarPriceRadar, ranked by the per-day fee bite on a $50/day base rate.",
+  creator: { "@type": "Organization", name: SITE.name, url: SITE.domain },
+  url: `${SITE.domain}/car-rental-fee-index`,
+  keywords: [
+    "airport car rental fee index",
+    "customer facility charge",
+    "airport concession recovery fee",
+    "car rental surcharges",
+    "car hire fees by airport",
+  ],
+  isAccessibleForFree: true,
+  variableMeasured: [
+    "airport concession recovery fee (%)",
+    "customer facility charge ($/day)",
+    "per-day fee bite on a $50/day base rate",
+  ],
+};
+
+function pct(f) {
+  return typeof f.concessionPct === "number" ? `${f.concessionPct}%` : "—";
+}
+function cfc(f, sym) {
+  if (typeof f.cfcPerDay === "number") {
+    return `${sym}${f.cfcPerDay.toFixed(2)}/day${f.cfcCapDays ? ` (cap ${f.cfcCapDays}d)` : ""}`;
+  }
+  if (typeof f.cfcPerContract === "number") return `${sym}${f.cfcPerContract.toFixed(2)}/rental`;
+  if (f.cfcNone) return "none";
+  return "—";
+}
+
+export default function FeeIndex() {
+  return (
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd).replace(/</g, "\\u003c") }} />
+
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb">
+          <Link href="/">Home</Link> › <Link href="/car-rental-fees">Airport fees</Link> › <span aria-current="page">Fee index</span>
+        </nav>
+      </div>
+
+      <section className="hero" style={{ paddingTop: 8, paddingBottom: 20 }}>
+        <div className="wrap">
+          <p className="eyebrow">Data story</p>
+          <h1>Airport car rental fee index 2026: where fees cost you most</h1>
+          <p className="lead">
+            The rate a booking site quotes you is rarely the rate you pay. On-airport rentals pile on an airport
+            concession recovery fee and a customer facility charge before any tax. We pulled the published fees at{" "}
+            {COVERED.length} airports, transcribed the real numbers, and ranked the {RANKED.length} with a recurring
+            daily charge. Here is where the fees sting most — and where they barely register.
+          </p>
+          {SITE.author.name && (
+            <p className="faint" style={{ marginTop: 10 }}>
+              Compiled by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the rental
+              suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}. Free to
+              cite with a link back.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginBottom: 28 }}>
+            <Stat n={`${COVERED.length}`} label="airports with documented fees" />
+            <Stat n={`${RANKED.length}`} label="ranked on a daily fee bite" />
+            {top && <Stat n={`+${topSym}${top.bite.toFixed(2)}`} label={`steepest daily bite: ${top.a.city} (${top.a.iata})`} />}
+            <Stat n={`${NO_CFC.length}`} label="charge no facility fee at all" />
+          </div>
+
+          <p className="muted" style={{ maxWidth: 680 }}>
+            The ranking column is honest arithmetic, not a headline grab: for each airport we take a {topSym}
+            {BASE}/day base rate and add the documented concession fee (charged as a percentage of the base) plus the
+            per-day facility charge. That is the extra you pay <em>per day</em>, before state and local tax stacks on
+            top. Airports whose concession fee is only published as a range are left out of that column rather than
+            averaged — you&apos;ll see a dash.
+          </p>
+        </div>
+      </section>
+
+      {/* The ranked table — the link-bait centrepiece */}
+      <section style={{ paddingTop: 8 }}>
+        <div className="wrap">
+          <div className="section-head"><h2>Ranked: the per-day fee bite on a {topSym}{BASE}/day rental</h2></div>
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
+              <thead>
+                <tr style={{ textAlign: "left", borderBottom: "2px solid #e5e7eb" }}>
+                  <th style={th}>#</th>
+                  <th style={th}>Airport</th>
+                  <th style={th}>Concession fee</th>
+                  <th style={th}>Facility charge</th>
+                  <th style={{ ...th, whiteSpace: "nowrap" }}>Added per day*</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RANKED.map((r, i) => {
+                  const sym = currencySymbol(r.a.currency);
+                  return (
+                    <tr key={r.a.slug} style={{ borderBottom: "1px solid #f0f0f0", verticalAlign: "top" }}>
+                      <td style={{ ...td, fontWeight: 700, color: "#6b7280" }}>{i + 1}</td>
+                      <td style={td}>
+                        <Link href={`/car-rental-fees/${r.a.slug}`}>{r.a.city} ({r.a.iata})</Link>
+                      </td>
+                      <td style={td}>{pct(r.f)}</td>
+                      <td style={{ ...td, whiteSpace: "nowrap" }}>{cfc(r.f, sym)}</td>
+                      <td style={{ ...td, whiteSpace: "nowrap", fontWeight: 700 }}>+{sym}{r.bite.toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="faint" style={{ marginTop: 14, maxWidth: 680 }}>
+            *Added per day on a {topSym}{BASE}/day base rate: the documented concession fee ({topSym}
+            {BASE} × the percentage) plus the per-day facility charge, before state and local tax. A flat
+            per-rental facility charge (for example San Francisco&apos;s) is shown in the facility column but not in
+            the per-day total, because it is billed once rather than daily.
+          </p>
+        </div>
+      </section>
+
+      {/* The notable zero */}
+      {NO_CFC.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>The outliers: airports that charge no facility fee</h2></div>
+            <div className="card">
+              <p className="muted" style={{ marginTop: 0 }}>
+                A customer facility charge is almost universal at large US airports — which makes the exceptions worth
+                knowing. The Port Authority&apos;s published schedules for{" "}
+                {NO_CFC.map((r, i) => (
+                  <span key={r.a.slug}>
+                    <Link href={`/car-rental-fees/${r.a.slug}`}>{r.a.city} ({r.a.iata})</Link>
+                    {i < NO_CFC.length - 1 ? " and " : ""}
+                  </span>
+                ))}{" "}
+                print no facility charge at all. You still pay the concession recovery fee the brands build in, plus
+                New York State and City sales tax — but the per-day facility charge that funds most airports&apos;
+                rental centres simply is not there.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* VAT-inclusive markets */}
+      {VAT_ONLY.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>Europe, UK and beyond: a different fee structure</h2></div>
+            <div className="card">
+              <p className="muted" style={{ marginTop: 0 }}>
+                The {VAT_ONLY.length} airports we cover outside the US work differently, so they are not in the ranking
+                above. The quoted rate already includes VAT ({[...new Set(VAT_ONLY.map((r) => r.f.vatPct))].sort((a, b) => a - b).map((v) => `${v}%`).join(", ")} depending
+                on the country). An airport pickup still carries a premium location surcharge versus a city branch, but
+                none of these airport authorities publishes that surcharge as a figure — so we state that it exists and
+                refuse to invent a number for it.
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginTop: 8 }}>
+                {VAT_ONLY.sort((x, y) => x.a.country.localeCompare(y.a.country) || x.a.city.localeCompare(y.a.city)).map((r) => (
+                  <Link key={r.a.slug} href={`/car-rental-fees/${r.a.slug}`} style={{ fontSize: 13 }}>
+                    {r.a.city} ({r.a.iata})
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div className="wrap">
+          <p className="muted" style={{ maxWidth: 680 }}>
+            Every figure here is transcribed from the airport authority&apos;s or the rental supplier&apos;s own
+            published schedule at the time of research, and fees change — always confirm the amount at checkout. For
+            the full breakdown, sources and a worked example at one airport, open its{" "}
+            <Link href="/car-rental-fees">fee page</Link>. Compiled by {SITE.name}; reuse with a link to this page.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+const th = { padding: "10px 12px", fontWeight: 600 };
+const td = { padding: "10px 12px" };
+
+function Stat({ n, label }) {
+  return (
+    <div style={{ minWidth: 150 }}>
+      <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.1 }}>{n}</div>
+      <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>{label}</div>
+    </div>
+  );
+}

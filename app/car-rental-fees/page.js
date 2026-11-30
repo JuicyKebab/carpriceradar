@@ -50,6 +50,10 @@ export default function CarRentalFees() {
             customer facility charge that booking sites bury. Here they are side by side across {ROWS.length} airports
             in {countries.length} countries, with peak season and climate. Sourced and free to cite, with a link back.
           </p>
+          <p className="muted" style={{ marginTop: 10 }}>
+            Want the ranking? The <Link href="/car-rental-fee-index">airport car rental fee index</Link> sorts the
+            airports by the real per-day fee bite — where they sting most, and where they charge nothing at all.
+          </p>
         </div>
       </section>
 

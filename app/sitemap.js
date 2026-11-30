@@ -1,6 +1,7 @@
 import { READY_AIRPORTS } from "@/lib/airports";
 import { READY_COUNTRIES } from "@/lib/countries";
 import { READY_CITIES } from "@/lib/cities";
+import { AIRPORT_FEES } from "@/lib/airportDetails";
 import { SITE } from "@/lib/site";
 
 // Bump when page content actually changes. A per-request `new Date()` makes
@@ -12,6 +13,7 @@ export default function sitemap() {
     { url: SITE.domain, priority: 1 },
     { url: `${SITE.domain}/car-rental`, priority: 0.9 },
     { url: `${SITE.domain}/car-rental-fees`, priority: 0.6 },
+    { url: `${SITE.domain}/car-rental-fee-index`, priority: 0.6 },
     { url: `${SITE.domain}/how-it-works`, priority: 0.4 },
     { url: `${SITE.domain}/about`, priority: 0.3 },
     { url: `${SITE.domain}/disclosure`, priority: 0.3 },
@@ -24,6 +26,12 @@ export default function sitemap() {
     url: `${SITE.domain}/car-rental/${a.slug}`,
     priority: 0.8,
   }));
+  // Per-airport fee pages — only the indexable (ready) airports that have real
+  // fee data. Non-ready fee pages are built but noindex, so they stay out here.
+  const feePages = READY_AIRPORTS.filter((a) => AIRPORT_FEES[a.slug]).map((a) => ({
+    url: `${SITE.domain}/car-rental-fees/${a.slug}`,
+    priority: 0.6,
+  }));
   const countryPages = READY_COUNTRIES.map((c) => ({
     url: `${SITE.domain}/rent-a-car/${c.slug}`,
     priority: 0.8,
@@ -32,7 +40,7 @@ export default function sitemap() {
     url: `${SITE.domain}/car-rental-in/${c.slug}`,
     priority: 0.8,
   }));
-  return [...staticPages, ...airportPages, ...countryPages, ...cityPages].map((p) => ({
+  return [...staticPages, ...airportPages, ...feePages, ...countryPages, ...cityPages].map((p) => ({
     ...p,
     lastModified: CONTENT_UPDATED,
   }));
