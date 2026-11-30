@@ -3,10 +3,16 @@
 > Airport car-rental comparison guide. For each airport we help you compare live rates across suppliers and car types for your exact dates, and we document the pickup logistics (rental-center location, shuttle time, tolls, return) that catch travellers out. Comparison and booking go to partner sites; we earn a commission at no extra cost to you.
 
 ## Core
-- [All airports](https://carpriceradar.com/car-rental): index of covered airports, grouped by country.
+- [All airports](https://carpriceradar.com/car-rental): index of covered airports (and cities), grouped by country.
+- [Car rental by city](https://carpriceradar.com/car-rental): multi-airport metros (e.g. New York = JFK/LGA/EWR, London = 6 airports) at /car-rental-in/<city>.
 - [Airport car rental fees compared](https://carpriceradar.com/car-rental-fees): concession recovery fees, facility charges, peak season and climate across all covered airports (free to cite).
+- [Airport rental fee index](https://carpriceradar.com/car-rental-fee-index): airports ranked by how much on-airport fees add per day (free to cite). Per-airport detail at /car-rental-fees/<slug>.
 - [How it works](https://carpriceradar.com/how-it-works): how we compare prices and document pickup.
 - [About](https://carpriceradar.com/about): who runs the site.
+
+## Guides
+- [Traditional vs Turo (peer-to-peer) car rental](https://carpriceradar.com/car-rental-vs-turo): how the fee structures differ (concession + facility charge vs delivery fee + airport remittance + lot parking).
+- [Car rental under 25 / young-driver fees](https://carpriceradar.com/car-rental-under-25): typical young-driver surcharges, age thresholds and waivers.
 
 ## Trust
 - [Affiliate disclosure](https://carpriceradar.com/disclosure)
