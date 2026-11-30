@@ -5,6 +5,7 @@ import { AIRPORT_DETAILS } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
 import { BUILT_CITIES, READY_CITIES, getCity, isCityReady, readyAirportsForCity } from "@/lib/cities";
+import { getCityDetails } from "@/lib/cityDetails";
 import { SITE } from "@/lib/site";
 
 const YEAR = new Date().getFullYear();
@@ -57,6 +58,8 @@ export default async function CityPage({ params }) {
   // built set so a queued-only city still renders (it stays noindex).
   const ready = readyAirportsForCity(slug);
   const airports = ready.length ? ready : c.airports;
+  const cityDetails = getCityDetails(slug);
+  const downtownPickups = cityDetails?.downtownPickups || [];
   const multi = airports.length > 1;
   const primary = airports[0];
   const bookUrl = `/go/dc?a=${primary.slug}`;
@@ -157,6 +160,30 @@ export default async function CityPage({ params }) {
         </div>
       </section>
 
+      {/* Downtown pickups — real in-city supplier branches (sourced), an
+          alternative to the airport rental centers for travellers already in town */}
+      {downtownPickups.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Pick up in {c.city} city centre instead of the airport</h2>
+            </div>
+            <p className="muted" style={{ marginTop: 0, maxWidth: 640 }}>
+              If you are already in the city, these are real downtown rental branches you can collect from
+              instead of heading to an airport rental center. Addresses are the suppliers&apos; own.
+            </p>
+            <div className="card">
+              {downtownPickups.map((p) => (
+                <div className="info-row" key={`${p.supplier}-${p.address}`}>
+                  <div className="k">{p.supplier} &middot; {p.area}</div>
+                  <div className="v">{p.address}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Fees & seasonality — researched, airport-specific depth (verbatim data) */}
       {airports.some((a) => AIRPORT_DETAILS[a.slug]) && (
         <section>
@@ -170,6 +197,7 @@ export default async function CityPage({ params }) {
               const rows = [
                 { k: "Suppliers on site", v: d.suppliers },
                 { k: "Fees that inflate the rate", v: d.airportFee },
+                { k: "Tolls & E-ZPass", v: d.tolls },
                 { k: "When prices peak", v: d.peakSeason },
                 { k: "Money-saving tip", v: d.moneyTip },
               ].filter((r) => r.v);

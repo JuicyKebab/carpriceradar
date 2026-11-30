@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BUILT_COUNTRIES, getCountry } from "@/lib/countries";
 import { getAirport } from "@/lib/airports";
-import { citySlug, isCityReady } from "@/lib/cities";
+import { metroKey, metroName, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -57,10 +57,10 @@ export default async function CountryPage({ params }) {
   const cities = [];
   const seenCity = new Set();
   for (const a of airports) {
-    const cs = citySlug(a.city);
+    const cs = metroKey(a);
     if (seenCity.has(cs) || !isCityReady(cs)) continue;
     seenCity.add(cs);
-    cities.push({ slug: cs, city: a.city, region: a.region });
+    cities.push({ slug: cs, city: metroName(a), region: a.region });
   }
   const sources = [...(c.sources || []), ...(c.sourcesExtra || [])];
 

@@ -6,7 +6,7 @@ import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
-import { citySlug, isCityReady } from "@/lib/cities";
+import { metroKey, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
 function driveTime(mins) {
@@ -94,7 +94,7 @@ export default async function AirportPage({ params }) {
     (x) => x.country === a.country && x.slug !== a.slug && !nearby.some((n) => n.slug === x.slug)
   ).slice(0, 6);
   const pillar = pillarForAirport(a.slug);
-  const cityPageSlug = citySlug(a.city);
+  const cityPageSlug = metroKey(a);
   const cityIndexed = isCityReady(cityPageSlug);
   const bookUrl = `/go/dc?a=${a.slug}`;
   const drivesData = AIRPORT_DRIVES[a.slug];
@@ -105,6 +105,7 @@ export default async function AirportPage({ params }) {
     ? [
         { k: "Suppliers on site", v: details.suppliers },
         { k: "Fees that inflate the rate", v: details.airportFee },
+        { k: "Tolls & E-ZPass", v: details.tolls },
         { k: "When prices peak", v: details.peakSeason },
         { k: "Money-saving tip", v: details.moneyTip },
       ].filter((r) => r.v)
