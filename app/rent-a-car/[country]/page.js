@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BUILT_COUNTRIES, getCountry } from "@/lib/countries";
 import { getAirport } from "@/lib/airports";
+import { citySlug, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -52,6 +53,15 @@ export default async function CountryPage({ params }) {
   const bookUrl = `/go/dc?c=${c.slug}&p=top`;
   const bookUrlBottom = `/go/dc?c=${c.slug}&p=bottom`;
   const airports = (c.airports || []).map(getAirport).filter(Boolean);
+  // Unique, indexable city pages this country's airports map to (new city axis).
+  const cities = [];
+  const seenCity = new Set();
+  for (const a of airports) {
+    const cs = citySlug(a.city);
+    if (seenCity.has(cs) || !isCityReady(cs)) continue;
+    seenCity.add(cs);
+    cities.push({ slug: cs, city: a.city, region: a.region });
+  }
   const sources = [...(c.sources || []), ...(c.sourcesExtra || [])];
 
   const jsonLd = {
@@ -141,6 +151,22 @@ export default async function CountryPage({ params }) {
                   <span className="iata">{a.iata}</span>
                   <span className="city">{a.city}</span>
                   <span className="country">{a.country}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {cities.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>Car rental by city in {c.name}</h2></div>
+            <div className="grid cols-3">
+              {cities.map((city) => (
+                <Link key={city.slug} href={`/car-rental-in/${city.slug}`} className="card airport-card">
+                  <span className="city">{city.city}</span>
+                  <span className="country">{city.region}</span>
                 </Link>
               ))}
             </div>

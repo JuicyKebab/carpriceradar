@@ -1,5 +1,6 @@
 import { READY_AIRPORTS } from "@/lib/airports";
 import { READY_COUNTRIES } from "@/lib/countries";
+import { READY_CITIES } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
 // Bump when page content actually changes. A per-request `new Date()` makes
@@ -27,7 +28,11 @@ export default function sitemap() {
     url: `${SITE.domain}/rent-a-car/${c.slug}`,
     priority: 0.8,
   }));
-  return [...staticPages, ...airportPages, ...countryPages].map((p) => ({
+  const cityPages = READY_CITIES.map((c) => ({
+    url: `${SITE.domain}/car-rental-in/${c.slug}`,
+    priority: 0.8,
+  }));
+  return [...staticPages, ...airportPages, ...countryPages, ...cityPages].map((p) => ({
     ...p,
     lastModified: CONTENT_UPDATED,
   }));

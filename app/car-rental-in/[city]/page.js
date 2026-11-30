@@ -1,0 +1,305 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { READY_AIRPORTS, formatDistance } from "@/lib/airports";
+import { AIRPORT_DETAILS } from "@/lib/airportDetails";
+import { AIRPORT_DRIVES } from "@/lib/airportDrives";
+import { pillarForAirport } from "@/lib/countries";
+import { BUILT_CITIES, READY_CITIES, getCity, isCityReady, readyAirportsForCity } from "@/lib/cities";
+import { SITE } from "@/lib/site";
+
+const YEAR = new Date().getFullYear();
+
+function driveTime(mins) {
+  if (mins < 60) return `${mins} min`;
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+export function generateStaticParams() {
+  return BUILT_CITIES.map((c) => ({ city: c.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { city: slug } = await params;
+  const c = getCity(slug);
+  if (!c) return {};
+  // Lead with the validated head term "car rental in [city]"; keep it within
+  // ~60 chars so Google only trims the brand suffix (same tiering the airport
+  // template uses).
+  const long = `Car rental in ${c.city} (${YEAR}): compare prices & fees`;
+  const short = `Car rental in ${c.city} (${YEAR})`;
+  const title = long.length <= 60 ? long : short.length <= 60 ? short : `Car rental in ${c.city}`;
+  return {
+    title: { absolute: title },
+    description: `Car rental in ${c.city}: compare supplier rates for your dates, see the real airport fees and pickup logistics (served by ${servedByText(c, slug)}), and avoid the surcharges that inflate the rate.`,
+    alternates: { canonical: `/car-rental-in/${c.slug}` },
+    openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
+    // Held out of the index until the city has at least one indexable airport.
+    ...(isCityReady(slug) ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
+// Human-readable "served by …" phrase, from the real airports only.
+function servedByText(c, slug) {
+  const ready = readyAirportsForCity(slug);
+  const list = (ready.length ? ready : c.airports).map((a) => `${a.name} (${a.iata})`);
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return `${list[0]} and ${list[1]}`;
+  return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+}
+
+export default async function CityPage({ params }) {
+  const { city: slug } = await params;
+  const c = getCity(slug);
+  if (!c) notFound();
+
+  // Prefer indexable airports for all public display; fall back to the full
+  // built set so a queued-only city still renders (it stays noindex).
+  const ready = readyAirportsForCity(slug);
+  const airports = ready.length ? ready : c.airports;
+  const multi = airports.length > 1;
+  const primary = airports[0];
+  const bookUrl = `/go/dc?a=${primary.slug}`;
+  const bookUrlBottom = `/go/dc?a=${primary.slug}&p=bottom`;
+  const pillar = pillarForAirport(primary.slug);
+
+  // Other indexable cities in the same country — internal linking across the
+  // new city axis.
+  const sameCountryCities = READY_CITIES.filter(
+    (x) => x.country === c.country && x.slug !== c.slug
+  ).slice(0, 8);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.domain },
+          { "@type": "ListItem", position: 2, name: "Car rental", item: `${SITE.domain}/car-rental` },
+          { "@type": "ListItem", position: 3, name: `Car rental in ${c.city}`, item: `${SITE.domain}/car-rental-in/${c.slug}` },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb">
+          <Link href="/">Home</Link> › <Link href="/car-rental">Car rental</Link> › <span aria-current="page">Car rental in {c.city}</span>
+        </nav>
+      </div>
+
+      <section className="hero" style={{ paddingTop: 8, paddingBottom: 24 }}>
+        <div className="wrap">
+          <h1>Car rental in {c.city}</h1>
+          <p className="lead">
+            {multi
+              ? `${c.city} is served by ${airports.length} airports — ${servedByText(c, slug)}. Compare suppliers for your dates, then pick the airport that fits your trip.`
+              : `Compare car rental in ${c.city} across suppliers and car types for your exact dates. Most visitors pick up at ${primary.name} (${primary.iata}); here is how that works and what the real costs are before you book.`}
+          </p>
+        </div>
+      </section>
+
+      {/* Compare CTA — resolves through the primary airport's DiscoverCars location */}
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="card">
+            <div className="faint">Live prices on DiscoverCars, our booking partner</div>
+            <div className="big" style={{ fontSize: "1.6rem", marginTop: 4 }}>
+              Compare car rental in {c.city}
+            </div>
+            <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
+              See current prices across suppliers and car types for your exact dates, then book the one
+              that fits. No markup, no countdown tricks.
+            </p>
+            <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
+              Compare live prices in {c.city} &rarr; on DiscoverCars
+            </a>
+            <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
+              You&apos;ll compare and book on DiscoverCars.com. Same price as booking direct, we never see
+              your card details, and we only earn a commission if you book.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Where you pick up — real rental-center logistics per serving airport */}
+      <section>
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Where you&apos;ll pick up a rental car in {c.city}</h2>
+          </div>
+          {airports.map((a) => (
+            <div className="card" key={a.slug} style={{ marginBottom: 14 }}>
+              {multi && (
+                <div className="big" style={{ fontSize: "1.2rem", marginBottom: 8 }}>
+                  {a.name} ({a.iata})
+                </div>
+              )}
+              <div className="info-row">
+                <div className="k">Rental center</div>
+                <div className="v">{a.rentalCenter}</div>
+              </div>
+              <div className="info-row">
+                <div className="k">Driving &amp; tolls</div>
+                <div className="v">{a.localDriving}</div>
+              </div>
+              <div className="info-row">
+                <div className="k">Terminals</div>
+                <div className="v">{a.terminals.join(", ")}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Fees & seasonality — researched, airport-specific depth (verbatim data) */}
+      {airports.some((a) => AIRPORT_DETAILS[a.slug]) && (
+        <section>
+          <div className="wrap">
+            <div className="section-head">
+              <h2>What car rental really costs in {c.city}</h2>
+            </div>
+            {airports.map((a) => {
+              const d = AIRPORT_DETAILS[a.slug];
+              if (!d) return null;
+              const rows = [
+                { k: "Suppliers on site", v: d.suppliers },
+                { k: "Fees that inflate the rate", v: d.airportFee },
+                { k: "When prices peak", v: d.peakSeason },
+                { k: "Money-saving tip", v: d.moneyTip },
+              ].filter((r) => r.v);
+              if (!rows.length) return null;
+              return (
+                <div className="card" key={a.slug} style={{ marginBottom: 14 }}>
+                  {multi && (
+                    <div className="big" style={{ fontSize: "1.2rem", marginBottom: 8 }}>
+                      {a.name} ({a.iata})
+                    </div>
+                  )}
+                  {rows.map((r) => (
+                    <div className="info-row" key={r.k}>
+                      <div className="k">{r.k}</div>
+                      <div className="v">{r.v}</div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Driving from the city — distances, times and seasonal climate */}
+      {airports.some((a) => AIRPORT_DRIVES[a.slug]?.drives?.length || AIRPORT_DRIVES[a.slug]?.climate) && (
+        <section>
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Driving from {c.city}</h2>
+            </div>
+            {airports.map((a) => {
+              const dr = AIRPORT_DRIVES[a.slug];
+              const climate = dr?.climate;
+              const drives = dr?.drives || [];
+              if (!climate && !drives.length) return null;
+              return (
+                <div className="card" key={a.slug} style={{ marginBottom: 14 }}>
+                  {multi && (
+                    <div className="big" style={{ fontSize: "1.2rem", marginBottom: 8 }}>
+                      From {a.name} ({a.iata})
+                    </div>
+                  )}
+                  {climate && (
+                    <p className="muted" style={{ marginTop: 0 }}>
+                      Expect daytime highs around {climate.hotHigh}&deg;C in {climate.hotMonth} and
+                      around {climate.coldHigh}&deg;C in {climate.coldMonth}.
+                      {climate.hotHigh >= 35 ? " Check the A/C blows cold before you leave the lot in summer." : ""}
+                    </p>
+                  )}
+                  {drives.map((dv) => (
+                    <div className="info-row" key={dv.to}>
+                      <div className="k">{dv.to}</div>
+                      <div className="v">{formatDistance(dv.km, a)}, about {driveTime(dv.mins)} by car</div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Compare the city's airports in detail — links to the airport pages */}
+      <section>
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Compare {c.city}&apos;s airport{multi ? "s" : ""} in detail</h2>
+          </div>
+          <div className="grid cols-3">
+            {airports.map((a) => (
+              <Link key={a.slug} href={`/car-rental/${a.slug}`} className="card airport-card">
+                <span className="iata">{a.iata}</span>
+                <span className="city">{a.city}</span>
+                <span className="country">{a.region}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Country guide — internal linking to the pillar */}
+      {pillar && (
+        <section>
+          <div className="wrap">
+            <Link href={`/rent-a-car/${pillar.slug}`} className="card">
+              <div className="faint">Country guide</div>
+              <div className="big" style={{ fontSize: "1.3rem", marginTop: 4 }}>Renting a car in {pillar.name}</div>
+              <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+                Licence and IDP rules, insurance, tolls, local driving rules and the common mistakes, for the whole trip.
+              </p>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Bottom CTA */}
+      <section>
+        <div className="wrap">
+          <div className="card">
+            <div className="big" style={{ fontSize: "1.3rem" }}>Ready to book in {c.city}?</div>
+            <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
+              Compare current prices across suppliers for your exact dates.
+            </p>
+            <a href={bookUrlBottom} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
+              Compare live prices in {c.city} &rarr; on DiscoverCars
+            </a>
+            <p className="faint" style={{ marginTop: 8 }}>
+              Free for you. Same price as booking direct. We only earn a commission if you book.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* More cities in the same country — cross-link the new city axis */}
+      {sameCountryCities.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>More car rental in {c.country}</h2></div>
+            <div className="grid cols-3">
+              {sameCountryCities.map((x) => (
+                <Link key={x.slug} href={`/car-rental-in/${x.slug}`} className="card airport-card">
+                  <span className="city">{x.city}</span>
+                  <span className="country">{x.region}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

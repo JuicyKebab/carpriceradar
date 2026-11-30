@@ -6,6 +6,7 @@ import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
+import { citySlug, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
 function driveTime(mins) {
@@ -93,6 +94,8 @@ export default async function AirportPage({ params }) {
     (x) => x.country === a.country && x.slug !== a.slug && !nearby.some((n) => n.slug === x.slug)
   ).slice(0, 6);
   const pillar = pillarForAirport(a.slug);
+  const cityPageSlug = citySlug(a.city);
+  const cityIndexed = isCityReady(cityPageSlug);
   const bookUrl = `/go/dc?a=${a.slug}`;
   const drivesData = AIRPORT_DRIVES[a.slug];
   const climate = drivesData?.climate;
@@ -362,6 +365,21 @@ export default async function AirportPage({ params }) {
           ))}
         </div>
       </section>
+
+      {/* City-level view — internal link to the new city axis */}
+      {cityIndexed && (
+        <section>
+          <div className="wrap">
+            <Link href={`/car-rental-in/${cityPageSlug}`} className="card">
+              <div className="faint">City guide</div>
+              <div className="big" style={{ fontSize: "1.3rem", marginTop: 4 }}>Car rental in {a.city}</div>
+              <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+                Compare suppliers, airport fees and pickup logistics for {a.city} at a glance, across every airport that serves the city.
+              </p>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Nearby — internal linking */}
       {pillar && (
