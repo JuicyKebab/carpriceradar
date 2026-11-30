@@ -104,6 +104,12 @@ export default async function CityPage({ params }) {
               ? `${c.city} is served by ${airports.length} airports — ${servedByText(c, slug)}. Compare suppliers for your dates, then pick the airport that fits your trip.`
               : `Compare car rental in ${c.city} across suppliers and car types for your exact dates. Most visitors pick up at ${primary.name} (${primary.iata}); here is how that works and what the real costs are before you book.`}
           </p>
+          {SITE.author.name && (
+            <p className="faint" style={{ marginTop: 10 }}>
+              Researched by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the
+              rental suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}.
+            </p>
+          )}
         </div>
       </section>
 

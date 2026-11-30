@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
 import PriceAlertForm from "@/app/components/PriceAlertForm";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
-import { AIRPORT_DETAILS } from "@/lib/airportDetails";
+import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
 import { metroKey, isCityReady } from "@/lib/cities";
@@ -13,6 +13,55 @@ function driveTime(mins) {
   if (mins < 60) return `${mins} min`;
   const h = Math.floor(mins / 60), m = mins % 60;
   return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+// Build the quantified fee table + worked example from the structured, source-
+// transcribed AIRPORT_FEES. Returns null when no clean numbers exist for the
+// airport so the whole section is omitted (never fabricated). `sym` is the
+// airport's currency symbol.
+function buildFeeTable(fees, sym) {
+  if (!fees) return null;
+  const rows = [];
+  if (typeof fees.concessionPct === "number") {
+    rows.push({ k: "Airport concession recovery fee", v: `${fees.concessionPct}% of the base rate` });
+  }
+  if (fees.cfcNone) {
+    rows.push({ k: "Customer facility charge", v: "None — this airport publishes no facility charge" });
+  } else if (typeof fees.cfcPerDay === "number") {
+    rows.push({
+      k: "Customer facility charge",
+      v: `${sym}${fees.cfcPerDay.toFixed(2)} per rental day${fees.cfcCapDays ? ` (capped at ${fees.cfcCapDays} days)` : ""}`,
+    });
+  } else if (typeof fees.cfcPerContract === "number") {
+    rows.push({ k: "Customer facility charge", v: `${sym}${fees.cfcPerContract.toFixed(2)} per rental (a flat charge, not per day)` });
+  }
+  if (typeof fees.vatPct === "number") {
+    rows.push({ k: "VAT (already in the quoted rate)", v: `${fees.vatPct}%` });
+  }
+  if (fees.taxNote) {
+    rows.push({ k: "Other taxes & charges", v: fees.taxNote });
+  }
+
+  // Worked example: honest arithmetic on the real rates, only naming the
+  // components that actually exist. Only for the US-style concession/CFC model
+  // (VAT is already inside the EU quote, so there is nothing to add on top).
+  let example = null;
+  const hasConcession = typeof fees.concessionPct === "number";
+  const hasCfcDay = typeof fees.cfcPerDay === "number";
+  if (typeof fees.vatPct !== "number" && (hasConcession || hasCfcDay)) {
+    const base = 50;
+    const concessionAmt = hasConcession ? (base * fees.concessionPct) / 100 : 0;
+    const cfcAmt = hasCfcDay ? fees.cfcPerDay : 0;
+    const total = base + concessionAmt + cfcAmt;
+    const parts = [];
+    if (hasConcession) parts.push(`the ${fees.concessionPct}% concession recovery fee (${sym}${concessionAmt.toFixed(2)})`);
+    if (hasCfcDay) parts.push(`the ${sym}${cfcAmt.toFixed(2)}/day facility charge`);
+    const joined = parts.length === 2 ? `${parts[0]} and ${parts[1]}` : parts[0];
+    const verb = parts.length === 2 ? "are" : "is";
+    example = `A ${sym}${base}/day base rate becomes about ${sym}${Math.round(total)}/day once ${joined} ${verb} added — before state and local tax, which stacks on top.`;
+  }
+
+  return rows.length ? { rows, example } : null;
 }
 
 export function generateStaticParams() {
@@ -101,6 +150,15 @@ export default async function AirportPage({ params }) {
   const climate = drivesData?.climate;
   const drives = drivesData?.drives || [];
   const details = AIRPORT_DETAILS[a.slug];
+  const feeSym = currencySymbol(a.currency);
+  const feeTable = buildFeeTable(AIRPORT_FEES[a.slug], feeSym);
+  const feesData = AIRPORT_FEES[a.slug];
+  // On/off-airport framing only applies to the US-style model (a concession fee
+  // and/or a per-day CFC that an off-airport branch avoids). Omit for VAT-only
+  // EU airports and where no fee numbers exist.
+  const showOnOffAirport =
+    feesData && typeof feesData.vatPct !== "number" &&
+    (typeof feesData.concessionPct === "number" || typeof feesData.cfcPerDay === "number" || typeof feesData.cfcPerContract === "number");
   const goodToKnow = details
     ? [
         { k: "Suppliers on site", v: details.suppliers },
@@ -159,6 +217,12 @@ export default async function AirportPage({ params }) {
               ? `Prices at ${a.name} move week to week. See the trend, then compare suppliers before you book.`
               : `Compare car rental at ${a.city} Airport (${a.iata}) across suppliers and car types for your exact dates, and see exactly how pickup works before you land.`}
           </p>
+          {SITE.author.name && (
+            <p className="faint" style={{ marginTop: 10 }}>
+              Researched by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the
+              rental suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}.
+            </p>
+          )}
         </div>
       </section>
 
@@ -253,6 +317,37 @@ export default async function AirportPage({ params }) {
           <PriceAlertForm iata={a.iata} city={a.city} slug={a.slug} />
         </div>
       </section>
+
+      {/* Quantified fee table — real concession/CFC/tax numbers, with a worked
+          example. Rows and the example omit anything not in the data. */}
+      {feeTable && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>What a rental really costs at {a.city} ({a.iata})</h2></div>
+            <div className="card">
+              {feeTable.rows.map((r) => (
+                <div className="info-row" key={r.k}>
+                  <div className="k">{r.k}</div>
+                  <div className="v">{r.v}</div>
+                </div>
+              ))}
+              {feeTable.example && (
+                <p className="muted" style={{ marginTop: 16, marginBottom: 0 }}>{feeTable.example}</p>
+              )}
+            </div>
+            {showOnOffAirport && (
+              <p className="muted" style={{ marginTop: 14, maxWidth: 640 }}>
+                On-airport pickups add a concession recovery fee{typeof feesData.cfcPerDay === "number" || typeof feesData.cfcPerContract === "number" ? " and a customer facility charge" : ""} on
+                top of the base rate. An off-airport branch avoids {typeof feesData.cfcPerDay === "number" || typeof feesData.cfcPerContract === "number" ? "both" : "it"}, which is why a city pickup can come in lower for the same car.
+              </p>
+            )}
+            <p className="faint" style={{ marginTop: 14 }}>
+              Fees &amp; data last reviewed {SITE.feesReviewed}. Figures are transcribed from each airport
+              authority&apos;s and the rental suppliers&apos; own published schedules; confirm the exact amount at pickup, as rates change.
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Pickup + driving detail — the proprietary, airport-specific depth */}
       <section>
