@@ -26,8 +26,8 @@ export default function Alternatives() {
           <p className="lead">
             Most comparison sites answer one question: what is the cheapest rate.
             {" "}{SITE.name} answers that too, then adds the part the booking page
-            skips, where the rental center is, how long the shuttle takes, and
-            which tolls bite on the way out. Here is how the main options line up.
+            skips, such as whether the rental center is a walk or a shuttle ride and
+            which toll waits on the drive out. Here is how the main options line up.
           </p>
         </div>
       </section>

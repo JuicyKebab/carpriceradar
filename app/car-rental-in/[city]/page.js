@@ -16,6 +16,14 @@ function driveTime(mins) {
   return m ? `${h}h ${m}m` : `${h}h`;
 }
 
+// Stable per-slug hash so each city gets a fixed-but-varied intro rather than
+// every page opening with the same sentence. Deterministic across builds.
+function slugHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
 export function generateStaticParams() {
   return BUILT_CITIES.map((c) => ({ city: c.slug }));
 }
@@ -101,8 +109,15 @@ export default async function CityPage({ params }) {
           <h1>Car rental in {c.city}</h1>
           <p className="lead">
             {multi
-              ? `${c.city} is served by ${airports.length} airports — ${servedByText(c, slug)}. Compare suppliers for your dates, then pick the airport that fits your trip.`
-              : `Compare car rental in ${c.city} across suppliers and car types for your exact dates. Most visitors pick up at ${primary.name} (${primary.iata}); here is how that works and what the real costs are before you book.`}
+              ? [
+                  `${c.city} is served by ${airports.length} airports — ${servedByText(c, slug)}. Compare suppliers for your dates, then pick the airport that fits your trip.`,
+                  `${airports.length} airports serve ${c.city}: ${servedByText(c, slug)}. Rates and pickup logistics differ between them, so compare for your dates before you choose.`,
+                ][slugHash(c.slug) % 2]
+              : [
+                  `Compare car rental in ${c.city} across suppliers and car types for your exact dates. Most visitors collect at ${primary.name} (${primary.iata}) — here is how that pickup works and what it really costs.`,
+                  `In ${c.city}, nearly everyone picks the car up at ${primary.name} (${primary.iata}). Compare supplier rates for your dates, then read the pickup and fee detail before you commit.`,
+                  `Car rental in ${c.city} runs through ${primary.name} (${primary.iata}) for most visitors. Here are live supplier rates for your dates, plus the logistics a booking page skips.`,
+                ][slugHash(c.slug) % 3]}
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>

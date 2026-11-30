@@ -15,6 +15,28 @@ function driveTime(mins) {
   return m ? `${h}h ${m}m` : `${h}h`;
 }
 
+// Stable per-slug hash so each airport gets a fixed-but-varied intro instead of
+// every page opening with the same sentence. Deterministic across builds.
+function slugHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+// Intro variants for the live-compare hero. Each is factually safe for every
+// airport (no fee claims — those only appear in the fee section when the data
+// exists). Different openers and rhythms keep the page set from reading templated.
+function heroLead(a) {
+  const variants = [
+    `Compare car rental at ${a.name} (${a.iata}) across suppliers and car types for your dates — then see how pickup actually works before you land.`,
+    `Renting at ${a.city} Airport (${a.iata})? Line up the suppliers for your dates here, and check where the rental center sits and what the drive out costs you first.`,
+    `Rates for a car at ${a.name} (${a.iata}) swing between suppliers. Compare them for your exact dates below, and know what to expect at the counter.`,
+    `Here is the ${a.city} (${a.iata}) pickup a booking page won't walk you through, next to live supplier rates for your dates.`,
+    `Pick up at ${a.city} (${a.iata}) without the surprises: compare supplier rates for your dates, and read the rental-center and toll detail before you go.`,
+  ];
+  return variants[slugHash(a.slug) % variants.length];
+}
+
 // Build the quantified fee table + worked example from the structured, source-
 // transcribed AIRPORT_FEES. Returns null when no clean numbers exist for the
 // airport so the whole section is omitted (never fabricated). `sym` is the
@@ -215,7 +237,7 @@ export default async function AirportPage({ params }) {
           <p className="lead">
             {latest
               ? `Prices at ${a.name} move week to week. See the trend, then compare suppliers before you book.`
-              : `Compare car rental at ${a.city} Airport (${a.iata}) across suppliers and car types for your exact dates, and see exactly how pickup works before you land.`}
+              : heroLead(a)}
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>

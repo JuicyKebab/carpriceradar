@@ -16,8 +16,8 @@ export default function HowItWorks() {
           <h1>Prices you can actually trust</h1>
           <p className="lead">
             Most rental sites show you one number and a countdown timer. We show
-            live rates across suppliers and the pickup detail they skip, so you can
-            judge the deal instead of being rushed into it.
+            live rates across suppliers and the pickup detail they skip, so you
+            judge the deal instead of getting rushed into it.
           </p>
         </div>
       </section>
@@ -36,9 +36,9 @@ export default function HowItWorks() {
             <div className="card">
               <h3>2. Know the pickup</h3>
               <p className="muted">
-                Where the rental center is, how long the shuttle takes, which tolls
-                you hit on the way out. The detail that costs you time and money on
-                arrival.
+                Is the rental center at the terminal or a shuttle away? Does a toll
+                sit on the road out? We write up the arrival detail that eats your
+                time and money if you find it out the hard way.
               </p>
             </div>
             <div className="card">

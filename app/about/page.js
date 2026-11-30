@@ -32,9 +32,9 @@ export default function About() {
           <p className="eyebrow">About</p>
           <h1>Airport car rental without the tricks</h1>
           <p className="lead">
-            {SITE.name} compares what a rental car actually costs at the airport
+            {SITE.name} compares what a rental car actually costs at the airport,
             across suppliers and car types, and adds the pickup detail booking
-            sites leave out, so you book on facts, not a countdown timer.
+            sites leave out. You book on facts, not a countdown timer.
           </p>
         </div>
       </section>
@@ -48,9 +48,10 @@ export default function About() {
             rentals where the price at checkout wasn&apos;t the price at the
             counter, and I couldn&apos;t find out where to actually pick the car up
             until after I&apos;d landed. So I track rates across{" "}
-            {READY_AIRPORTS.length} airports and write up the pickup detail, where
-            the rental center is, how long the shuttle takes, which tolls bite, for
-            each one. Found a price that looks wrong, or an airport I should add?
+            {READY_AIRPORTS.length} airports and write up the pickup detail for each
+            one: which lot the shuttle drops you at, whether a toll sits between the
+            terminal and the highway, how the fees stack up. Found a price that
+            looks wrong, or an airport I should add?
             Email me directly at{" "}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. I read and
             answer every one myself.
@@ -59,11 +60,11 @@ export default function About() {
           <h2>Why this exists</h2>
           <p className="muted">
             Airport car rental is one of the few things you book where the price
-            swings wildly between suppliers and you get rushed by a countdown
-            timer. {SITE.name} puts the live rates side by side for your dates,
-            then tells you the things that actually bite on arrival, where the
-            rental center is, how long the shuttle takes, which tolls you hit. The
-            stuff a booking page never mentions.
+            swings wildly between suppliers and a countdown timer rushes you into
+            the first number you see. {SITE.name} puts the live rates side by side
+            for your dates, then spells out what bites on arrival: the shuttle ride
+            you didn&apos;t budget for, the toll you can&apos;t dodge heading out.
+            The stuff a booking page never mentions.
           </p>
 
           <h2>How we stay honest</h2>

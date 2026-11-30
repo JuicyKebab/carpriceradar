@@ -15,9 +15,10 @@ export default function Home() {
           <p className="eyebrow">Independent airport car-rental price checker</p>
           <h1>Compare airport car rental prices, and know exactly where to go when you land</h1>
           <p className="lead">
-            We don&apos;t sell the rental. We compare suppliers for your dates and
-            show you what the booking page won&apos;t, where the rental center is,
-            how long the shuttle takes, which tolls bite, then send you to
+            We don&apos;t sell the rental. We compare suppliers for your dates,
+            then pull up the part the booking page leaves off: how far the rental
+            center sits from your gate, what the shuttle adds to your arrival, and
+            which toll catches you on the drive out. Then we hand you to
             DiscoverCars to lock the rate.
           </p>
           <div className="hero-ctas">
@@ -71,8 +72,9 @@ export default function Home() {
             <div className="card">
               <h3>The airport detail</h3>
               <p className="muted">
-                Where the rental center is, how long the shuttle takes, which tolls
-                bite. The stuff that costs you time and money on arrival.
+                Is the rental center a walk or a shuttle ride? Does a toll sit
+                between you and the highway? We write up the arrival logistics that
+                quietly cost you time and money.
               </p>
             </div>
           </div>
