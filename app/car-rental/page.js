@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { READY_AIRPORTS } from "@/lib/airports";
 import { READY_COUNTRIES } from "@/lib/countries";
+import { READY_CITIES } from "@/lib/cities";
 
 export const metadata = {
   title: "Car rental prices by airport",
@@ -12,6 +13,9 @@ export const metadata = {
 export default function CarRentalHub() {
   const byCountry = {};
   for (const a of READY_AIRPORTS) (byCountry[a.country] ||= []).push(a);
+
+  const citiesByCountry = {};
+  for (const c of READY_CITIES) (citiesByCountry[c.country] ||= []).push(c);
 
   return (
     <main>
@@ -42,6 +46,27 @@ export default function CarRentalHub() {
           </div>
         </section>
       ))}
+
+      {READY_CITIES.length > 0 && (
+        <section style={{ paddingTop: 10 }}>
+          <div className="wrap">
+            <div className="section-head"><h2>Car rental by city</h2></div>
+            {Object.entries(citiesByCountry).map(([country, list]) => (
+              <div key={country} style={{ marginBottom: 16 }}>
+                <h3>{country}</h3>
+                <div className="grid cols-4">
+                  {list.map((c) => (
+                    <Link key={c.slug} href={`/car-rental-in/${c.slug}`} className="card airport-card">
+                      <span className="city">{`Car rental in ${c.city}`}</span>
+                      <span className="country">{c.region}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {READY_COUNTRIES.length > 0 && (
         <section style={{ paddingTop: 10 }}>
