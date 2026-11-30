@@ -220,7 +220,7 @@ export default function FeeIndex() {
             Every figure here is transcribed from the airport authority&apos;s or the rental supplier&apos;s own
             published schedule at the time of research, and fees change — always confirm the amount at checkout. For
             the full breakdown, sources and a worked example at one airport, open its{" "}
-            <Link href="/car-rental-fees">fee page</Link>. For how this on-airport stack compares with the
+            <Link href="/car-rental-fees">airport rental fees</Link> page. For how this on-airport stack compares with the
             peer-to-peer model, see <Link href="/car-rental-vs-turo">car rental vs Turo</Link>. Compiled by{" "}
             {SITE.name}; reuse with a link to this page.
           </p>

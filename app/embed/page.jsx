@@ -108,7 +108,7 @@ export default function EmbedPage() {
               <li>A link back to CarPriceRadar is appreciated but not required.</li>
             </ul>
             <p style={{ margin: 0 }}>
-              <Link href="/car-rental">Browse airport guides</Link>{" · "}
+              <Link href="/car-rental">Browse airport car rental guides</Link>{" · "}
               <Link href="/how-it-works">How CarPriceRadar works</Link>
             </p>
           </div>

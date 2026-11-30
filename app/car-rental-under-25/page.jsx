@@ -73,7 +73,7 @@ export default function CarRentalUnder25() {
           <div className="card" style={{ borderLeft: "3px solid #e5e7eb" }}>
             <p className="muted" style={{ margin: 0 }}>
               <strong>How to read this page.</strong> Our per-airport fee data (the concession recovery fees and
-              facility charges on the <Link href="/car-rental-fees">fees-compared</Link> page) does <em>not</em>{" "}
+              facility charges on the <Link href="/car-rental-fees">airport fees compared</Link> page) does <em>not</em>{" "}
               include young-driver surcharges &mdash; those are supplier policies, not airport tariffs. So this is a
               general, sourced explainer. Every figure is labelled &ldquo;typical&rdquo; with its source; we have not
               attached a young-driver number to any specific airport, because that number isn&apos;t published per

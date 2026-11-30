@@ -22,7 +22,7 @@ export default function Home() {
             DiscoverCars to lock the rate.
           </p>
           <div className="hero-ctas">
-            <Link href="/car-rental" className="btn">See prices + pickup info for your airport</Link>
+            <Link href="/car-rental" className="btn">Compare airport car rental prices</Link>
             <Link href="/how-it-works" className="btn ghost">How it works</Link>
           </div>
           <p className="muted" style={{ marginTop: 14, fontSize: "0.9rem" }}>

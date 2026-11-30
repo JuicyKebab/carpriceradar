@@ -154,7 +154,7 @@ export default async function AirportFeePage({ params }) {
             </Link>
             <Link href="/car-rental-fees" className="card">
               <div className="faint">All airports</div>
-              <div className="big" style={{ fontSize: "1.2rem", marginTop: 4 }}>Fees compared</div>
+              <div className="big" style={{ fontSize: "1.2rem", marginTop: 4 }}>Airport rental fees</div>
               <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
                 The side-by-side fee table across every airport, with peak season and climate.
               </p>

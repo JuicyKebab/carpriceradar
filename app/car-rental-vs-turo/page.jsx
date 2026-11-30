@@ -119,7 +119,7 @@ export default function CarRentalVsTuro() {
               exactly why a city pickup can come in lower for the same car. We rank the real per-day bite across every
               airport we cover in the{" "}
               <Link href="/car-rental-fee-index">airport car rental fee index</Link>, and show each airport&apos;s
-              published numbers on the <Link href="/car-rental-fees">fees-compared</Link> page.
+              published numbers on the <Link href="/car-rental-fees">airport rental fees</Link> page.
             </p>
           </div>
         </div>
