@@ -51,6 +51,8 @@ function Footer() {
           <p>
             <Link href="/car-rental">All airports</Link>
             <br />
+            <Link href="/car-rental#by-city">Car rental by city</Link>
+            <br />
             <Link href="/car-rental-fees">Airport fees compared</Link>
             <br />
             <Link href="/how-it-works">How it works</Link>

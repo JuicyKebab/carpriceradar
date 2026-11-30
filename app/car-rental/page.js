@@ -48,7 +48,7 @@ export default function CarRentalHub() {
       ))}
 
       {READY_CITIES.length > 0 && (
-        <section style={{ paddingTop: 10 }}>
+        <section id="by-city" style={{ paddingTop: 10, scrollMarginTop: 80 }}>
           <div className="wrap">
             <div className="section-head"><h2>Car rental by city</h2></div>
             {Object.entries(citiesByCountry).map(([country, list]) => (
