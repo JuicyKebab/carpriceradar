@@ -73,7 +73,7 @@ function Footer() {
             <a href="https://www.facebook.com/profile.php?id=61595340780773" target="_blank" rel="me noopener">Facebook</a>
             <br />
             <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
-            <a href="/mcp-server">MCP server</a>
+            <Link href="/mcp-server">MCP server</Link>
           </p>
           <p className="faint">© {"2026"} {SITE.name}</p>
         </div>
