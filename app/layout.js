@@ -57,6 +57,10 @@ function Footer() {
             <br />
             <Link href="/car-rental-fee-index">Airport fee index</Link>
             <br />
+            <Link href="/car-rental-vs-turo">Car rental vs Turo</Link>
+            <br />
+            <Link href="/car-rental-under-25">Under-25 car rental fees</Link>
+            <br />
             <Link href="/how-it-works">How it works</Link>
             <br />
             <Link href="/about">About</Link>

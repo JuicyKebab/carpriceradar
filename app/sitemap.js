@@ -14,6 +14,8 @@ export default function sitemap() {
     { url: `${SITE.domain}/car-rental`, priority: 0.9 },
     { url: `${SITE.domain}/car-rental-fees`, priority: 0.6 },
     { url: `${SITE.domain}/car-rental-fee-index`, priority: 0.6 },
+    { url: `${SITE.domain}/car-rental-vs-turo`, priority: 0.6 },
+    { url: `${SITE.domain}/car-rental-under-25`, priority: 0.6 },
     { url: `${SITE.domain}/how-it-works`, priority: 0.4 },
     { url: `${SITE.domain}/about`, priority: 0.3 },
     { url: `${SITE.domain}/disclosure`, priority: 0.3 },

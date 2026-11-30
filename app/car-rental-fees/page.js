@@ -54,6 +54,11 @@ export default function CarRentalFees() {
             Want the ranking? The <Link href="/car-rental-fee-index">airport car rental fee index</Link> sorts the
             airports by the real per-day fee bite — where they sting most, and where they charge nothing at all.
           </p>
+          <p className="muted" style={{ marginTop: 10 }}>
+            Two related explainers: how these on-airport fees compare with{" "}
+            <Link href="/car-rental-vs-turo">Turo&apos;s peer-to-peer fee structure</Link>, and what drivers pay for
+            the <Link href="/car-rental-under-25">under-25 young-driver surcharge</Link>.
+          </p>
         </div>
       </section>
 
