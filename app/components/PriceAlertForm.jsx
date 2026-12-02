@@ -28,13 +28,13 @@ export default function PriceAlertForm({ iata, city, slug }) {
   return (
     <div className="card">
       {state === "done" ? (
-        <>
+        <div role="status">
           <div className="big" style={{ fontSize: "1.3rem" }}>You&apos;re set.</div>
           <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
             We&apos;ll email {email} if {iata} rental prices drop
             {date ? ` before ${date}` : ""}. One email, no spam.
           </p>
-        </>
+        </div>
       ) : (
         <>
           <div className="faint">Not booking yet?</div>
@@ -46,29 +46,39 @@ export default function PriceAlertForm({ iata, city, slug }) {
             before you travel.
           </p>
           <form onSubmit={onSubmit} style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+            <div style={{ flex: "1 1 220px", display: "flex", flexDirection: "column" }}>
+            <label htmlFor="alert-email" className="faint" style={{ marginBottom: 4 }}>Email address</label>
             <input
+              id="alert-email"
+              name="email"
+              autoComplete="email"
               type="email"
               required
               placeholder="you@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              aria-label="Email address"
-              style={{ flex: "1 1 220px", padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border, #ccc)" }}
+              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border)" }}
             />
+            </div>
+            <div style={{ flex: "0 1 170px", display: "flex", flexDirection: "column" }}>
+            <label htmlFor="alert-date" className="faint" style={{ marginBottom: 4 }}>Pickup date (optional)</label>
             <input
+              id="alert-date"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              aria-label="Pickup date (optional)"
-              style={{ flex: "0 1 170px", padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border, #ccc)" }}
+              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border)" }}
             />
-            <button type="submit" className="btn accent" disabled={state === "sending"}>
+            </div>
+            <button type="submit" className="btn accent" style={{ alignSelf: "flex-end" }} disabled={state === "sending"}>
               {state === "sending" ? "Setting up..." : "Alert me"}
             </button>
           </form>
           <p className="faint" style={{ marginTop: 8 }}>
             One email, no spam. Unsubscribe anytime.
-            {state === "error" ? " Something went wrong, please try again." : ""}
+          </p>
+          <p role="status" aria-live="polite" className="faint" style={{ marginTop: 0 }}>
+            {state === "error" ? "Something went wrong, please try again." : ""}
           </p>
         </>
       )}

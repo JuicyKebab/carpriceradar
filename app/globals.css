@@ -27,8 +27,14 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--brand); text-decoration: none; }
+a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 a:hover { text-decoration: underline; }
+.nav a, .logo, .btn, .airport-card, a.card, .site-footer a { text-decoration: none; }
+a.card:not(.airport-card) { display: block; color: inherit; }
+.nav a:hover, .logo:hover, .btn:hover, .airport-card:hover, .site-footer a:hover { text-decoration: underline; }
+.logo:hover, .btn:hover, .airport-card:hover, a.card:hover { text-decoration: none; }
+:focus-visible { outline: 3px solid var(--brand-ink, var(--brand)); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.4em; }
 h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; }
 h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 750; }
@@ -50,8 +56,8 @@ p { margin: 0 0 1rem; }
 .logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.12rem; color: var(--ink); letter-spacing: -0.02em; }
 .logo:hover { text-decoration: none; }
 .logo .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
-.nav { display: flex; gap: 22px; font-size: 0.95rem; font-weight: 600; }
-.nav a { color: var(--ink-soft); }
+.nav { display: flex; gap: 10px; font-size: 0.95rem; font-weight: 600; }
+.nav a { color: var(--ink-soft); display: inline-block; padding: 11px 6px; }
 
 /* hero */
 .hero { padding: 68px 0 40px; }
@@ -88,9 +94,6 @@ p { margin: 0 0 1rem; }
 .airport-card .city { color: var(--ink); font-weight: 650; }
 .airport-card .country { color: var(--ink-faint); font-size: 0.86rem; }
 
-/* badges */
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--border); }
-.badge.good { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good); border-color: transparent; }
 
 /* section */
 section { padding: 34px 0; }
@@ -125,12 +128,12 @@ details.faq[open] summary { margin-bottom: 8px; }
 
 /* breadcrumb */
 .crumb { font-size: 0.86rem; color: var(--ink-faint); margin: 20px 0 6px; }
-.crumb a { color: var(--ink-soft); }
+.crumb a { color: var(--ink-soft); display: inline-block; padding: 11px 4px; }
 
 /* footer */
 .site-footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 30px 0; color: var(--ink-faint); font-size: 0.88rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; }
-.site-footer a { color: var(--ink-soft); }
+.site-footer a { color: var(--ink-soft); display: inline-block; padding: 11px 6px; }
 .disclaimer { font-size: 0.8rem; color: var(--ink-faint); max-width: 60ch; }
 
 /* skip link */
@@ -155,7 +158,8 @@ details.faq[open] summary { margin-bottom: 8px; }
   left: 12px;
   bottom: 12px;
   z-index: 40;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 0 16px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -164,10 +168,8 @@ details.faq[open] summary { margin-bottom: 8px; }
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  opacity: 0.85;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
-.cpr-cc-revisit:hover { opacity: 1; }
 /* Hide revisit button while the banner is still shown. */
 body:has(#cc-main .cm--show) .cpr-cc-revisit { display: none; }
 #cc-main { --cc-z-index: 2147483647; }

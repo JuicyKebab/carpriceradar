@@ -28,7 +28,7 @@ export async function GET(req, { params }) {
   const { partner } = await params;
   const sp = req.nextUrl.searchParams;
   const target = partner === "dc" ? resolveTarget(sp) : null;
-  if (!target) return new NextResponse("Not found", { status: 404 });
+  if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const placement = sp.get("p") === "bottom" ? "bottom" : "top";
   if (SUPABASE_URL && SERVICE_KEY && !BOTS.test(req.headers.get("user-agent") || "")) {

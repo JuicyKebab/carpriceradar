@@ -127,26 +127,27 @@ export default function FeeIndex() {
       <section style={{ paddingTop: 8 }}>
         <div className="wrap">
           <div className="section-head"><h2>Ranked: the per-day fee bite on a {topSym}{BASE}/day rental</h2></div>
-          <div style={{ overflowX: "auto" }}>
+          <div role="region" aria-label="Fee ranking table" tabIndex={0} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
+              <caption className="sr-only">Airports ranked by added daily fee</caption>
               <thead>
-                <tr style={{ textAlign: "left", borderBottom: "2px solid #e5e7eb" }}>
-                  <th style={th}>#</th>
-                  <th style={th}>Airport</th>
-                  <th style={th}>Concession fee</th>
-                  <th style={th}>Facility charge</th>
-                  <th style={{ ...th, whiteSpace: "nowrap" }}>Added per day*</th>
+                <tr style={{ textAlign: "left", borderBottom: "2px solid var(--border)" }}>
+                  <th scope="col" style={th}>#</th>
+                  <th scope="col" style={th}>Airport</th>
+                  <th scope="col" style={th}>Concession fee</th>
+                  <th scope="col" style={th}>Facility charge</th>
+                  <th scope="col" style={{ ...th, whiteSpace: "nowrap" }}>Added per day*</th>
                 </tr>
               </thead>
               <tbody>
                 {RANKED.map((r, i) => {
                   const sym = currencySymbol(r.a.currency);
                   return (
-                    <tr key={r.a.slug} style={{ borderBottom: "1px solid #f0f0f0", verticalAlign: "top" }}>
-                      <td style={{ ...td, fontWeight: 700, color: "#6b7280" }}>{i + 1}</td>
-                      <td style={td}>
+                    <tr key={r.a.slug} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
+                      <td style={{ ...td, fontWeight: 700, color: "var(--ink-faint)" }}>{i + 1}</td>
+                      <th scope="row" style={{ ...td, textAlign: "left", fontWeight: 400 }}>
                         <Link href={`/car-rental-fees/${r.a.slug}`}>{r.a.city} ({r.a.iata})</Link>
-                      </td>
+                      </th>
                       <td style={td}>{pct(r.f)}</td>
                       <td style={{ ...td, whiteSpace: "nowrap" }}>{cfc(r.f, sym)}</td>
                       <td style={{ ...td, whiteSpace: "nowrap", fontWeight: 700 }}>+{sym}{r.bite.toFixed(2)}</td>
@@ -204,7 +205,7 @@ export default function FeeIndex() {
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginTop: 8 }}>
                 {VAT_ONLY.sort((x, y) => x.a.country.localeCompare(y.a.country) || x.a.city.localeCompare(y.a.city)).map((r) => (
-                  <Link key={r.a.slug} href={`/car-rental-fees/${r.a.slug}`} style={{ fontSize: 13 }}>
+                  <Link key={r.a.slug} href={`/car-rental-fees/${r.a.slug}`} style={{ fontSize: 13, display: "inline-block", minHeight: 44, padding: "11px 4px" }}>
                     {r.a.city} ({r.a.iata})
                   </Link>
                 ))}

@@ -26,7 +26,7 @@ function Header() {
           <span className="dot" aria-hidden />
           {SITE.name}
         </Link>
-        <nav className="nav">
+        <nav className="nav" aria-label="Primary">
           <Link href="/car-rental">Airports</Link>
           <Link href="/how-it-works">How it works</Link>
         </nav>
