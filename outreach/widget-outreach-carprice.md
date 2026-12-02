@@ -1,8 +1,8 @@
-# CarPriceRadar widget-outreach — mailbare targets (19 okt 2026)
+# CarPriceRadar widget-outreach: mailbare targets (19 okt 2026)
 
 Asset: gratis embeddable widgets op https://carpriceradar.com/embed
-- `/embed/cdw-calculator.html` — balie-verzekering (CDW/excess): kopen of niet → verdict + besparing
-- `/embed/pickup-checklist.html` — inspectie-checklist + tikbaar schade-diagram (evergreen)
+- `/embed/cdw-calculator.html`: balie-verzekering (CDW/excess): kopen of niet → verdict + besparing
+- `/embed/pickup-checklist.html`: inspectie-checklist + tikbaar schade-diagram (evergreen)
 
 Rails in elke mail: CarPriceRadar **vergelijkt GEEN live huurprijzen**; CDW-cijfers zijn **typische benchmarks, geen live quotes** (zo gelabeld). Framing = "ontcijfer de balie / vermijd de counter-upsell".
 Verstuur vanuit snoeckanthony5. E-mails geverifieerd; borderline = her-checken vóór verzenden.
