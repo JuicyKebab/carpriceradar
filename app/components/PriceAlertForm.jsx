@@ -27,20 +27,24 @@ export default function PriceAlertForm({ iata, city, slug }) {
 
   return (
     <div className="card">
-      {state === "done" ? (
-        <div role="status">
-          <div className="big" style={{ fontSize: "1.3rem" }}>You&apos;re set.</div>
-          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-            We&apos;ll email {email} if {iata} rental prices drop
-            {date ? ` before ${date}` : ""}. One email, no spam.
-          </p>
-        </div>
-      ) : (
+      <div role="status" aria-live="polite">
+        {state === "done" && (
+          <div>
+            <h3 className="big" style={{ fontSize: "1.3rem", margin: 0 }}>You&apos;re set.</h3>
+            <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+              We&apos;ll email {email} if {iata} rental prices drop
+              {date ? ` before ${date}` : ""}. One email, no spam.
+            </p>
+          </div>
+        )}
+        {state === "error" && <p className="faint" style={{ margin: "0 0 8px" }}>Something went wrong, please try again.</p>}
+      </div>
+      {state !== "done" && (
         <>
           <div className="faint">Not booking yet?</div>
-          <div className="big" style={{ fontSize: "1.3rem", marginTop: 4 }}>
+          <h3 className="big" style={{ fontSize: "1.3rem", marginTop: 4, marginBottom: 0 }}>
             Get an email when {city} ({iata}) rental prices drop
-          </div>
+          </h3>
           <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
             Tell us your pickup date and we&apos;ll let you know if the price falls
             before you travel.
@@ -57,7 +61,7 @@ export default function PriceAlertForm({ iata, city, slug }) {
               placeholder="you@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border)" }}
+              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--control-border)" }}
             />
             </div>
             <div style={{ flex: "0 1 170px", display: "flex", flexDirection: "column" }}>
@@ -67,18 +71,15 @@ export default function PriceAlertForm({ iata, city, slug }) {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--border)" }}
+              style={{ padding: "10px 12px", fontSize: 16, borderRadius: 8, border: "1px solid var(--control-border)" }}
             />
             </div>
             <button type="submit" className="btn accent" style={{ alignSelf: "flex-end" }} disabled={state === "sending"}>
               {state === "sending" ? "Setting up..." : "Alert me"}
             </button>
           </form>
-          <p className="faint" style={{ marginTop: 8 }}>
+          <p className="faint" style={{ marginTop: 8, marginBottom: 0 }}>
             We keep your email only for this alert. To have it deleted, write to hello@carpriceradar.com.
-          </p>
-          <p role="status" aria-live="polite" className="faint" style={{ marginTop: 0 }}>
-            {state === "error" ? "Something went wrong, please try again." : ""}
           </p>
         </>
       )}

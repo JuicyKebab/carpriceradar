@@ -32,12 +32,14 @@ function InfoSection({ title, rows, note }) {
       <div className="wrap">
         <div className="section-head"><h2>{title}</h2></div>
         <div className="card">
+          <dl className="info-list">
           {rows.map((r) => (
             <div className="info-row" key={r.k}>
-              <div className="k">{r.k}</div>
-              <div className="v">{r.v}</div>
+              <dt className="k">{r.k}</dt>
+              <dd className="v">{r.v}</dd>
             </div>
           ))}
+          </dl>
           {note && <p className="muted" style={{ marginBottom: 0 }}>{note}</p>}
         </div>
       </div>

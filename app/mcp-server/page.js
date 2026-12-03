@@ -32,7 +32,7 @@ export default function McpServerPage() {
     <div className="mcpp">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <style>{`
-        .mcpp { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, -apple-system, sans-serif; color: #1a1a1a; line-height: 1.6; }
+        .mcpp { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, -apple-system, sans-serif; color: #1a1a1a; background: #fff; border-radius: 12px; line-height: 1.6; }
         .mcpp h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; margin: 0 0 10px; }
         .mcpp-sub { font-size: 1.1rem; color: #555; margin: 0 0 36px; }
         .mcpp h2 { font-size: 1.3rem; margin: 36px 0 12px; }
