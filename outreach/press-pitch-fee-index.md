@@ -245,3 +245,9 @@ GAP IN OUR OWN INDEX: the live fee index has no rows for Denver (DEN) or Nashvil
 ## UPDATE 2026-12-03 (5): competitor-citation target
 Money Crashers, Andrew Schrage, https://www.moneycrashers.com/off-airport-car-rental/ (1-2 Dec 2026): cites DWU Consulting July 2026 survey (CFC $3 Dulles to $12 LAX). Pitch as additional data source, not a correction. Contact page https://www.moneycrashers.com/contact/ (no email found). Compare our index figures against DWU before pitching (LAX $9 in our index vs $12 in DWU: unresolved, check LAX schedule first).
 No third-party pages found citing DiscoverCars or AutoSlash fee figures.
+
+---
+
+## CORRECTION 2026-12-03 (verified in Gmail Sent folder)
+ALREADY SENT from hello@carpriceradar.com (2-3 Dec 2026): WKMG (evonancken@), AutoSlash (support@), Frugal Confessions, Consumer Rescue, KIRO7, Kiplinger, Jalopnik, NerdWallet, TPG, WCPO. Earlier "nothing sent" notes are outdated.
+Still unsent drafts: Hawaii Travel with Kids, Hawaii's Best Travel, Inside Our Suitcase, View from the Wing, K99 (Matt Sparx, Townsquare).
