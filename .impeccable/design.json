@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: CarPriceRadar",
+  "extensions": {
+    "colorMeta": {
+      "brand": { "role": "primary", "displayName": "Signal Blue", "canonical": "#0b5cff", "tonalRamp": ["#031a4d","#063aa8","#0b5cff","#3d7fff","#6fa1ff","#a3c3ff","#d1e1ff","#eef4ff"] },
+      "accent": { "role": "secondary", "displayName": "Beacon Orange", "canonical": "#ff6b3d", "tonalRamp": ["#4d1500","#992900","#e04a1a","#ff6b3d","#ff8f6b","#ffb39a","#ffd7ca","#fff1ec"] },
+      "canvas": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f7f8fa", "tonalRamp": ["#141a24","#5a6472","#676f7e","#a0a7b3","#c9cfd9","#e3e7ee","#f1f3f7","#f7f8fa"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "h1 and hero." },
+      "headline": { "displayName": "Headline", "purpose": "h2 section titles." },
+      "title": { "displayName": "Title", "purpose": "h3, FAQ summaries, info keys." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs at 1.6 line height." },
+      "label": { "displayName": "Label", "purpose": "Uppercase hero eyebrow." }
+    },
+    "shadows": [
+      { "name": "card-ambient", "value": "0 1px 2px rgba(20,26,36,0.04), 0 8px 24px rgba(20,26,36,0.06)", "purpose": "All cards." },
+      { "name": "brand-glow", "value": "0 6px 18px color-mix(in srgb, #0b5cff 32%, transparent)", "purpose": "Primary button." },
+      { "name": "accent-glow", "value": "0 6px 18px color-mix(in srgb, #ff6b3d 34%, transparent)", "purpose": "Accent button." },
+      { "name": "pill-lift", "value": "0 2px 8px rgba(0,0,0,0.18)", "purpose": "Cookie preferences button." }
+    ],
+    "motion": [
+      { "name": "button-lift", "value": "transform 0.08s ease, box-shadow 0.15s ease", "purpose": "Button hover lift." },
+      { "name": "card-lift", "value": "transform 0.1s ease, border-color 0.15s ease", "purpose": "Airport card hover." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "420px" },
+      { "name": "sm", "value": "520px" },
+      { "name": "md", "value": "760px" },
+      { "name": "lg", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Main call to action in brand blue.",
+      "html": "<button class=\"ds-btn\">Compare fees</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:9px;background:#0b5cff;color:#fff;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:9px;border:0;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,#0b5cff 32%,transparent);transition:transform .08s ease,box-shadow .15s ease}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:focus-visible{outline:3px solid #063aa8;outline-offset:2px}"
+    },
+    {
+      "name": "Accent Button", "kind": "button", "refersTo": "button-accent",
+      "description": "Orange CTA with dark text, used for price alert submit.",
+      "html": "<button class=\"ds-btn-accent\">Alert me</button>",
+      "css": ".ds-btn-accent{display:inline-flex;align-items:center;background:#ff6b3d;color:#141a24;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:9px;border:0;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,#ff6b3d 34%,transparent);transition:transform .08s ease}.ds-btn-accent:hover{transform:translateY(-1px)}.ds-btn-accent:focus-visible{outline:3px solid #063aa8;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button", "kind": "button", "refersTo": "button-ghost",
+      "description": "Secondary action with hairline border.",
+      "html": "<button class=\"ds-btn-ghost\">How it works</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#0b5cff;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:9px;border:1.5px solid #e3e7ee;cursor:pointer;transition:transform .08s ease}.ds-btn-ghost:hover{transform:translateY(-1px)}.ds-btn-ghost:focus-visible{outline:3px solid #063aa8;outline-offset:2px}"
+    },
+    {
+      "name": "Airport Card", "kind": "card", "refersTo": "card",
+      "description": "Link card showing IATA code, city and country.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-iata\">LHR</span><span class=\"ds-city\">London</span><span class=\"ds-country\">United Kingdom</span></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(20,26,36,.04),0 8px 24px rgba(20,26,36,.06);text-decoration:none;color:#141a24;transition:transform .1s ease,border-color .15s ease}.ds-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,#0b5cff 45%,#e3e7ee)}.ds-iata{font-weight:800;font-size:1.35rem;letter-spacing:-.01em}.ds-city{font-weight:650}.ds-country{color:#676f7e;font-size:.86rem}"
+    },
+    {
+      "name": "Chip", "kind": "chip", "refersTo": "chip",
+      "description": "Pill tag for facts and filters.",
+      "html": "<span class=\"ds-chip\">Shuttle pickup</span>",
+      "css": ".ds-chip{font-size:.86rem;font-weight:600;padding:6px 12px;border-radius:999px;background:#f1f3f7;border:1px solid #e3e7ee;color:#5a6472}"
+    },
+    {
+      "name": "Text Input", "kind": "input", "refersTo": "input",
+      "description": "Email and date field with label above.",
+      "html": "<label class=\"ds-label\" for=\"e\">Email address</label><input class=\"ds-input\" id=\"e\" type=\"email\" placeholder=\"you@example.com\">",
+      "css": ".ds-label{display:block;color:#676f7e;font-size:.9rem;margin-bottom:4px}.ds-input{padding:10px 12px;font-size:16px;border-radius:8px;border:1px solid #e3e7ee;background:#fff;color:#141a24}.ds-input:focus-visible{outline:3px solid #063aa8;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation", "kind": "nav", "refersTo": "card",
+      "description": "Sticky frosted header with orange-dot logo.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#\"><span class=\"ds-dot\"></span>CarPriceRadar</a><nav class=\"ds-nav\"><a href=\"#\">Airports</a><a href=\"#\">Fees</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:8px 20px;background:color-mix(in srgb,#f7f8fa 85%,transparent);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid #e3e7ee}.ds-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:#141a24;text-decoration:none}.ds-dot{width:11px;height:11px;border-radius:50%;background:#ff6b3d;box-shadow:0 0 0 4px color-mix(in srgb,#ff6b3d 22%,transparent)}.ds-nav{display:flex;gap:10px;font-size:.95rem;font-weight:600}.ds-nav a{color:#5a6472;text-decoration:none;padding:11px 6px}.ds-nav a:hover{text-decoration:underline}"
+    },
+    {
+      "name": "FAQ Item", "kind": "custom", "refersTo": "card",
+      "description": "Native details accordion.",
+      "html": "<details class=\"ds-faq\"><summary>Is the airport fee included?</summary><p>Usually yes.</p></details>",
+      "css": ".ds-faq{border:1px solid #e3e7ee;border-radius:9px;padding:14px 18px;background:#fff}.ds-faq summary{font-weight:700;cursor:pointer;list-style:none}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq[open] summary{margin-bottom:8px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departures Board Clerk",
+    "overview": "A plain, trustworthy lookup desk: pale cool-grey canvas, white cards, one confident blue, one warm orange used sparingly. Hierarchy comes from weight and size of one sans family, not decoration.",
+    "keyCharacteristics": ["Light theme only; no dark mode is defined.", "Single typeface (Geist) with system fallback; weight carries hierarchy.", "Blue is the action and link color; orange is the single warm highlight.", "Soft, low-contrast shadows and 1px hairline borders on white cards.", "Accessibility baked in: visible 3px focus ring, skip link, large tap targets, reduced-motion override."],
+    "rules": [
+      { "name": "The One Warm Voice Rule", "body": "Orange appears only as the logo dot and the accent CTA. Everything interactive otherwise is blue.", "section": "colors" },
+      { "name": "The Dark Text on Orange Rule", "body": "Orange fills always carry ink text, never white.", "section": "colors" },
+      { "name": "The Tight Heading Rule", "body": "Headings use -0.02em tracking and 1.15 line height; body never gets negative tracking.", "section": "typography" },
+      { "name": "The Colored Glow Rule", "body": "A filled button's shadow is tinted with its own fill color, never neutral grey.", "section": "elevation" }
+    ],
+    "dos": ["Do build pages from .wrap, section, .card, .grid.cols-N and the existing CSS variables before adding new styles.", "Do keep blue for actions and links, orange for the logo dot and the single accent CTA.", "Do keep body copy in Ink or Soft Ink and captions in Faint Ink (#676f7e); do not go lighter.", "Do keep 16px input text and tap targets of roughly 44px on links.", "Do honor prefers-reduced-motion for any new transition."],
+    "donts": ["Don't use white text on the orange accent.", "Don't add gradients, dark mode, or decorative imagery; none exist in the shipped system.", "Don't use neutral grey shadows on buttons; tint with the fill color.", "Don't hardcode hex values in components; use the :root variables.", "Don't add more inline spacing one-offs; promote repeated ones to classes."]
+  }
+}
