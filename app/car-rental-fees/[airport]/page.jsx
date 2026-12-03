@@ -97,12 +97,14 @@ export default async function AirportFeePage({ params }) {
           <div className="wrap">
             <div className="section-head"><h2>The fee breakdown at {a.city} ({a.iata})</h2></div>
             <div className="card">
-              {feeTable.rows.map((r) => (
-                <div className="info-row" key={r.k}>
-                  <div className="k">{r.k}</div>
-                  <div className="v">{r.v}</div>
-                </div>
-              ))}
+              <dl className="info-list">
+                {feeTable.rows.map((r) => (
+                  <div className="info-row" key={r.k}>
+                    <dt className="k">{r.k}</dt>
+                    <dd className="v">{r.v}</dd>
+                  </div>
+                ))}
+              </dl>
               {feeTable.example && (
                 <p className="muted" style={{ marginTop: 16, marginBottom: 0 }}>{feeTable.example}</p>
               )}
