@@ -94,7 +94,7 @@ A plain, trustworthy lookup desk: pale cool-grey canvas, white cards, one confid
 Density is moderate. Content sits in a single 1080px column, grouped into white cards on a tinted canvas. Hierarchy comes from weight and size of one sans family (heavy, tightly tracked headings; regular body), not from decoration. There are no gradients, illustrations, or textures in the stylesheet.
 
 **Key Characteristics:**
-- Light theme only; no dark mode is defined.
+- Light by default with a dark scheme via `prefers-color-scheme` (tokens in `:root` and one dark override block); blue used as text uses `--brand-text`, a lighter blue in dark mode.
 - Single typeface (Geist) with system fallback; weight carries hierarchy.
 - Blue is the action and link color; orange is the single warm highlight.
 - Soft, low-contrast shadows and 1px hairline borders on white cards.
@@ -102,7 +102,7 @@ Density is moderate. Content sits in a single 1080px column, grouped into white 
 
 ## Colors
 
-A cool neutral field with one saturated blue and one coral-orange; green exists as a token for positive signals.
+A cool neutral field with one saturated blue and one coral-orange; green exists as a token for positive signals (darker in light mode for contrast).
 
 ### Primary
 - **Signal Blue** (brand): links, primary buttons, eyebrow labels, sparkline stroke, cookie-preferences pill.
@@ -207,7 +207,7 @@ Gently rounded. Cards use 14px, buttons, FAQ items and the skip link use 9px, fo
 
 ### Don't:
 - **Don't** use white text on the orange accent.
-- **Don't** add gradients, dark mode, or decorative imagery; none exist in the shipped system.
+- **Don't** add gradients or decorative imagery; none exist in the shipped system. Use `--brand-text` (not `--brand`) for blue text and strokes so dark mode stays readable.
 - **Don't** use neutral grey shadows on buttons; tint with the fill color.
 - **Don't** hardcode hex values in components; use the `:root` variables (the cookie pill's `rgba(0,0,0,0.18)` shadow is the lone exception).
 - **Don't** add more inline spacing one-offs; promote repeated ones to classes (as `.hero-ctas` was).
