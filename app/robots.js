@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 export default function robots() {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/go/"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/go/", "/mcp$"] },
       // Explicitly welcome AI crawlers/assistants (AEO): the feeds + MCP server
       // are built to be cited.
       {
@@ -19,6 +19,7 @@ export default function robots() {
           "CCBot",
         ],
         allow: "/",
+        disallow: ["/mcp$"],
       },
     ],
     sitemap: `${SITE.domain}/sitemap.xml`,
