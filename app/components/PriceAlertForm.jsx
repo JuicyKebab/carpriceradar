@@ -75,7 +75,7 @@ export default function PriceAlertForm({ iata, city, slug }) {
             </button>
           </form>
           <p className="faint" style={{ marginTop: 8 }}>
-            One email, no spam. Unsubscribe anytime.
+            We keep your email only for this alert. To have it deleted, write to hello@carpriceradar.com.
           </p>
           <p role="status" aria-live="polite" className="faint" style={{ marginTop: 0 }}>
             {state === "error" ? "Something went wrong, please try again." : ""}
