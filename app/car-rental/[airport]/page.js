@@ -330,18 +330,20 @@ export default async function AirportPage({ params }) {
         <div className="wrap">
           <div className="section-head"><h2>{a.city} ({a.iata}) rental car center: where it is and how to get there</h2></div>
           <div className="card">
+            <dl className="info-list">
             <div className="info-row">
-              <div className="k">Rental center</div>
-              <div className="v">{a.rentalCenter}</div>
+              <dt className="k">Rental center</dt>
+              <dd className="v">{a.rentalCenter}</dd>
             </div>
             <div className="info-row">
-              <div className="k">Driving & tolls</div>
-              <div className="v">{a.localDriving}</div>
+              <dt className="k">Driving & tolls</dt>
+              <dd className="v">{a.localDriving}</dd>
             </div>
             <div className="info-row">
-              <div className="k">Terminals</div>
-              <div className="v">{a.terminals.join(", ")}</div>
+              <dt className="k">Terminals</dt>
+              <dd className="v">{a.terminals.join(", ")}</dd>
             </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -351,35 +353,37 @@ export default async function AirportPage({ params }) {
         <div className="wrap">
           <div className="section-head"><h2>Returning your rental car at {a.city} Airport ({a.iata})</h2></div>
           <div className="card">
+            <dl className="info-list">
             <div className="info-row">
-              <div className="k">Where to go</div>
-              <div className="v">
+              <dt className="k">Where to go</dt>
+              <dd className="v">
                 Follow the rental car return signs on the approach roads. Most brands take the car back at the
                 same rental center where you collected it, unless your booking names a different drop-off.
-              </div>
+              </dd>
             </div>
             <div className="info-row">
-              <div className="k">Getting to your terminal</div>
-              <div className="v">
+              <dt className="k">Getting to your terminal</dt>
+              <dd className="v">
                 The shuttle or train that links the rental center and the terminals runs both ways, so use
                 the route described above in reverse.
-              </div>
+              </dd>
             </div>
             <div className="info-row">
-              <div className="k">Fuel</div>
-              <div className="v">
+              <dt className="k">Fuel</dt>
+              <dd className="v">
                 Check your fuel policy. Full-to-full is usually cheapest: refuel a short drive from the airport
                 rather than right next to it, and keep the receipt, since a partial tank triggers the rental
                 company&apos;s refuelling fee.
-              </div>
+              </dd>
             </div>
             <div className="info-row">
-              <div className="k">Time to allow</div>
-              <div className="v">
+              <dt className="k">Time to allow</dt>
+              <dd className="v">
                 Leave time for refuelling, the return inspection and the trip from the rental center to your
                 terminal, and hand the car back well before check-in closes.
-              </div>
+              </dd>
             </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -390,12 +394,14 @@ export default async function AirportPage({ params }) {
           <div className="wrap">
             <div className="section-head"><h2>Good to know before you book at {a.iata}</h2></div>
             <div className="card">
+              <dl className="info-list">
               {goodToKnow.map((r) => (
                 <div className="info-row" key={r.k}>
-                  <div className="k">{r.k}</div>
-                  <div className="v">{r.v}</div>
+                  <dt className="k">{r.k}</dt>
+                  <dd className="v">{r.v}</dd>
                 </div>
               ))}
+              </dl>
             </div>
           </div>
         </section>
@@ -414,12 +420,14 @@ export default async function AirportPage({ params }) {
                   {climate.hotHigh >= 35 ? " Check the A/C blows cold before you leave the lot in summer." : ""}
                 </p>
               )}
+              <dl className="info-list">
               {drives.map((d) => (
                 <div className="info-row" key={d.to}>
-                  <div className="k">{d.to}</div>
-                  <div className="v">{formatDistance(d.km, a)}, about {driveTime(d.mins)} by car</div>
+                  <dt className="k">{d.to}</dt>
+                  <dd className="v">{formatDistance(d.km, a)}, about {driveTime(d.mins)} by car</dd>
                 </div>
               ))}
+              </dl>
             </div>
           </div>
         </section>

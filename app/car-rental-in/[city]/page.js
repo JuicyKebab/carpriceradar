@@ -164,18 +164,20 @@ export default async function CityPage({ params }) {
                   {a.name} ({a.iata})
                 </div>
               )}
+              <dl className="info-list">
               <div className="info-row">
-                <div className="k">Rental center</div>
-                <div className="v">{a.rentalCenter}</div>
+                <dt className="k">Rental center</dt>
+                <dd className="v">{a.rentalCenter}</dd>
               </div>
               <div className="info-row">
-                <div className="k">Driving &amp; tolls</div>
-                <div className="v">{a.localDriving}</div>
+                <dt className="k">Driving &amp; tolls</dt>
+                <dd className="v">{a.localDriving}</dd>
               </div>
               <div className="info-row">
-                <div className="k">Terminals</div>
-                <div className="v">{a.terminals.join(", ")}</div>
+                <dt className="k">Terminals</dt>
+                <dd className="v">{a.terminals.join(", ")}</dd>
               </div>
+              </dl>
             </div>
           ))}
         </div>
@@ -194,12 +196,14 @@ export default async function CityPage({ params }) {
               instead of heading to an airport rental center. Addresses are the suppliers&apos; own.
             </p>
             <div className="card">
+              <dl className="info-list">
               {downtownPickups.map((p) => (
                 <div className="info-row" key={`${p.supplier}-${p.address}`}>
-                  <div className="k">{p.supplier} &middot; {p.area}</div>
-                  <div className="v">{p.address}</div>
+                  <dt className="k">{p.supplier} &middot; {p.area}</dt>
+                  <dd className="v">{p.address}</dd>
                 </div>
               ))}
+              </dl>
             </div>
           </div>
         </section>
@@ -230,12 +234,14 @@ export default async function CityPage({ params }) {
                       {a.name} ({a.iata})
                     </div>
                   )}
+                  <dl className="info-list">
                   {rows.map((r) => (
                     <div className="info-row" key={r.k}>
-                      <div className="k">{r.k}</div>
-                      <div className="v">{r.v}</div>
+                      <dt className="k">{r.k}</dt>
+                      <dd className="v">{r.v}</dd>
                     </div>
                   ))}
+                  </dl>
                 </div>
               );
             })}
@@ -269,12 +275,14 @@ export default async function CityPage({ params }) {
                       {climate.hotHigh >= 35 ? " Check the A/C blows cold before you leave the lot in summer." : ""}
                     </p>
                   )}
+                  <dl className="info-list">
                   {drives.map((dv) => (
                     <div className="info-row" key={dv.to}>
-                      <div className="k">{dv.to}</div>
-                      <div className="v">{formatDistance(dv.km, a)}, about {driveTime(dv.mins)} by car</div>
+                      <dt className="k">{dv.to}</dt>
+                      <dd className="v">{formatDistance(dv.km, a)}, about {driveTime(dv.mins)} by car</dd>
                     </div>
                   ))}
+                  </dl>
                 </div>
               );
             })}
