@@ -62,7 +62,7 @@ const datasetJsonLd = {
 };
 
 function pct(f) {
-  return typeof f.concessionPct === "number" ? `${f.concessionPct}%` : "—";
+  return typeof f.concessionPct === "number" ? `${f.concessionPct}%` : "not confirmed";
 }
 function cfc(f, sym) {
   if (typeof f.cfcPerDay === "number") {
@@ -117,8 +117,9 @@ export default function FeeIndex() {
             The ranking column is honest arithmetic, not a headline grab: for each airport we take a {topSym}
             {BASE}/day base rate and add the documented concession fee (charged as a percentage of the base) plus the
             per-day facility charge. That is the extra you pay <em>per day</em>, before state and local tax stacks on
-            top. Airports whose concession fee is only published as a range are left out of that column rather than
-            averaged — you&apos;ll see a dash.
+            top. Where we could not confirm a single concession percentage (it is published only as a range, or not at
+            all), the row shows &quot;not confirmed&quot; and its total reads &quot;at least&quot;: it counts the facility
+            charge only, so the real figure is higher. Those rows are not averaged or guessed.
           </p>
         </div>
       </section>
@@ -150,7 +151,7 @@ export default function FeeIndex() {
                       </th>
                       <td style={td}>{pct(r.f)}</td>
                       <td style={{ ...td, whiteSpace: "nowrap" }}>{cfc(r.f, sym)}</td>
-                      <td style={{ ...td, whiteSpace: "nowrap", fontWeight: 700 }}>+{sym}{r.bite.toFixed(2)}</td>
+                      <td style={{ ...td, whiteSpace: "nowrap", fontWeight: 700 }}>{typeof r.f.concessionPct === "number" ? "" : "at least "}+{sym}{r.bite.toFixed(2)}</td>
                     </tr>
                   );
                 })}
@@ -161,7 +162,8 @@ export default function FeeIndex() {
             *Added per day on a {topSym}{BASE}/day base rate: the documented concession fee ({topSym}
             {BASE} × the percentage) plus the per-day facility charge, before state and local tax. A flat
             per-rental facility charge (for example San Francisco&apos;s) is shown in the facility column but not in
-            the per-day total, because it is billed once rather than daily.
+            the per-day total, because it is billed once rather than daily. Rows marked &quot;at least&quot; have no
+            confirmed concession fee, so treat them as a lower bound.
           </p>
         </div>
       </section>
