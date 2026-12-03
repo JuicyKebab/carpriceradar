@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
-import PriceAlertForm from "@/app/components/PriceAlertForm";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { buildFeeTable } from "@/lib/feeTable";
@@ -285,12 +284,6 @@ export default async function AirportPage({ params }) {
         </div>
       </section>
 
-      {/* Price-drop alert — captures not-ready visitors + seeds price history */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <PriceAlertForm iata={a.iata} city={a.city} slug={a.slug} />
-        </div>
-      </section>
 
       {/* Quantified fee table — real concession/CFC/tax numbers, with a worked
           example. Rows and the example omit anything not in the data. */}
