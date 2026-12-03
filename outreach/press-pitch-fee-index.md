@@ -199,3 +199,23 @@ Researched & verified 2026-11-30 (WebSearch/WebFetch). All NEW (no overlap with 
 - Direct personal public emails verified and reproduced: Michelle Couch-Friedman (consumerrescue.org author page) and Amanda Grossman (frugalconfessions.com contact page). Jesse Jones = public KIRO 7 consumer-desk inbox (consumer@kiro7.com), not a personal address. Daniel Bortz = Kiplinger outlet inbox only (kiplinger@futurenet.com). AutoSlash = general support@ only.
 - No private emails guessed. 9NEWS/Denver Gazette/Upgraded Points/Clark.com/thetraveler.org have no public byline email found, contact via site only, stated explicitly.
 - Fit types: AutoSlash/Clark/Upgraded Points/Kiplinger/Frugal Confessions = "fee-explainer / data-citation" (our ranked index upgrades their evergreen pieces); Consumer Rescue = active-coverage advocate; KIRO 7/9NEWS/Denver Gazette = "local proof-of-demand" tied to airports in our set (SEA, DEN).
+
+---
+
+## UPDATE 2026-12-03: round 3 targets (verified by search, nothing sent)
+
+Top airports by fee burden on a $50/day base: LAX +14.55, MCO +14.50, ATL +14.05, ORD +13.00, DFW +12.50,
+AUS +12.25, PHX +11.55, TPA +11.50, DTW +11.50, MSP +11.46, PDX +11.00, LAS +10.50, HNL +10.05, SLC +10.00, SEA +9.11.
+
+Gmail draft created (not sent; set From to hello@carpriceradar.com): WKMG ClickOrlando, Erik von Ancken
+(evonancken@wkmg.com, printed on his byline; his Orlando fee story is from Sep 2024, so this is a lead, not proven 2025-2026 coverage).
+
+Form or other (do by hand):
+- Beat of Hawaii, Jeff Tucker and Rob Kvidt (rental-car tax piece, 6 Apr 2026): https://beatofhawaii.com/contact-us/ (media inquiries only). HNL +10.05.
+- Frommer's, Jason Cochran (ways to save on rental cars, 16 Jun 2026): https://www.frommers.com/about/press-room. His "10-30% cheaper off-site" claim is backed by the index.
+- SFGATE, Christine Hitt (Hawaii rental prices, 1 Mar 2026): no contact found.
+- The Traveler (thetraveler.org), Jolyon Zivkov (airport car-hire data, 18 Nov 2026): contact@thetraveler.org; affiliate-driven, low authority, skipped.
+- ABC15 Phoenix, John Matarese: form only; same person as WCPO, weak.
+
+Not verified (pages blocked): WFTV Action 9, Denver7, KDVR, Review-Journal, Civil Beat, Consumer Reports.
+Gap: no verified 2025-2026 local reporter for LAX, ATL, ORD, DFW, AUS, TPA, MSP, PDX, SLC, SEA, LAS. Needs a browser session.
