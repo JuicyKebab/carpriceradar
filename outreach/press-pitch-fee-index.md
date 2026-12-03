@@ -230,3 +230,12 @@ Figures (fee index, $50/day base): LAX +14.55, MCO +14.50, ATL +14.05, TPA +11.5
 Form only: Your Mileage May Vary (Sharon H., MCO), Discover with Dheeraj, Vegas4Locals, Ordinary Traveler (weak: affiliate roundup of competitors).
 Not drafted: Hawaii-Guide.com (media-only address victoria@guideofus.com; its rental cost calculator is a good place to be cited), The Nature Seekers (SEO site, support@), theroute-66.com (info@, Rentalcars affiliate).
 Gaps: no verified small blog for ATL, ORD, DFW, AUS, PDX, SLC, SEA, DEN or California airports.
+
+---
+
+## UPDATE 2026-12-03 (3): stale-content search found very little
+
+No drafts. Candidates: K99 Colorado (16 Nov 2022: DIA fee $2.15, proposed $6; Denver ordinance now $6 per day, may be raised to $10, a third-party site says $10, unverified), contacts only via k99.com/report-an-inaccuracy/ or station staff addresses.
+Moguldom (May 2023, LAX 11.11% + $9 up to 5 days): matches our index, not stale; data@moguldom.com.
+Matador Network (Sep 2024, base daily rates only, no fees): no working contact found.
+GAP IN OUR OWN INDEX: the live fee index has no rows for Denver (DEN) or Nashville (BNA), exactly where 2022-2024 CFC changes sit. Nashville CFC reportedly $10/day since July 2026 (MNAA rate sheet), /car-rental/nashville returns 404, /car-rental/denver exists. Verify against airport schedules, then add DEN and BNA to strengthen the hook.
