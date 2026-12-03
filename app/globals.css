@@ -173,3 +173,17 @@ details.faq[open] summary { margin-bottom: 8px; }
 /* Hide revisit button while the banner is still shown. */
 body:has(#cc-main .cm--show) .cpr-cc-revisit { display: none; }
 #cc-main { --cc-z-index: 2147483647; }
+
+/* Fee index: proportional bar, mobile cards */
+.fi-bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--surface-2, #eef1f6); max-width: 170px; }
+.fi-bar > span { display: block; height: 100%; border-radius: 2px; background: var(--accent, #ff6b3d); }
+.fi-cards { display: none; list-style: none; margin: 0; padding: 0; }
+.fi-card { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.fi-card-top { display: flex; gap: 10px; align-items: baseline; }
+.fi-rank { color: var(--ink-faint); font-weight: 700; }
+.fi-big { margin: 4px 0 0; font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
+.fi-line { margin: 4px 0 0; font-size: 14px; color: var(--ink-soft, var(--ink-faint)); }
+@media (max-width: 559px) {
+  .fi-table-wrap { display: none; }
+  .fi-cards { display: block; }
+}

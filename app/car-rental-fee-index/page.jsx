@@ -27,6 +27,7 @@ const NO_CFC = COVERED.filter((r) => r.f.cfcNone);
 // listed, not ranked. (We never invent the surcharge number.)
 const VAT_ONLY = COVERED.filter((r) => typeof r.f.vatPct === "number");
 
+const MAX_BITE = RANKED.length ? RANKED[0].bite : 1;
 const top = RANKED[0];
 const topSym = top ? currencySymbol(top.a.currency) : "$";
 
@@ -70,7 +71,20 @@ function cfc(f, sym) {
   }
   if (typeof f.cfcPerContract === "number") return `${sym}${f.cfcPerContract.toFixed(2)}/rental`;
   if (f.cfcNone) return "none";
-  return "—";
+  return null;
+}
+// A bare dash is not announced reliably, so pair it with hidden text.
+function Cell({ v }) {
+  if (v) return v;
+  return (
+    <>
+      <span aria-hidden="true">—</span>
+      <span className="sr-only">not listed</span>
+    </>
+  );
+}
+function addedLabel(r, sym) {
+  return `${typeof r.f.concessionPct === "number" ? "" : "at least "}+${sym}${r.bite.toFixed(2)}`;
 }
 
 export default function FeeIndex() {
@@ -128,7 +142,12 @@ export default function FeeIndex() {
       <section style={{ paddingTop: 8 }}>
         <div className="wrap">
           <div className="section-head"><h2>Ranked: the per-day fee bite on a {topSym}{BASE}/day rental</h2></div>
-          <div role="region" aria-label="Fee ranking table" tabIndex={0} style={{ overflowX: "auto" }}>
+          <p className="muted fi-legend" style={{ margin: "0 0 10px", maxWidth: 680, fontSize: 14 }}>
+            How to read this: the bold figure is the extra you pay per day on a {topSym}{BASE}/day rental. The bar
+            shows it against the steepest airport. &quot;At least&quot; means the concession fee is not confirmed, so
+            the real figure is higher.
+          </p>
+          <div className="fi-table-wrap" role="region" aria-label="Fee ranking table, scrolls sideways on small screens" tabIndex={0} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
               <caption className="sr-only">Airports ranked by added daily fee</caption>
               <thead>
@@ -137,7 +156,7 @@ export default function FeeIndex() {
                   <th scope="col" style={th}>Airport</th>
                   <th scope="col" style={th}>Concession fee</th>
                   <th scope="col" style={th}>Facility charge</th>
-                  <th scope="col" style={{ ...th, whiteSpace: "nowrap" }}>Added per day*</th>
+                  <th scope="col" style={{ ...th, whiteSpace: "nowrap", minWidth: 190 }}>Added per day*</th>
                 </tr>
               </thead>
               <tbody>
@@ -150,14 +169,34 @@ export default function FeeIndex() {
                         <Link href={`/car-rental-fees/${r.a.slug}`}>{r.a.city} ({r.a.iata})</Link>
                       </th>
                       <td style={td}>{pct(r.f)}</td>
-                      <td style={{ ...td, whiteSpace: "nowrap" }}>{cfc(r.f, sym)}</td>
-                      <td style={{ ...td, whiteSpace: "nowrap", fontWeight: 700 }}>{typeof r.f.concessionPct === "number" ? "" : "at least "}+{sym}{r.bite.toFixed(2)}</td>
+                      <td style={{ ...td, whiteSpace: "nowrap" }}><Cell v={cfc(r.f, sym)} /></td>
+                      <td style={{ ...td, whiteSpace: "nowrap" }}>
+                        <span style={{ fontWeight: 800, fontSize: 16 }}>{addedLabel(r, sym)}</span>
+                        <span className="fi-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((r.bite / MAX_BITE) * 100))}%` }} /></span>
+                      </td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
+          <ol className="fi-cards" aria-label="Airports ranked by added daily fee">
+            {RANKED.map((r, i) => {
+              const sym = currencySymbol(r.a.currency);
+              return (
+                <li key={r.a.slug} className="fi-card">
+                  <div className="fi-card-top">
+                    <span className="fi-rank">#{i + 1}</span>
+                    <Link href={`/car-rental-fees/${r.a.slug}`}>{r.a.city} ({r.a.iata})</Link>
+                  </div>
+                  <p className="fi-big"><span className="sr-only">Added per day: </span>{addedLabel(r, sym)}</p>
+                  <span className="fi-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((r.bite / MAX_BITE) * 100))}%` }} /></span>
+                  <p className="fi-line">Concession fee: {pct(r.f)}</p>
+                  <p className="fi-line">Facility charge: <Cell v={cfc(r.f, sym)} /></p>
+                </li>
+              );
+            })}
+          </ol>
           <p className="faint" style={{ marginTop: 14, maxWidth: 680 }}>
             *Added per day on a {topSym}{BASE}/day base rate: the documented concession fee ({topSym}
             {BASE} × the percentage) plus the per-day facility charge, before state and local tax. A flat
