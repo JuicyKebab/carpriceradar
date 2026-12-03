@@ -219,3 +219,14 @@ Form or other (do by hand):
 
 Not verified (pages blocked): WFTV Action 9, Denver7, KDVR, Review-Journal, Civil Beat, Consumer Reports.
 Gap: no verified 2025-2026 local reporter for LAX, ATL, ORD, DFW, AUS, TPA, MSP, PDX, SLC, SEA, LAS. Needs a browser session.
+
+---
+
+## UPDATE 2026-12-03 (2): independent blogs, round 4 (Gmail drafts, not sent)
+
+Drafts (set From to hello@carpriceradar.com): Hawaii Travel with Kids (marcie@hawaiitravelwithkids.com), Hawaii's Best Travel (aloha@hawaiisbesttravel.com, written "aloha [at]" on the contact page),
+Inside Our Suitcase (cora@insideoursuitcase.com), View from the Wing / Gary Leff (gary@viewfromthewing.com, on the About page).
+Figures (fee index, $50/day base): LAX +14.55, MCO +14.50, ATL +14.05, TPA +11.50, HNL +10.05 (11.11% concession + $4.50 facility charge), JFK/LGA no facility fee.
+Form only: Your Mileage May Vary (Sharon H., MCO), Discover with Dheeraj, Vegas4Locals, Ordinary Traveler (weak: affiliate roundup of competitors).
+Not drafted: Hawaii-Guide.com (media-only address victoria@guideofus.com; its rental cost calculator is a good place to be cited), The Nature Seekers (SEO site, support@), theroute-66.com (info@, Rentalcars affiliate).
+Gaps: no verified small blog for ATL, ORD, DFW, AUS, PDX, SLC, SEA, DEN or California airports.
