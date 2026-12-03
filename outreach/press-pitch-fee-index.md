@@ -239,3 +239,9 @@ No drafts. Candidates: K99 Colorado (16 Nov 2022: DIA fee $2.15, proposed $6; De
 Moguldom (May 2023, LAX 11.11% + $9 up to 5 days): matches our index, not stale; data@moguldom.com.
 Matador Network (Sep 2024, base daily rates only, no fees): no working contact found.
 GAP IN OUR OWN INDEX: the live fee index has no rows for Denver (DEN) or Nashville (BNA), exactly where 2022-2024 CFC changes sit. Nashville CFC reportedly $10/day since July 2026 (MNAA rate sheet), /car-rental/nashville returns 404, /car-rental/denver exists. Verify against airport schedules, then add DEN and BNA to strengthen the hook.
+
+---
+
+## UPDATE 2026-12-03 (5): competitor-citation target
+Money Crashers, Andrew Schrage, https://www.moneycrashers.com/off-airport-car-rental/ (1-2 Dec 2026): cites DWU Consulting July 2026 survey (CFC $3 Dulles to $12 LAX). Pitch as additional data source, not a correction. Contact page https://www.moneycrashers.com/contact/ (no email found). Compare our index figures against DWU before pitching (LAX $9 in our index vs $12 in DWU: unresolved, check LAX schedule first).
+No third-party pages found citing DiscoverCars or AutoSlash fee figures.
