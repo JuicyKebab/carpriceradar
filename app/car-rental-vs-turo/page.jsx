@@ -176,7 +176,7 @@ export default function CarRentalVsTuro() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
               <thead>
-                <tr style={{ textAlign: "left", borderBottom: "2px solid #e5e7eb" }}>
+                <tr style={{ textAlign: "left", borderBottom: "2px solid var(--border)" }}>
                   <th style={th}>What the airport costs you</th>
                   <th style={th}>Traditional on-airport rental</th>
                   <th style={th}>Turo (peer-to-peer)</th>
@@ -284,4 +284,4 @@ export default function CarRentalVsTuro() {
 
 const th = { padding: "10px 12px", fontWeight: 600 };
 const td = { padding: "10px 12px", verticalAlign: "top" };
-const rowStyle = { borderBottom: "1px solid #f0f0f0", verticalAlign: "top" };
+const rowStyle = { borderBottom: "1px solid var(--border)", verticalAlign: "top" };

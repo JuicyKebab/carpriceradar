@@ -3,7 +3,6 @@
 // and complements the machine layer (llms.txt).
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://carpriceradar.com";
 const REPO = "https://github.com/JuicyKebab/carpriceradar-mcp";
-const ACCENT = "#4338ca";
 export const revalidate = 86400;
 
 const TOOLS = [
@@ -32,21 +31,21 @@ export default function McpServerPage() {
     <div className="mcpp">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <style>{`
-        .mcpp { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, -apple-system, sans-serif; color: #1a1a1a; background: #fff; border-radius: 12px; line-height: 1.6; }
-        .mcpp h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; margin: 0 0 10px; }
-        .mcpp-sub { font-size: 1.1rem; color: #555; margin: 0 0 36px; }
-        .mcpp h2 { font-size: 1.3rem; margin: 36px 0 12px; }
+        .mcpp { max-width: calc(760px + 2 * var(--gutter)); margin-left: max(0px, calc((100% - var(--wrap) - 2 * var(--gutter)) / 2)); margin-right: auto; padding: var(--space-2xl) var(--gutter) var(--space-3xl); color: var(--color-ink); line-height: 1.6; }
+        .mcpp h1 { margin: 0 0 var(--space-sm); }
+        .mcpp-sub { font-size: var(--text-lg); color: var(--color-ink-2); margin: 0 0 var(--space-xl); }
+        .mcpp h2 { font-size: var(--text-xl); margin: var(--space-xl) 0 var(--space-sm); }
         .mcpp-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; margin: 0 0 20px; font-size: 0.95rem; }
-        .mcpp-kv dt { color: #555; }
-        .mcpp-kv dd { margin: 0; font-weight: 600; }
-        .mcpp code, .mcpp pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
-        .mcpp pre { background: #f4f4f7; border: 1px solid #e4e4ea; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+        .mcpp-kv dt { color: var(--color-muted); }
+        .mcpp-kv dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+        .mcpp code, .mcpp pre { font-family: var(--font-outlier); }
+        .mcpp pre { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-input); padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
         .mcpp-tools { list-style: none; padding: 0; margin: 0; }
-        .mcpp-tool { padding: 12px 0; border-bottom: 1px solid #eee; }
-        .mcpp-tool code { background: #f4f4f7; padding: 2px 7px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; color: ${ACCENT}; }
-        .mcpp-tool span { display: block; color: #555; font-size: 0.9rem; margin-top: 4px; }
+        .mcpp-tool { padding: 12px 0; border-bottom: 1px solid var(--color-rule); }
+        .mcpp-tool code { background: var(--color-paper-2); padding: 2px 7px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--color-accent-deep); }
+        .mcpp-tool span { display: block; color: var(--color-ink-2); font-size: 0.9rem; margin-top: 4px; }
         .mcpp-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 20px; }
-        .mcpp-links a { color: ${ACCENT}; font-weight: 600; text-decoration: none; }
+        .mcpp-links a { color: var(--color-accent-deep); font-weight: 500; text-decoration: none; }
         .mcpp-links a:hover { text-decoration: underline; }
       `}</style>
 

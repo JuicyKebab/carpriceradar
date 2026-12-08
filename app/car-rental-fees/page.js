@@ -74,7 +74,7 @@ export default function CarRentalFees() {
           <div style={{ overflowX: "auto", position: "relative" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 720 }}>
               <thead>
-                <tr style={{ textAlign: "left", borderBottom: "2px solid #e5e7eb" }}>
+                <tr style={{ textAlign: "left", borderBottom: "2px solid var(--border)" }}>
                   <th style={th}>Airport</th>
                   <th style={th}>Country</th>
                   <th style={th}>On-airport surcharges</th>
@@ -84,7 +84,7 @@ export default function CarRentalFees() {
               </thead>
               <tbody>
                 {ROWS.map(({ a, d, dr }) => (
-                  <tr key={a.slug} style={{ borderBottom: "1px solid #f0f0f0", verticalAlign: "top" }}>
+                  <tr key={a.slug} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
                     <td style={td}>
                       <Link href={`/car-rental/${a.slug}`}>{a.city} ({a.iata})</Link>
                     </td>

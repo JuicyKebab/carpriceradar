@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-2: #f1f3f7;
@@ -9,7 +9,7 @@
   --ink-faint: #676f7e;
   --brand: #0b5cff;
   --brand-ink: #063aa8;
-  --brand-text: #0b5cff; /* blue used as TEXT/stroke; lighter in dark mode */
+  --brand-text: #0b5cff; 
   --accent: #ff6b3d;
   --good: #0b7a43;
   --control-border: #7d8796;
@@ -18,16 +18,6 @@
   --shadow: 0 1px 2px rgba(20, 26, 36, 0.04), 0 8px 24px rgba(20, 26, 36, 0.06);
   --maxw: 1080px;
   --font: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f141b; --surface: #161c26; --surface-2: #1d2530; --border: #2a3340;
-    --ink: #eef1f6; --ink-soft: #aab3c0; --ink-faint: #8a94a3;
-    --good: #3ddc84; --control-border: #6b7686;
-    --brand-text: #7aa5ff; --brand-ink: #a9c3ff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -42,10 +32,9 @@ body {
 }
 a { color: var(--brand-text); text-decoration: underline; text-underline-offset: 2px; }
 a:hover { text-decoration: underline; }
-.nav a, .logo, .btn, .airport-card, a.card, .site-footer a { text-decoration: none; }
+.btn, .airport-card, a.card { text-decoration: none; }
 a.card:not(.airport-card) { display: block; color: inherit; }
-.nav a:hover, .logo:hover, .btn:hover, .airport-card:hover, .site-footer a:hover { text-decoration: underline; }
-.logo:hover, .btn:hover, .airport-card:hover, a.card:hover { text-decoration: none; }
+.btn:hover, .airport-card:hover, a.card:hover { text-decoration: none; }
 :focus-visible { outline: 3px solid var(--brand-ink, var(--brand)); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.4em; }
@@ -57,20 +46,6 @@ p { margin: 0 0 1rem; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--ink-soft); }
 .faint { color: var(--ink-faint); font-size: 0.9rem; }
-
-/* header */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: saturate(140%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 62px; flex-wrap: wrap; gap: 8px 0; padding: 8px 20px; }
-.logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.12rem; color: var(--ink); letter-spacing: -0.02em; }
-.logo:hover { text-decoration: none; }
-.logo .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
-.nav { display: flex; gap: 10px; font-size: 0.95rem; font-weight: 600; }
-.nav a { color: var(--ink-soft); display: inline-block; padding: 11px 6px; }
 
 /* hero */
 .hero { padding: 68px 0 40px; }
@@ -143,22 +118,12 @@ details.faq[open] summary { margin-bottom: 8px; }
 .crumb { font-size: 0.86rem; color: var(--ink-faint); margin: 20px 0 6px; }
 .crumb a { color: var(--ink-soft); display: inline-block; padding: 11px 4px; }
 
-/* footer */
-.site-footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 30px 0; color: var(--ink-faint); font-size: 0.88rem; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; }
-.site-footer a { color: var(--ink-soft); display: inline-block; padding: 11px 6px; }
 .disclaimer { font-size: 0.8rem; color: var(--ink-faint); max-width: 60ch; }
 
-/* skip link */
-.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--surface); color: var(--ink); padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
-.skip-link:focus { left: 12px; top: 12px; }
 
 /* hero CTA row (promoted from inline styles) */
 .hero-ctas { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
 
-@media (max-width: 420px) {
-  .nav { gap: 14px; font-size: 0.88rem; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

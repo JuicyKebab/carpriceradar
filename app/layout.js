@@ -1,11 +1,16 @@
 import Link from "next/link";
-import { Geist } from "next/font/google";
+import { Schibsted_Grotesk, Instrument_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
+import "./_dose/site.css";
 import { SITE } from "@/lib/site";
 import CookieConsent from "./components/CookieConsent";
 
-const geist = Geist({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+// Dose theme (Hallmark). next/font downloads the Google faces at build time and
+// serves them from our own origin: no runtime requests to Google.
+const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["700"], variable: "--ff-display", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-body", display: "swap" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(SITE.domain),
@@ -20,13 +25,13 @@ export const metadata = {
 
 function Header() {
   return (
-    <header className="site-header">
-      <div className="wrap">
-        <Link href="/" className="logo">
-          <span className="dot" aria-hidden />
+    <header className="ds-nav">
+      <div className="container ds-nav-in">
+        <Link href="/" className="ds-mark">
+          <span className="ds-mark-dot" aria-hidden="true" />
           {SITE.name}
         </Link>
-        <nav className="nav" aria-label="Primary">
+        <nav className="ds-nav-links" aria-label="Primary">
           <Link href="/car-rental">Airports</Link>
           <Link href="/how-it-works">How it works</Link>
         </nav>
@@ -37,52 +42,35 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <div>
-          <strong>{SITE.name}</strong>
-          <p className="disclaimer">
-            We compare live rental prices and add the airport pickup detail other
-            sites skip. Booking links go to our partners, who may pay us a
-            commission. It never changes the price you pay.
-          </p>
-        </div>
-        <div>
-          <p>
-            <Link href="/car-rental">All airports</Link>
-            <br />
-            <Link href="/car-rental#by-city">Car rental by city</Link>
-            <br />
-            <Link href="/car-rental-fees">Airport fees compared</Link>
-            <br />
-            <Link href="/car-rental-fee-index">Airport fee index</Link>
-            <br />
-            <Link href="/car-rental-vs-turo">Car rental vs Turo</Link>
-            <br />
-            <Link href="/car-rental-under-25">Under-25 car rental fees</Link>
-            <br />
-            <Link href="/how-it-works">How it works</Link>
-            <br />
-            <Link href="/about">About</Link>
-            <br />
-            <Link href="/disclosure">Affiliate disclosure</Link>
-            <br />
-            <Link href="/alternatives">Alternatives</Link>
-            <br />
-            <Link href="/embed">Free tools</Link>
-            <br />
-            <Link href="/privacy">Privacy</Link>
-            <br />
-            <Link href="/terms">Terms</Link>
-            <br />
-            <a href="https://www.instagram.com/carpriceradar/" target="_blank" rel="me noopener">Instagram</a>
-            <a href="https://www.facebook.com/profile.php?id=61595340780773" target="_blank" rel="me noopener">Facebook</a>
-            <br />
-            <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
-            <Link href="/mcp-server">MCP server</Link>
-          </p>
-          <p className="faint">© {"2026"} {SITE.name}</p>
-        </div>
+    <footer className="ds-foot">
+      <div className="container">
+        <p className="ds-foot-statement">
+          Live prices open on DiscoverCars. We add the airport pickup detail other sites skip.
+        </p>
+        <p className="ds-foot-disclosure">
+          Booking links go to our partners, who may pay us a
+          commission. It never changes the price you pay.
+        </p>
+        <nav className="ds-foot-links" aria-label="Footer">
+          <Link href="/car-rental">All airports</Link>
+          <Link href="/car-rental#by-city">Car rental by city</Link>
+          <Link href="/car-rental-fees">Airport fees compared</Link>
+          <Link href="/car-rental-fee-index">Airport fee index</Link>
+          <Link href="/car-rental-vs-turo">Car rental vs Turo</Link>
+          <Link href="/car-rental-under-25">Under-25 car rental fees</Link>
+          <Link href="/how-it-works">How it works</Link>
+          <Link href="/about">About</Link>
+          <Link href="/disclosure">Affiliate disclosure</Link>
+          <Link href="/alternatives">Alternatives</Link>
+          <Link href="/embed">Free tools</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <a href="https://www.instagram.com/carpriceradar/" target="_blank" rel="me noopener">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61595340780773" target="_blank" rel="me noopener">Facebook</a>
+          <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
+          <Link href="/mcp-server">MCP server</Link>
+        </nav>
+        <p className="ds-foot-legal">© {"2026"} {SITE.name}</p>
       </div>
     </footer>
   );
@@ -106,7 +94,7 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="skip-link">Skip to content</a>

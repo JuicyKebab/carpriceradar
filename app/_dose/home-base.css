@@ -1,0 +1,20 @@
+/* Hallmark base for the homepage, scoped to its wrapper (.ds) so the inner pages keep their own spacing. */
+.ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
+.ds { scrollbar-color: var(--color-muted) var(--color-paper); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+:where(.ds) ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:where(.ds) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:where(.ds) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+:where(.ds) :is(h1, h2, h3) { margin: 0; text-wrap: balance; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; }
+:where(.ds) h1 { max-width: 20ch; font-size: var(--text-display); } :where(.ds) h2 { max-width: 30ch; font-size: var(--text-section); } :where(.ds) h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+:where(.ds) .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+:where(.ds) p { margin: 0; text-wrap: pretty; }
+:where(.ds) p:not([class]) { max-width: 65ch; }
+:where(.ds) section { padding: 0; }
+:where(.ds) img { max-width: 100%; height: auto; display: block; }
+:where(.ds) svg { display: block; }
+:where(.ds) .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+:where(.ds) .num { font-variant-numeric: tabular-nums; }
+:where(.ds) .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 60rem) { .ds { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { .ds { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ds *, .ds *::before, .ds *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

@@ -70,7 +70,7 @@ export default function CarRentalUnder25() {
       {/* A note on what we do and don't have */}
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="card" style={{ borderLeft: "3px solid #e5e7eb" }}>
+          <div className="card" style={{ borderLeft: "3px solid var(--border)" }}>
             <p className="muted" style={{ margin: 0 }}>
               <strong>How to read this page.</strong> Our per-airport fee data (the concession recovery fees and
               facility charges on the <Link href="/car-rental-fees">airport fees compared</Link> page) does <em>not</em>{" "}
