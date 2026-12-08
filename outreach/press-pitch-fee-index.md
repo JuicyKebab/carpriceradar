@@ -12,45 +12,35 @@ local consumer-affairs reporters covering airport fee hikes (e.g. WSMV, WCPO).
 
 ## Variant A: personal-finance / consumer-travel
 
-Subject: The airports where rental-car fees hit hardest (real numbers)
+Subject: Your rental car fees article
 
 Hi {name},
 
-Thought this might be useful for a fees piece. I documented the on-airport rental fees
-at 55 airports from their own published schedules. On a $50/day booking, the extra on-airport
-charges add the most at LAX (+$14.55/day, an 11.11% concession fee plus a $9/day facility
-charge), Orlando and Atlanta close behind. JFK and LaGuardia, interestingly, charge no
-facility fee at all.
-
-Full ranked table, with each fee broken out and sourced: https://carpriceradar.com/car-rental-fee-index
-
-If a specific airport or metro is more useful for your readers, I've got a per-airport
-breakdown for each one, happy to send.
+I read your article on {their article} and it got me looking at airport rental fees.
+I went through the published fee schedules of 55 airports and wrote down what each one adds.
+LAX came out highest, at +$14.55/day on a $50 base rate.
+Shall I send you the full list?
 
 Anthony
-Independent builder, CarPriceRadar
-https://carpriceradar.com
+
+Assets (send only after a reply): https://carpriceradar.com/car-rental-fee-index
 
 ---
 
 ## Variant B: local consumer-affairs reporter (airport-specific hook)
 
-Subject: How {their airport}'s rental fees compare to 50+ other airports
+Subject: {their airport} rental fees
 
 Hi {name},
 
-Saw your piece on {airport/fee story}. I keep a sourced index of on-airport car-rental fees
-across 55 airports, so I can tell you exactly where {airport} sits: {airport} adds about
-${X}/day on a $50 base, versus LAX at the top (+$14.55/day) and JFK/LaGuardia at the bottom
-(no facility fee).
-
-The data and the per-airport page are here if it's useful for a follow-up:
-https://carpriceradar.com/car-rental-fees/{airport-slug}
-
-Glad to pull the exact concession % and facility charge for any airport you're covering.
+I saw your piece on {airport/fee story}.
+I compared the published rental car fees of 55 airports, so I know where {airport} sits.
+It adds about ${X}/day on a $50 base rate.
+Shall I send you the numbers?
 
 Anthony
-CarPriceRadar, https://carpriceradar.com
+
+Assets (send only after a reply): https://carpriceradar.com/car-rental-fees/{airport-slug}
 
 ---
 
@@ -58,9 +48,9 @@ CarPriceRadar, https://carpriceradar.com
 
 Subject: Re: airport rental fees
 
-Hi {name}, quick one, if it ever helps, the headline from the data is "on-airport rental
-fees add up to ~$14.50/day at the worst airports, and nothing at JFK/LaGuardia."
-Sourced index: https://carpriceradar.com/car-rental-fee-index. Thanks.
+Hi {name}, just checking if you would like the airport fee list I mentioned. Anthony
+
+Assets (send only after a reply): https://carpriceradar.com/car-rental-fee-index
 
 ---
 
