@@ -53,14 +53,14 @@ export default function CarRentalVsTuro() {
           <p className="lead">
             Turo (peer-to-peer car sharing) and a traditional on-airport rental counter both get you a car at the
             airport, but they charge for it in two completely different ways. Neither is automatically cheaper or
-            &ldquo;better&rdquo; &mdash; the fee <em>shape</em> is just different, and that is what catches people out.
+            &ldquo;better&rdquo;. The fee <em>shape</em> is just different, and that is what catches people out.
             Here is what each model adds on top of the base rate, with the figures each company publishes.
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
               Written by {SITE.author.name}, {SITE.author.role}, from the airport authorities&apos;, rental
               suppliers&apos; and Turo&apos;s own published fee pages. Last reviewed {SITE.feesReviewed}. Figures are
-              examples the companies publish and change over time &mdash; confirm the amount at checkout.
+              examples the companies publish and change over time, so confirm the amount at checkout.
             </p>
           )}
         </div>
@@ -86,7 +86,7 @@ export default function CarRentalVsTuro() {
               <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
                 You book a specific car from a private host. The airport is paid through a <strong>delivery fee</strong>
                 {" "}(capped per airport), an <strong>airport fee the host remits to the airport</strong>, and
-                sometimes <strong>parking the guest pays</strong> &mdash; a per-trip, per-airport stack rather than a
+                sometimes <strong>parking the guest pays</strong>: a per-trip, per-airport stack rather than a
                 daily percentage.
               </p>
             </div>
@@ -104,18 +104,18 @@ export default function CarRentalVsTuro() {
             </p>
             <ul className="muted" style={{ marginTop: 0 }}>
               <li>
-                <strong>Airport concession recovery fee</strong> &mdash; a percentage of the base rate that the brand
+                <strong>Airport concession recovery fee</strong>: a percentage of the base rate that the brand
                 passes through to recover what it pays the airport for the concession. At the US airports we document
                 this is commonly around <strong>10&ndash;11.11%</strong> (a figure we transcribe per airport, never an
                 average).
               </li>
               <li>
-                <strong>Customer facility charge (CFC)</strong> &mdash; a flat charge, usually <strong>per rental
+                <strong>Customer facility charge (CFC)</strong>: a flat charge, usually <strong>per rental
                 day</strong> (and occasionally once per contract), that funds the airport&apos;s rental-car building.
               </li>
             </ul>
             <p className="muted" style={{ marginBottom: 0 }}>
-              Because both are tied to renting on-airport, an off-airport city branch avoids them &mdash; which is
+              Because both are tied to renting on-airport, an off-airport city branch avoids them, which is
               exactly why a city pickup can come in lower for the same car. We rank the real per-day bite across every
               airport we cover in the{" "}
               <Link href="/car-rental-fee-index">airport car rental fee index</Link>, and show each airport&apos;s
@@ -138,8 +138,8 @@ export default function CarRentalVsTuro() {
             <ul className="muted" style={{ marginTop: 0 }}>
               <li>
                 <strong>Delivery fee, capped per airport.</strong> The host sets the delivery fee up to a maximum that
-                is unique to each airport. Turo has published that it was lowering this maximum &mdash; for example,
-                across the top 20 US airports &mdash; <strong>from $120</strong>, and that at Las Vegas (LAS) the
+                is unique to each airport. Turo has published that it was lowering this maximum (for example,
+                across the top 20 US airports) <strong>from $120</strong>, and that at Las Vegas (LAS) the
                 maximum delivery fee was being set to <strong>$60</strong> &ldquo;where demand is the highest.&rdquo;
                 The host keeps <strong>90%</strong> of the delivery fee they charge.{" "}
                 <span className="faint">(Source: Turo blog, below. Example figures, not caps for every airport.)</span>
@@ -149,14 +149,14 @@ export default function CarRentalVsTuro() {
                 airport &ldquo;requires Turo to remit to the airport a fee that allows your host to deliver a vehicle
                 there,&rdquo; Turo &ldquo;doesn&apos;t set this fee, mark it up, or retain any portion of it,&rdquo; and
                 &ldquo;guests usually pay the airport fee, which the airport sets and doesn&apos;t include parking.&rdquo;
-                This is the peer-to-peer echo of the traditional concession fee &mdash; a pass-through to the airport,
+                This is the peer-to-peer echo of the traditional concession fee: a pass-through to the airport,
                 but structured per trip rather than as a percentage of the rate.
               </li>
               <li>
                 <strong>Parking the guest may pay.</strong> Where an airport charges for parking, the guest can be
                 responsible for it. Turo requires the cost to be disclosed at booking and prohibits hosts from billing
                 guests for parking after the trip or through a third-party link. At LAX, Turo lists permitted lots such
-                as LAX Budget Parking, Airport Gate Parking and Sunrise Parking Lot &mdash; the exact amount is the
+                as LAX Budget Parking, Airport Gate Parking and Sunrise Parking Lot. The exact amount is the
                 lot&apos;s own published tariff, not a figure Turo sets.
               </li>
             </ul>
@@ -200,8 +200,8 @@ export default function CarRentalVsTuro() {
                 </tr>
                 <tr style={rowStyle}>
                   <td style={td}>Shape of the charge</td>
-                  <td style={td}>Mostly daily &amp; percentage-based &mdash; scales with trip length and rate</td>
-                  <td style={td}>Mostly per-trip &amp; per-airport &mdash; a flatter add-on regardless of length</td>
+                  <td style={td}>Mostly daily &amp; percentage-based, scales with trip length and rate</td>
+                  <td style={td}>Mostly per-trip &amp; per-airport, a flatter add-on regardless of length</td>
                 </tr>
                 <tr style={rowStyle}>
                   <td style={td}>Avoid it by&hellip;</td>
@@ -227,14 +227,14 @@ export default function CarRentalVsTuro() {
           <div className="card">
             <ul className="muted" style={{ marginTop: 0, marginBottom: 0 }}>
               <li>
-                Turo, &ldquo;Upcoming changes to airport delivery fees&rdquo; (Field Notes blog) &mdash; per-airport
+                Turo, &ldquo;Upcoming changes to airport delivery fees&rdquo; (Field Notes blog): per-airport
                 maximum delivery fee, the move from a $120 maximum, the $60 LAS example, and the 90% host share.{" "}
                 <a href="https://turo.com/blog/news/upcoming-changes-to-airport-delivery-fees/" target="_blank" rel="noopener">
                   turo.com/blog/news/upcoming-changes-to-airport-delivery-fees
                 </a>
               </li>
               <li>
-                Turo Help Center, &ldquo;Los Angeles International Airport (LAX) | Guests&rdquo; &mdash; the airport fee
+                Turo Help Center, &ldquo;Los Angeles International Airport (LAX) | Guests&rdquo;: the airport fee
                 Turo remits (and does not mark up), guest responsibility for parking, and the permitted LAX lots.{" "}
                 <a href="https://help.turo.com/en_us/los-angeles-international-lax-guests-Bk4OmMgj3" target="_blank" rel="noopener">
                   help.turo.com &ndash; LAX (guests)

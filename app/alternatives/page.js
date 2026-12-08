@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const rows = [
-  ["CarPriceRadar", "Compares supplier prices by airport and adds the pickup detail (rental-center location, shuttle time, tolls, deposit), then hands off to a booking partner.", "You want the price and what actually happens when you land."],
+  ["CarPriceRadar", "Documents the airport fees and pickup detail (rental-center location, shuttle time, tolls, deposit), then hands off to a booking partner to compare live prices.", "You want the price and what actually happens when you land."],
   ["Discover Cars", "Broker that compares suppliers and books the car through its own checkout. Our booking partner.", "You are ready to book and want a single checkout."],
   ["Kayak", "Metasearch that scans many sites and sends you to the supplier to book.", "You want a wide net of prices across booking sites."],
   ["AutoEurope", "Long-running broker with its own supplier deals and support line.", "You prefer booking through an established broker with phone support."],
@@ -62,9 +62,9 @@ export default function Alternatives() {
           <h2>Where {SITE.name} fits</h2>
           <p className="muted">
             {SITE.name} is not a booking engine, and it does not replace the sites
-            above. It compares the live rates for your airport and dates, shows the
-            pickup logistics those sites leave out, then sends you to a booking
-            partner such as Discover Cars to lock the rate. Use it before you book,
+            above. It shows the fees and pickup logistics those sites leave out for your
+            airport, then sends you to a booking partner such as Discover Cars to
+            compare the live rates for your dates and lock one in. Use it before you book,
             so you know the deal and what to expect at the counter.
           </p>
           <p className="muted">

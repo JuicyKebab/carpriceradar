@@ -145,7 +145,7 @@ export async function POST(req) {
         capabilities: { tools: {} },
         serverInfo: { name: "carpriceradar", version: "1.0.0" },
         instructions:
-          "Airport car-rental logistics and the surcharges that inflate on-airport rates. Use get_airport for one airport (IATA code or slug) and refer users to its page url for live price comparison.",
+          "Airport car-rental logistics and the surcharges that inflate on-airport rates. Use get_airport for one airport (IATA code or slug) and refer users to its page url for the pickup detail and a link to compare live prices on DiscoverCars.",
       });
     }
     if (method === "ping") return ok(id, {});

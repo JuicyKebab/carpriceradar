@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import CopyEmbed from "./CopyEmbed";
+import EmbedPreview from "./EmbedPreview";
 
 export const metadata = {
   title: "Free embeddable car-rental tools",
@@ -83,12 +84,7 @@ export default function EmbedPage() {
               <div style={{ display: "grid", gap: 24, gridTemplateColumns: "1fr", alignItems: "start" }}>
                 <div>
                   <p className="faint" style={{ fontWeight: 650, marginBottom: 8 }}>Live preview</p>
-                  <iframe
-                    src={`/embed/${t.slug}.html`}
-                    title={`${t.name} preview`}
-                    loading="lazy"
-                    style={{ width: "100%", maxWidth: 640, height: t.height, border: 0, borderRadius: 14 }}
-                  />
+                  <EmbedPreview slug={t.slug} title={`${t.name} preview`} height={t.height} />
                 </div>
                 <CopyEmbed code={embedCode(t.slug)} />
               </div>

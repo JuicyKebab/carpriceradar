@@ -61,7 +61,7 @@ export default function CarRentalUnder25() {
             <p className="faint" style={{ marginTop: 10 }}>
               Written by {SITE.author.name}, {SITE.author.role}. The ranges below are typical published figures from
               the sources named beside each one, not fees we measured per supplier or per airport. Last reviewed{" "}
-              {SITE.feesReviewed}. Amounts vary by company, location and date &mdash; confirm at checkout.
+              {SITE.feesReviewed}. Amounts vary by company, location and date, so confirm at checkout.
             </p>
           )}
         </div>
@@ -74,7 +74,7 @@ export default function CarRentalUnder25() {
             <p className="muted" style={{ margin: 0 }}>
               <strong>How to read this page.</strong> Our per-airport fee data (the concession recovery fees and
               facility charges on the <Link href="/car-rental-fees">airport fees compared</Link> page) does <em>not</em>{" "}
-              include young-driver surcharges &mdash; those are supplier policies, not airport tariffs. So this is a
+              include young-driver surcharges, because those are supplier policies, not airport tariffs. So this is a
               general, sourced explainer. Every figure is labelled &ldquo;typical&rdquo; with its source; we have not
               attached a young-driver number to any specific airport, because that number isn&apos;t published per
               airport.
@@ -101,14 +101,14 @@ export default function CarRentalUnder25() {
               </li>
               <li>
                 <strong>Europe is usually far softer.</strong> In an EconomyBookings dataset, most under-25 bookings
-                carried a daily surcharge of <strong>&euro;3 or less</strong> &mdash; about <strong>42%</strong> paid
+                carried a daily surcharge of <strong>&euro;3 or less</strong>: about <strong>42%</strong> paid
                 &euro;0, with the rest clustered at &euro;1&ndash;&euro;3.{" "}
                 <span className="faint">Source: EconomyBookings, &ldquo;Young driver fees in 2026.&rdquo;</span>
               </li>
             </ul>
             <p className="muted" style={{ marginBottom: 0 }}>
               The surcharge is charged <em>per day</em>, so it compounds fast on a longer trip: at the middle of the US
-              range, a week adds well over $150 before tax &mdash; often more than the airport concession and facility
+              range, a week adds well over $150 before tax, often more than the airport concession and facility
               fees combined. It is almost always the single most expensive consequence of being under 25 at the
               counter.
             </p>
@@ -149,7 +149,7 @@ export default function CarRentalUnder25() {
           <div className="section-head"><h2>How the fee gets waived or reduced</h2></div>
           <div className="card">
             <p className="muted" style={{ marginTop: 0 }}>
-              The surcharge is a supplier policy, which means some memberships and affiliations remove it &mdash; worth
+              The surcharge is a supplier policy, which means some memberships and affiliations remove it. Worth
               checking before you pay it:
             </p>
             <ul className="muted" style={{ marginTop: 0, marginBottom: 0 }}>
@@ -164,7 +164,7 @@ export default function CarRentalUnder25() {
                 <span className="faint">Source: Skyscanner.</span>
               </li>
               <li>
-                <strong>Corporate, government and some loyalty rates</strong> can also suppress or remove it &mdash;
+                <strong>Corporate, government and some loyalty rates</strong> can also suppress or remove it, so
                 always ask, as the fee is not a fixed tax but a policy line the supplier controls.
               </li>
             </ul>
@@ -179,7 +179,7 @@ export default function CarRentalUnder25() {
           <div className="card">
             <ul className="muted" style={{ marginTop: 0, marginBottom: 0 }}>
               <li>
-                Skyscanner, &ldquo;Car Rental for Drivers Under 25&rdquo; &mdash; the ~$20&ndash;$35/day typical range,
+                Skyscanner, &ldquo;Car Rental for Drivers Under 25&rdquo;: the ~$20&ndash;$35/day typical range,
                 the New York figures, minimum-age and state rules, premium-vehicle limits, and the AAA / military
                 waivers.{" "}
                 <a href="https://www.skyscanner.com/car-rental/advice/car-rental-younger-driver-fees" target="_blank" rel="noopener">
@@ -187,14 +187,14 @@ export default function CarRentalUnder25() {
                 </a>
               </li>
               <li>
-                NerdWallet, &ldquo;How to Avoid Paying the Under-25 Car Rental Fee&rdquo; &mdash; the AAA/Hertz waiver
+                NerdWallet, &ldquo;How to Avoid Paying the Under-25 Car Rental Fee&rdquo;: the AAA/Hertz waiver
                 for ages 20&ndash;24 and the fee dropping at 25.{" "}
                 <a href="https://www.nerdwallet.com/article/travel/avoided-paying-rental-car-underage-driver-fee" target="_blank" rel="noopener">
                   nerdwallet.com &ndash; under-25 fee
                 </a>
               </li>
               <li>
-                EconomyBookings, &ldquo;Young driver fees in 2026: what under-25s actually pay&rdquo; &mdash; the
+                EconomyBookings, &ldquo;Young driver fees in 2026: what under-25s actually pay&rdquo;: the
                 European dataset showing most under-25 bookings at &euro;3/day or less.{" "}
                 <a href="https://www.economybookings.com/en/blog/young-driver-fees-in-2026-what-under-25s-actually-pay-" target="_blank" rel="noopener">
                   economybookings.com &ndash; young driver fees 2026

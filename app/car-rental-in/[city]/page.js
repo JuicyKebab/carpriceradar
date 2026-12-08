@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
   const title = long.length <= 60 ? long : short.length <= 60 ? short : `Car rental in ${c.city}`;
   return {
     title: { absolute: title },
-    description: `Car rental in ${c.city}: compare supplier rates for your dates, see the real airport fees and pickup logistics (served by ${servedByText(c, slug)}), and avoid the surcharges that inflate the rate.`,
+    description: `Car rental in ${c.city}: see the real airport fees and pickup logistics (served by ${servedByText(c, slug)}), compare supplier rates for your dates on DiscoverCars, and avoid the surcharges that inflate the rate.`,
     alternates: { canonical: `/car-rental-in/${c.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Held out of the index until the city has at least one indexable airport.
@@ -110,13 +110,13 @@ export default async function CityPage({ params }) {
           <p className="lead">
             {multi
               ? [
-                  `${c.city} is served by ${airports.length} airports — ${servedByText(c, slug)}. Compare suppliers for your dates, then pick the airport that fits your trip.`,
-                  `${airports.length} airports serve ${c.city}: ${servedByText(c, slug)}. Rates and pickup logistics differ between them, so compare for your dates before you choose.`,
+                  `${c.city} is served by ${airports.length} airports: ${servedByText(c, slug)}. Compare suppliers for your dates on DiscoverCars, then pick the airport that fits your trip.`,
+                  `${airports.length} airports serve ${c.city}: ${servedByText(c, slug)}. Rates and pickup logistics differ between them, so read the pickup detail here and compare rates for your dates before you choose.`,
                 ][slugHash(c.slug) % 2]
               : [
-                  `Compare car rental in ${c.city} across suppliers and car types for your exact dates. Most visitors collect at ${primary.name} (${primary.iata}) — here is how that pickup works and what it really costs.`,
-                  `In ${c.city}, nearly everyone picks the car up at ${primary.name} (${primary.iata}). Compare supplier rates for your dates, then read the pickup and fee detail before you commit.`,
-                  `Car rental in ${c.city} runs through ${primary.name} (${primary.iata}) for most visitors. Here are live supplier rates for your dates, plus the logistics a booking page skips.`,
+                  `Compare car rental in ${c.city} across suppliers and car types for your exact dates on DiscoverCars. Most visitors collect at ${primary.name} (${primary.iata}). Here is how that pickup works and what it really costs.`,
+                  `In ${c.city}, nearly everyone picks the car up at ${primary.name} (${primary.iata}). Read the pickup and fee detail here, then compare supplier rates for your dates on DiscoverCars before you commit.`,
+                  `Car rental in ${c.city} runs through ${primary.name} (${primary.iata}) for most visitors. Here are the logistics a booking page skips, plus a link to live supplier rates for your dates.`,
                 ][slugHash(c.slug) % 3]}
           </p>
           {SITE.author.name && (
@@ -137,7 +137,7 @@ export default async function CityPage({ params }) {
               Compare car rental in {c.city}
             </div>
             <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
-              See current prices across suppliers and car types for your exact dates, then book the one
+              On DiscoverCars you see current prices across suppliers and car types for your exact dates, then book the one
               that fits. No markup, no countdown tricks.
             </p>
             <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
@@ -329,7 +329,7 @@ export default async function CityPage({ params }) {
           <div className="card">
             <div className="big" style={{ fontSize: "1.3rem" }}>Ready to book in {c.city}?</div>
             <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
-              Compare current prices across suppliers for your exact dates.
+              Compare current prices across suppliers for your exact dates on DiscoverCars.
             </p>
             <a href={bookUrlBottom} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
               Compare live prices in {c.city} &rarr; on DiscoverCars

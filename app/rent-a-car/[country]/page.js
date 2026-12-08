@@ -104,7 +104,7 @@ export default async function CountryPage({ params }) {
             <div className="faint">Live prices via our booking partner</div>
             <div className="big" style={{ fontSize: "1.6rem", marginTop: 4 }}>Compare car rental in {c.name}</div>
             <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
-              See current prices across suppliers and car types for your exact dates, then book the one that fits.
+              On DiscoverCars you see current prices across suppliers and car types for your exact dates, then book the one that fits.
             </p>
             <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
               Compare live prices in {c.name}
@@ -131,7 +131,7 @@ export default async function CountryPage({ params }) {
           <div className="card">
             <div className="big" style={{ fontSize: "1.3rem" }}>Ready to book in {c.name}?</div>
             <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
-              Compare current prices across suppliers for your exact dates.
+              Compare current prices across suppliers for your exact dates on DiscoverCars.
             </p>
             <a href={bookUrlBottom} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
               Compare live prices in {c.name}

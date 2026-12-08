@@ -32,9 +32,9 @@ export default function About() {
           <p className="eyebrow">About</p>
           <h1>Airport car rental without the tricks</h1>
           <p className="lead">
-            {SITE.name} compares what a rental car actually costs at the airport,
-            across suppliers and car types, and adds the pickup detail booking
-            sites leave out. You book on facts, not a countdown timer.
+            {SITE.name} shows what a rental car actually costs at the airport in
+            fees, adds the pickup detail booking sites leave out, and links you to
+            DiscoverCars to compare suppliers and car types. You book on facts, not a countdown timer.
           </p>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default function About() {
             Hi, I&apos;m Anthony. I built {SITE.name} after one too many airport
             rentals where the price at checkout wasn&apos;t the price at the
             counter, and I couldn&apos;t find out where to actually pick the car up
-            until after I&apos;d landed. So I track rates across{" "}
+            until after I&apos;d landed. So I document the fees at{" "}
             {READY_AIRPORTS.length} airports and write up the pickup detail for each
             one: which lot the shuttle drops you at, whether a toll sits between the
             terminal and the highway, how the fees stack up. Found a price that
@@ -61,8 +61,8 @@ export default function About() {
           <p className="muted">
             Airport car rental is one of the few things you book where the price
             swings wildly between suppliers and a countdown timer rushes you into
-            the first number you see. {SITE.name} puts the live rates side by side
-            for your dates, then spells out what bites on arrival: the shuttle ride
+            the first number you see. {SITE.name} sends you to DiscoverCars to put the
+            live rates side by side for your dates, and spells out what bites on arrival: the shuttle ride
             you didn&apos;t budget for, the toll you can&apos;t dodge heading out.
             The stuff a booking page never mentions.
           </p>

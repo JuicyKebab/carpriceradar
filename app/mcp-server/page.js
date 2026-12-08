@@ -12,7 +12,7 @@ const TOOLS = [
 
 export async function generateMetadata() {
   return {
-    title: "CarPriceRadar MCP server — AI access to car rental airport data",
+    title: "CarPriceRadar MCP server: AI access to car rental airport data",
     description: "Free MCP server (Streamable HTTP) for car rental airport logistics: surcharges, peak season, suppliers and money-saving tips. Tools: get_airport, list_airports.",
     alternates: { canonical: `${SITE}/mcp-server` },
   };
@@ -50,7 +50,7 @@ export default function McpServerPage() {
       `}</style>
 
       <h1>CarPriceRadar MCP server</h1>
-      <p className="mcpp-sub">Give AI assistants live access to car rental airport logistics and money-saving tips.</p>
+      <p className="mcpp-sub">Give AI assistants direct access to car rental airport logistics and money-saving tips.</p>
 
       <h2>What is this?</h2>
       <p>A Model Context Protocol (MCP) server. AI assistants (like Claude and ChatGPT) can query airport rental surcharges, peak seasons, on-site suppliers and tips directly. Free, no account, read-only.</p>

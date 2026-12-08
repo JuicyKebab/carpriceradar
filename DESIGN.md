@@ -1,213 +1,155 @@
 ---
 name: CarPriceRadar
-description: A calm, light, utilitarian price-lookup tool for airport car rental fees and pickup logistics.
+description: Dose theme (Hallmark). A calm, light, label-like guide to airport car-rental fees and pickup logistics; live prices are compared on DiscoverCars.
 colors:
-  brand: "#0b5cff"
-  brand-ink: "#063aa8"
-  accent: "#ff6b3d"
-  good: "#0f9d58"
-  canvas: "#f7f8fa"
-  surface: "#ffffff"
-  surface-2: "#f1f3f7"
-  border: "#e3e7ee"
-  ink: "#141a24"
-  ink-soft: "#5a6472"
-  ink-faint: "#676f7e"
+  paper: "oklch(97.6% 0.011 88)"
+  paper-2: "oklch(96.5% 0.02 160)"
+  paper-3: "oklch(93% 0.036 160)"
+  light: "oklch(99.4% 0.016 84)"
+  ink: "oklch(21% 0.025 170)"
+  ink-2: "oklch(31% 0.02 170)"
+  muted: "oklch(49% 0.024 165)"
+  rule: "oklch(86.5% 0.022 140)"
+  accent: "oklch(50% 0.13 160)"
+  accent-deep: "oklch(42% 0.11 162)"
+  accent-soft: "oklch(88% 0.08 160)"
+  accent-ink: "oklch(99% 0.006 160)"
+  focus: "oklch(45% 0.14 160)"
+  tint-mon: "oklch(85% 0.052 22)"
+  tint-tue: "oklch(87.5% 0.058 64)"
+  tint-wed: "oklch(91.5% 0.064 98)"
+  tint-thu: "oklch(86.5% 0.075 160)"
+  tint-fri: "oklch(87% 0.048 210)"
+  tint-sat: "oklch(84% 0.045 270)"
+  tint-sun: "oklch(84% 0.048 322)"
 typography:
   display:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "clamp(2rem, 5vw, 3.1rem)"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, sans-serif"
+    fontWeight: 700
+    letterSpacing: "-0.03em"
+    lineHeight: 1.04
+    fontSize: "clamp(2.25rem, 2.4vw + 1.35rem, 3.5rem) (homepage h1); clamp(2.125rem, 2.2vw + 1.3rem, 3.25rem) (inner h1)"
   headline:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "clamp(1.4rem, 3vw, 1.9rem)"
-    fontWeight: 750
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontFamily: "Schibsted Grotesk"
+    fontWeight: 700
+    fontSize: "var(--text-section) on the homepage; clamp(1.5rem, 1.1vw + 1.1rem, 2.125rem) on inner pages"
   title:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.15rem"
+    fontFamily: "Schibsted Grotesk"
     fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontSize: "1.25rem to var(--text-title)"
   body:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    fontFamily: "Instrument Sans, ui-sans-serif, sans-serif"
+    fontWeight: "400 / 500"
+    fontSize: "1rem (lead 1.25rem)"
+    lineHeight: 1.55
   label:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.82rem"
-    fontWeight: 700
-    letterSpacing: "0.08em"
+    fontFamily: "Instrument Sans"
+    fontWeight: 500
+    fontSize: "0.875rem, sentence case, untracked"
+  figure:
+    fontFamily: "DM Mono, ui-monospace, monospace"
+    fontWeight: "400 / 500"
+    use: "IATA codes, fee amounts and the homepage fee label only"
 rounded:
-  sm: "9px"
-  md: "14px"
+  control: "10px"
+  card: "14px"
   pill: "999px"
 spacing:
-  grid-gap: "16px"
-  card-padding: "20px"
-  section-y: "34px"
-  gutter: "20px"
+  scale: "2, 4, 8, 12, 16, 24, 40, 64, 96, 144px (--space-3xs .. --space-4xl)"
+  container: "1440px, gutter 64px (24px under 60rem, 16px under 40rem)"
+  wrap: "1152px + gutters, inner pages"
 components:
   button-primary:
-    backgroundColor: "{colors.brand}"
-    textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-    padding: "13px 22px"
-  button-accent:
-    backgroundColor: "{colors.accent}"
+    background: "linear-gradient(accent, accent-deep)"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.control}"
+    height: "52px"
+    edge: "1px accent-deep rim plus a 3px accent-deep foot; sinks 3px on press"
+  button-secondary:
+    background: "linear-gradient(white, paper)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "13px 22px"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.brand}"
-    rounded: "{rounded.sm}"
-    padding: "13px 22px"
+    edge: "1px rule rim plus a 3px rule foot"
   card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.md}"
-    padding: "20px"
-  chip:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink-soft}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "8px"
-    padding: "10px 12px"
+    background: "{colors.light}"
+    border: "1px {colors.rule}"
+    rounded: "{rounded.card}"
+    shadow: "none"
+  plastic:
+    background: "a pale tint at 62% over the paper, a white glint along the top edge, a deeper inner shade at the foot"
+    rounded: "{rounded.card}"
 ---
 
-# Design System: CarPriceRadar
+# Design System: CarPriceRadar (Dose)
+
+Derived from the shipped code: `app/_dose/tokens.css` (tokens), `app/_dose/site.css` (site-wide chrome and the remap of the old classes), `app/_dose/home.css` + `home-base.css` (homepage only), `app/layout.js` (fonts, nav, footer). Theme: Hallmark **Dose**, genre modern-minimal, light only.
 
 ## Overview
 
-**Creative North Star: "The Departures Board Clerk"**
+**North star: the pharmacy label.** The anxious traveller's question, "what will I actually pay at the counter, and where do I pick the car up", is answered the way a dose is printed on a label: plainly labelled facts, calm, unhurried, exact. Warm morning paper with a fine grain, green-black ink, one pharmacy green for every signal, pale tinted "plastic" compartments for grouping. It is trustworthy because it is exact, not because it is loud.
 
-A plain, trustworthy lookup desk: pale cool-grey canvas, white cards, one confident blue, one warm orange used sparingly. The product answers a narrow question (what does this airport rental cost and where do I collect it), so the interface stays out of the way and lets figures and short facts lead. This label is a proposed descriptor derived from the shipped CSS and was not confirmed with the user.
+The site documents fees and pickup logistics per airport. **It does not show live prices.** Live prices are compared and booked on DiscoverCars via the affiliate link (`/go/dc` and the DiscoverCars deep links, `rel="sponsored nofollow"`).
 
-Density is moderate. Content sits in a single 1080px column, grouped into white cards on a tinted canvas. Hierarchy comes from weight and size of one sans family (heavy, tightly tracked headings; regular body), not from decoration. There are no gradients, illustrations, or textures in the stylesheet.
+## Colours
 
-**Key Characteristics:**
-- Light by default with a dark scheme via `prefers-color-scheme` (tokens in `:root` and one dark override block); blue used as text uses `--brand-text`, a lighter blue in dark mode.
-- Single typeface (Geist) with system fallback; weight carries hierarchy.
-- Blue is the action and link color; orange is the single warm highlight.
-- Soft, low-contrast shadows and 1px hairline borders on white cards.
-- Accessibility baked in: visible 3px focus ring, skip link, 44px-ish tap targets on nav and footer links, reduced-motion override.
+All colours are OKLCH tokens on `:root` in `app/_dose/tokens.css`; no literal colours in component CSS.
 
-## Colors
+- **Paper** (`--color-paper`) is the page ground, with the `grain.svg` fibre texture over it. `--color-paper-2` and `-3` are pale green wells (chips, bar tracks).
+- **Light** (`--light`) is the surface of cards, FAQ items and the fee label: slightly brighter than the paper, never pure white.
+- **Ink** (`--color-ink`), **ink-2** (secondary copy) and **muted** (captions, meta) are green-blacks. Do not go lighter than muted for text.
+- **Rule** (`--color-rule`) is every hairline and card border.
+- **Accent green** (`--color-accent`, `--color-accent-deep`) does every signal: primary buttons, links (`accent-deep` as text), focus (`--color-focus`), the fee-index bars, the logo dot, the "fees reviewed" stamp and the one highlighted figure on the fee label. **Mint** (`--color-accent-soft`) marks checked or winning states and the statement line on the ink band.
+- **Tints** (`--p-mon` .. `--p-sun`) colour the plastic compartments (airport trays, answer boxes, the tray under the fee label). They group; they never signal a state and are never a second brand colour.
+- **Old tokens** (`--bg`, `--surface`, `--border`, `--ink`, `--ink-soft`, `--ink-faint`, `--brand`, `--brand-text`, `--accent`, `--good`, `--radius`, `--radius-sm`) are remapped onto Dose in `site.css`, so inner pages written for the previous system restyle without edits.
 
-A cool neutral field with one saturated blue and one coral-orange; green exists as a token for positive signals (darker in light mode for contrast).
-
-### Primary
-- **Signal Blue** (brand): links, primary buttons, eyebrow labels, sparkline stroke, cookie-preferences pill.
-- **Deep Signal Blue** (brand-ink): focus outline color; darker variant for accessible contrast.
-
-### Secondary
-- **Beacon Orange** (accent): the logo dot (with a 22% halo), the accent button (used for the price-alert submit). Text on it is dark ink, not white.
-
-### Tertiary
-- **Go Green** (good): defined as a token for positive/good-value states; not referenced by the base stylesheet, so usage is by individual pages only.
-
-### Neutral
-- **Cool Paper** (canvas): page background; also the 85% mix behind the frosted sticky header.
-- **White Card** (surface): cards, FAQ items, skip link.
-- **Pale Slate** (surface-2): chip fill.
-- **Hairline Grey** (border): every card, divider, FAQ and ghost-button outline.
-- **Ink Navy** (ink): body text, headings, logo.
-- **Soft Ink** (ink-soft): secondary copy, nav links, lead paragraphs.
-- **Faint Ink** (ink-faint): captions, breadcrumbs, disclaimers, footer (#676f7e, chosen for contrast on the canvas).
-
-### Named Rules
-**The One Warm Voice Rule.** Orange appears only as the logo dot and the accent CTA. Everything interactive otherwise is blue.
-**The Dark Text on Orange Rule.** Orange fills always carry ink text, never white.
+**Light only.** There is no dark scheme; `color-scheme: light`.
 
 ## Typography
 
-**Display Font:** Geist (via next/font, variable `--font-sans`, swap) with system-ui fallback
-**Body Font:** Geist, same stack
-**Label/Mono Font:** none; labels reuse Geist
+Self-hosted through `next/font/google` in `app/layout.js` (no runtime requests to Google): Schibsted Grotesk 700 (`--ff-display`), Instrument Sans 400/500 (`--ff-body`), DM Mono 400/500 (`--ff-mono`).
 
-**Character:** One neutral geometric sans, tight and heavy at the top of the scale, relaxed at 1.6 line height in body.
-
-### Hierarchy
-- **Display** (800, clamp 2rem to 3.1rem, 1.15): h1 and hero.
-- **Headline** (750, clamp 1.4rem to 1.9rem, 1.15): h2 section titles.
-- **Title** (700, 1.15rem, 1.15): h3, FAQ summaries, info-row keys.
-- **Body** (400, 1rem, 1.6): paragraphs; lead paragraph is 1.22rem in Soft Ink capped at 44ch.
-- **Label** (700, 0.82rem, 0.08em, uppercase): hero eyebrow. Captions use 0.86 to 0.9rem faint text.
-- **Price figure**: 2.6rem, 800, -0.03em tracking (`.big`), with a 1rem soft-ink unit suffix.
-
-### Named Rules
-**The Tight Heading Rule.** Headings use -0.02em tracking and 1.15 line height; body never gets negative tracking.
+- **Headings:** Schibsted Grotesk 700, tracking -0.03em, line-height about 1.05, `text-wrap: balance`, one weight and one colour per heading.
+- **Body:** Instrument Sans 400, 16px, line-height 1.55; 500 for emphasis, labels and buttons. Three weights in use: 400, 500, 700.
+- **Labels and captions:** Instrument Sans 500, a step smaller, sentence case, never uppercase or letter-spaced (the old uppercase eyebrow is restyled to sentence case).
+- **DM Mono:** only for codes and figures: IATA codes, fee amounts, the whole voice of the homepage fee label.
 
 ## Layout
 
-Single centered column, max-width 1080px, 20px side gutters (`.wrap`). Sections are separated by 34px vertical padding; hero uses 68px top / 40px bottom. Grids use 16px gaps with 2, 3 or 4 equal columns that collapse to 2 columns at 860px and 1 column at 520px. The airport price box is a 1.3fr / 1fr split collapsing at 760px. Info rows are a 150px key column beside the value, stacking below 560px. Header is sticky, min 62px tall, wraps on narrow screens. Spacing is mostly ad hoc inline values (6, 8, 10, 12, 14, 16, 20 px) on top of the class scale; there is no formal spacing token set.
-
-## Elevation & Depth
-
-Hybrid, mostly flat. Cards carry one soft two-layer shadow; depth is otherwise tonal (white on cool canvas) plus hairline borders. The header uses a translucent canvas with backdrop blur (saturate 140%, blur 10px) rather than a shadow.
-
-### Shadow Vocabulary
-- **Card Ambient** (`0 1px 2px rgba(20,26,36,0.04), 0 8px 24px rgba(20,26,36,0.06)`): all `.card` surfaces.
-- **Brand Glow** (`0 6px 18px` of brand at 32% mix): primary button; accent button uses accent at 34%; ghost has none.
-- **Pill Lift** (`0 2px 8px rgba(0,0,0,0.18)`): fixed cookie-preferences button.
-
-### Named Rules
-**The Colored Glow Rule.** A filled button's shadow is tinted with its own fill color, never neutral grey.
-
-## Shapes
-
-Gently rounded. Cards use 14px, buttons, FAQ items and the skip link use 9px, form inputs use 8px (inline in PriceAlertForm), chips and the cookie button are full pills (999px), the logo dot is a circle. Borders are 1px hairlines; the ghost button uses 1.5px.
+- Homepage: `.container` 1440px with a 64px gutter, twelve-column thinking, sections parted by 120 to 176px.
+- Inner pages: `.wrap` 1152px plus gutters; a narrow text column (`.wrap` with an inline max-width) stays on the page head's left edge rather than centring.
+- Nav: one line, 72px, wordmark with a green dot on the left, Airports and How it works on the right.
+- Footer: a statement ("Live prices open on DiscoverCars. We add the airport pickup detail other sites skip."), the commission disclosure, every footer link, the copyright line.
 
 ## Components
 
-### Buttons
-- **Shape:** 9px radius, inline-flex, 9px icon gap.
-- **Primary:** Signal Blue fill, white 700 text, 13px 22px padding, brand-tinted glow.
-- **Accent:** Beacon Orange fill, ink text; used for the alert submit.
-- **Ghost:** transparent, blue text, 1.5px hairline border, no shadow.
-- **Hover / Focus:** lifts 1px (`translateY(-1px)`) in 0.08s; links underline on hover except buttons and cards. Focus is a 3px Deep Signal Blue outline with 2px offset. Transitions are disabled under reduced motion.
+- **Buttons** (`.btn`, `.btn.accent`, `.ds-btn--primary`): moulded green plastic, 52px, 10px radius, rim and foot shadow, sinks 3px on press, instant 2px focus ring. `.btn.ghost` / `.ds-btn` is the clear secondary. One filled primary style site-wide (the affiliate CTA is the same green as every other primary).
+- **Cards** (`.card`, `.airport-card`, `a.card`): light surface, 1px rule border, 14px radius, no shadow. Interactive cards change border colour on hover, never lift.
+- **Plastic compartments** (`.ds-plastic`): tinted, glinted, used for grouping (airport trays by region, the two answers on the homepage).
+- **The fee label** (homepage hero, signature): the airport at the top of the fee index, computed from `AIRPORT_FEES` with `perDayFeeBite`, set in DM Mono on a paper label with a tear-off pickup stub and a double-ringed green "Fees reviewed <month>" stamp from `SITE.feesReviewed`.
+- **Ink band:** one statement on `--color-ink` with a mint line beneath, once per page at most.
+- **Fact rows** (`.info-row`), **FAQ** (`details.faq`), **chips**, **breadcrumb**, **tables** and the **fee-index bars** are restyled through the remapped tokens.
+- **Cookie banner** (vanilla-cookieconsent) is themed through its `--cc-*` variables; the revisit pill is accent-deep.
+- **Embed widgets** (`public/embed/*.html`) carry the same palette as hex equivalents, self-contained, light only, system font fallback after the Dose face names.
+- **Social cards** (`opengraph-image.js`): paper ground, ink type, a green top bar, hex equivalents of the tokens.
 
-### Cards / Containers
-- **Corner Style:** 14px.
-- **Background:** white with 1px hairline border and Card Ambient shadow, 20px padding.
-- **Airport card:** a link card; flex column, 6px gap, IATA code at 1.35rem/800, city 650, country faint 0.86rem. Hover lifts 2px and tints the border 45% toward blue.
+## Motion
 
-### Inputs / Fields
-- **Style:** white, 1px hairline border, 8px radius, 10px 12px padding, 16px font (prevents mobile zoom). Label above in faint text. Styled inline, not in the stylesheet.
-- **Focus:** global 3px blue outline. No distinct error style is defined in CSS.
+Only `transform` and `opacity` and colour transitions, 120 to 220ms with `--ease-out`; buttons sink on press. Every transition has a `prefers-reduced-motion` fallback. The theme's drifting window light is **off**: the hero light is still.
 
-### Chips
-- Pale Slate fill, hairline border, soft-ink 600 text at 0.86rem, pill radius, 6px 12px padding.
+## Rules
 
-### Navigation
-- Sticky frosted header: logo (orange dot + 800 wordmark) left, nav right with 600 0.95rem soft-ink links, 11px 6px padding for tap size, 10px gap (14px and smaller type below 420px). Footer is a top-bordered row of faint 0.88rem links with a 60ch disclaimer.
+### Do
 
-### FAQ (signature)
-- Native `details.faq`: white, hairline border, 9px radius, 14px 18px padding, bold summary with the default marker removed.
+- Use the tokens; add new colours to `tokens.css` only.
+- Say what the site does: fees and pickup logistics per airport, and a link to compare live prices on DiscoverCars.
+- Keep every affiliate link `rel="sponsored nofollow"` and keep the commission disclosure word for word.
+- Keep labels in sentence case and the body face.
+- Keep figures in DM Mono only where they are codes or amounts.
 
-### Price Box and Sparkline (signature)
-- Large price figure beside a brand-blue 2.2px rounded-cap sparkline path (no fill).
+### Don't
 
-## Do's and Don'ts
-
-### Do:
-- **Do** build pages from `.wrap`, `section`, `.card`, `.grid.cols-N` and the existing CSS variables before adding new styles.
-- **Do** keep blue for actions and links, orange for the logo dot and the single accent CTA.
-- **Do** keep body copy in Ink or Soft Ink and captions in Faint Ink (#676f7e); do not go lighter.
-- **Do** keep 16px input text and tap targets of roughly 44px on links.
-- **Do** honor `prefers-reduced-motion` for any new transition.
-
-### Don't:
-- **Don't** use white text on the orange accent.
-- **Don't** add gradients or decorative imagery; none exist in the shipped system. Use `--brand-text` (not `--brand`) for blue text and strokes so dark mode stays readable.
-- **Don't** use neutral grey shadows on buttons; tint with the fill color.
-- **Don't** hardcode hex values in components; use the `:root` variables (the cookie pill's `rgba(0,0,0,0.18)` shadow is the lone exception).
-- **Don't** add more inline spacing one-offs; promote repeated ones to classes (as `.hero-ctas` was).
+- **Never claim the site shows live prices, current rates or a price trend.** Live prices live on DiscoverCars; word it as "compare live prices on DiscoverCars".
+- Never use em dashes in visible copy.
+- Never add a second signal colour; never use red or amber for a state; the tints never signal.
+- Never use uppercase tracked labels, emoji icons, gradient text or a card inside a card.
+- Never add a dark scheme without designing it; the system is light only.
+- Never invent a number, a review or a testimonial.

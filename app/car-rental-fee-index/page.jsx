@@ -34,7 +34,7 @@ const topSym = top ? currencySymbol(top.a.currency) : "$";
 export const metadata = {
   title: "Airport car rental fee index 2026: where fees cost you most",
   description:
-    "We documented the real on-airport car-rental fees — concession recovery fees and customer facility charges — at every airport we cover, and ranked them. Here is where the fees sting most, and where they barely register.",
+    "We documented the real on-airport car-rental fees (concession recovery fees and customer facility charges) at every airport we cover, and ranked them. Here is where the fees sting most, and where they barely register.",
   alternates: { canonical: "/car-rental-fee-index" },
   openGraph: { title: `Airport car rental fee index 2026 | ${SITE.name}`, type: "article" },
 };
@@ -78,7 +78,7 @@ function Cell({ v }) {
   if (v) return v;
   return (
     <>
-      <span aria-hidden="true">—</span>
+      <span aria-hidden="true">n/a</span>
       <span className="sr-only">not listed</span>
     </>
   );
@@ -106,7 +106,7 @@ export default function FeeIndex() {
             The rate a booking site quotes you is rarely the rate you pay. On-airport rentals pile on an airport
             concession recovery fee and a customer facility charge before any tax. We pulled the published fees at{" "}
             {COVERED.length} airports, transcribed the real numbers, and ranked the {RANKED.length} with a recurring
-            daily charge. Here is where the fees sting most — and where they barely register.
+            daily charge. Here is where the fees sting most, and where they barely register.
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
@@ -214,7 +214,7 @@ export default function FeeIndex() {
             <div className="section-head"><h2>The outliers: airports that charge no facility fee</h2></div>
             <div className="card">
               <p className="muted" style={{ marginTop: 0 }}>
-                A customer facility charge is almost universal at large US airports — which makes the exceptions worth
+                A customer facility charge is almost universal at large US airports, which makes the exceptions worth
                 knowing. The Port Authority&apos;s published schedules for{" "}
                 {NO_CFC.map((r, i) => (
                   <span key={r.a.slug}>
@@ -223,7 +223,7 @@ export default function FeeIndex() {
                   </span>
                 ))}{" "}
                 print no facility charge at all. You still pay the concession recovery fee the brands build in, plus
-                New York State and City sales tax — but the per-day facility charge that funds most airports&apos;
+                New York State and City sales tax, but the per-day facility charge that funds most airports&apos;
                 rental centres simply is not there.
               </p>
             </div>
@@ -241,7 +241,7 @@ export default function FeeIndex() {
                 The {VAT_ONLY.length} airports we cover outside the US work differently, so they are not in the ranking
                 above. The quoted rate already includes VAT ({[...new Set(VAT_ONLY.map((r) => r.f.vatPct))].sort((a, b) => a - b).map((v) => `${v}%`).join(", ")} depending
                 on the country). An airport pickup still carries a premium location surcharge versus a city branch, but
-                none of these airport authorities publishes that surcharge as a figure — so we state that it exists and
+                none of these airport authorities publishes that surcharge as a figure, so we state that it exists and
                 refuse to invent a number for it.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginTop: 8 }}>
@@ -260,7 +260,7 @@ export default function FeeIndex() {
         <div className="wrap">
           <p className="muted" style={{ maxWidth: 680 }}>
             Every figure here is transcribed from the airport authority&apos;s or the rental supplier&apos;s own
-            published schedule at the time of research, and fees change — always confirm the amount at checkout. For
+            published schedule at the time of research, and fees change, so always confirm the amount at checkout. For
             the full breakdown, sources and a worked example at one airport, open its{" "}
             <Link href="/car-rental-fees">airport rental fees</Link> page. For how this on-airport stack compares with the
             peer-to-peer model, see <Link href="/car-rental-vs-turo">car rental vs Turo</Link>. Compiled by{" "}

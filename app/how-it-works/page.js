@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "How it works",
   description:
-    "How CarPriceRadar compares airport car-rental prices, adds the pickup detail other sites skip, and makes money without it costing you anything.",
+    "How CarPriceRadar documents airport fees and the pickup detail other sites skip, sends you to DiscoverCars to compare live prices, and makes money without it costing you anything.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -16,8 +16,9 @@ export default function HowItWorks() {
           <h1>Prices you can actually trust</h1>
           <p className="lead">
             Most rental sites show you one number and a countdown timer. We show
-            live rates across suppliers and the pickup detail they skip, so you
-            judge the deal instead of getting rushed into it.
+            the airport fees and the pickup detail they skip, then send you to
+            DiscoverCars to compare live rates across suppliers, so you judge the
+            deal instead of getting rushed into it.
           </p>
         </div>
       </section>
@@ -26,11 +27,11 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="grid cols-3">
             <div className="card">
-              <h3>1. Compare live rates</h3>
+              <h3>1. Compare live rates on DiscoverCars</h3>
               <p className="muted">
-                For each airport you see current prices from our booking partner
-                across the main car types, for your exact dates, so you are
-                comparing the same thing.
+                For each airport we link you to our booking partner, DiscoverCars,
+                where you see current prices across the main car types for your
+                exact dates, so you are comparing the same thing.
               </p>
             </div>
             <div className="card">
@@ -59,7 +60,7 @@ export default function HowItWorks() {
             When you book through one of our partner links, the rental company
             pays {SITE.name} a commission. You pay the same price you would have
             paid going direct. We do not take payment to rank one supplier over
-            another, and the prices and pickup detail you see are the same whether
+            another, and the fees and pickup detail you see here are the same whether
             you book or not.
           </p>
         </div>

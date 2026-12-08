@@ -52,7 +52,7 @@ export default function CarRentalFees() {
           </p>
           <p className="muted" style={{ marginTop: 10 }}>
             Want the ranking? The <Link href="/car-rental-fee-index">airport car rental fee index</Link> sorts the
-            airports by the real per-day fee bite — where they sting most, and where they charge nothing at all.
+            airports by the real per-day fee bite: where they sting most, and where they charge nothing at all.
           </p>
           <p className="muted" style={{ marginTop: 10 }}>
             Two related explainers: how these on-airport fees compare with{" "}
@@ -91,7 +91,7 @@ export default function CarRentalFees() {
                     <td style={td}>{a.country}</td>
                     <td style={td}>{d.airportFee}</td>
                     <td style={td}>{d.peakSeason}</td>
-                    <td style={{ ...td, whiteSpace: "nowrap" }}>{dr?.climate ? `${dr.climate.hotHigh}°C (${dr.climate.hotMonth})` : "—"}</td>
+                    <td style={{ ...td, whiteSpace: "nowrap" }}>{dr?.climate ? `${dr.climate.hotHigh}°C (${dr.climate.hotMonth})` : "n/a"}</td>
                   </tr>
                 ))}
               </tbody>

@@ -34,8 +34,8 @@ export default function Privacy() {
           <h2>The prices we store</h2>
           <p className="muted">
             We record car-rental prices per airport over time. That data is
-            about rental rates, not about you. It is what powers the trend
-            charts on this site.
+            about rental rates, not about you. It builds a price history that
+            is not shown on the site yet.
           </p>
 
           <h2>Booking links and partner cookies</h2>

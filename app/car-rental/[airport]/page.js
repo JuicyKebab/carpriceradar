@@ -28,11 +28,11 @@ function slugHash(s) {
 // exists). Different openers and rhythms keep the page set from reading templated.
 function heroLead(a) {
   const variants = [
-    `Compare car rental at ${a.name} (${a.iata}) across suppliers and car types for your dates — then see how pickup actually works before you land.`,
-    `Renting at ${a.city} Airport (${a.iata})? Line up the suppliers for your dates here, and check where the rental center sits and what the drive out costs you first.`,
-    `Rates for a car at ${a.name} (${a.iata}) swing between suppliers. Compare them for your exact dates below, and know what to expect at the counter.`,
-    `Here is the ${a.city} (${a.iata}) pickup a booking page won't walk you through, next to live supplier rates for your dates.`,
-    `Pick up at ${a.city} (${a.iata}) without the surprises: compare supplier rates for your dates, and read the rental-center and toll detail before you go.`,
+    `Compare car rental at ${a.name} (${a.iata}) across suppliers and car types for your dates on DiscoverCars, and see here how pickup actually works before you land.`,
+    `Renting at ${a.city} Airport (${a.iata})? Check where the rental center sits and what the drive out costs you here, then line up the suppliers for your dates on DiscoverCars.`,
+    `Rates for a car at ${a.name} (${a.iata}) swing between suppliers. Compare them for your exact dates on DiscoverCars, and know what to expect at the counter.`,
+    `Here is the ${a.city} (${a.iata}) pickup a booking page won't walk you through, with a link to live supplier rates for your dates.`,
+    `Pick up at ${a.city} (${a.iata}) without the surprises: read the rental-center and toll detail before you go, and compare supplier rates for your dates on DiscoverCars.`,
   ];
   return variants[slugHash(a.slug) % variants.length];
 }
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }) {
     // <title> Google sees is exactly this (already tuned to <=60 chars) rather
     // than that plus the brand suffix, left to Google's truncation to drop.
     title: { absolute: title },
-    description: `Car rental at ${a.name} (${a.iata}): compare supplier rates, find the rental car center, and see how pickup, return and fees work.`,
+    description: `Car rental at ${a.name} (${a.iata}): find the rental car center, see how pickup, return and fees work, and compare supplier rates on DiscoverCars.`,
     alternates: { canonical: `/car-rental/${a.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Queued airports are built but held back from the index until promoted.
@@ -75,7 +75,7 @@ function buildFaq(a) {
     },
     {
       q: `When is the cheapest time to book a rental car at ${a.iata}?`,
-      a: `Prices at ${a.iata} move week to week, so there is no fixed answer. As a rule, booking two to three weeks ahead beats the walk-up rate, and midweek pickups are usually cheaper than weekend ones. Compare your exact dates above before you commit.`,
+      a: `Prices at ${a.iata} move week to week, so there is no fixed answer. As a rule, booking two to three weeks ahead beats the walk-up rate, and midweek pickups are usually cheaper than weekend ones. Compare your exact dates on DiscoverCars (link above) before you commit.`,
     },
     {
       q: `Do I need to watch out for tolls driving from ${a.city}?`,
@@ -83,11 +83,11 @@ function buildFaq(a) {
     },
     {
       q: `Which car type should I rent at ${a.iata}?`,
-      a: `For city trips a compact or economy car is usually enough and cheapest. If you are heading to ${a.popularRoutes[0]} or ${a.popularRoutes[1]}, size up for the luggage and distance. Compare the rate per car type above before deciding.`,
+      a: `For city trips a compact or economy car is usually enough and cheapest. If you are heading to ${a.popularRoutes[0]} or ${a.popularRoutes[1]}, size up for the luggage and distance. Compare the rate per car type on DiscoverCars before deciding.`,
     },
     {
       q: `Does it cost more to book through ${SITE.name} than going direct?`,
-      a: `No. You pay the same price the rental company lists either way. If you book through one of our partner links they pay us a commission, not you, and that is what funds the price tracking.`,
+      a: `No. You pay the same price the rental company lists either way. If you book through one of our partner links they pay us a commission, not you, and that is what funds this site.`,
     },
   ];
 }
@@ -266,7 +266,7 @@ export default async function AirportPage({ params }) {
                   Compare car rental at {a.city} Airport ({a.iata})
                 </div>
                 <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
-                  See current prices across suppliers and car types at {a.name}, for
+                  On DiscoverCars you see current prices across suppliers and car types at {a.name}, for
                   your exact dates, then book the one that fits. No markup, no countdown
                   tricks.
                 </p>

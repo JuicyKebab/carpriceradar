@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "Terms of use",
   description:
-    "The terms for using CarPriceRadar. We compare prices and link to partners; we are not the seller.",
+    "The terms for using CarPriceRadar. We document airport fees and pickup logistics and link to partners where you compare prices; we are not the seller.",
   alternates: { canonical: "/terms" },
 };
 
@@ -26,16 +26,17 @@ export default function Terms() {
         <div className="wrap" style={{ maxWidth: 680 }}>
           <h2>What {SITE.name} is</h2>
           <p className="muted">
-            {SITE.name} is a free, independent tool that compares car-rental
-            prices by airport and explains the pickup logistics. We do not rent
+            {SITE.name} is a free, independent guide to car-rental fees by
+            airport that explains the pickup logistics and links to partners where
+            you compare prices. We do not rent
             cars and we are not the seller. When you book, your contract is with
             the rental partner, such as Discover Cars, not with us.
           </p>
 
           <h2>Prices and accuracy</h2>
           <p className="muted">
-            We show rates gathered from partners and keep them as current as we
-            can, but we cannot guarantee they are complete or error-free. The
+            We show fees and pickup details gathered from airport authorities and
+            suppliers and keep them as current as we can, but we cannot guarantee they are complete or error-free. The
             price that applies is the one shown on the partner&apos;s site at the
             moment you book. Always confirm the vehicle, dates and total there
             before paying. The site is provided &quot;as is&quot; and may change

@@ -144,7 +144,7 @@ export default async function AirportFeePage({ params }) {
               <div className="faint">Full airport guide</div>
               <div className="big" style={{ fontSize: "1.2rem", marginTop: 4 }}>{a.city} ({a.iata}) car rental</div>
               <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-                Compare live supplier rates and read the rental-center, return and toll detail.
+                Read the rental-center, return and toll detail, then compare live supplier rates on DiscoverCars.
               </p>
             </Link>
             <Link href="/car-rental-fee-index" className="card">

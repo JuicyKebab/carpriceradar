@@ -25,7 +25,7 @@ export default function SeedForm() {
       }
     }
     if (!entries.length) {
-      setStatus("Nothing to save — fill at least one price.");
+      setStatus("Nothing to save. Fill at least one price.");
       return;
     }
     setBusy(true);
