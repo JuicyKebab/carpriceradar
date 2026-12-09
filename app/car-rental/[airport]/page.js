@@ -394,6 +394,15 @@ export default async function AirportPage({ params }) {
                   <dd className="v">{r.v}</dd>
                 </div>
               ))}
+              {details.furtherReading && (
+                <div className="info-row">
+                  <dt className="k">Further reading</dt>
+                  <dd className="v">
+                    <a href={details.furtherReading.href}>{details.furtherReading.label}</a>
+                    {details.furtherReading.note ? `: ${details.furtherReading.note}` : ""}
+                  </dd>
+                </div>
+              )}
               </dl>
             </div>
           </div>
