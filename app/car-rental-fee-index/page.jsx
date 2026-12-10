@@ -260,7 +260,11 @@ export default function FeeIndex() {
         <div className="wrap">
           <p className="muted" style={{ maxWidth: 680 }}>
             Every figure here is transcribed from the airport authority&apos;s or the rental supplier&apos;s own
-            published schedule at the time of research, and fees change, so always confirm the amount at checkout. For
+            published schedule at the time of research, and fees change, so always confirm the amount at checkout. The
+            concession rates for New York (JFK and LaGuardia), Newark, San Diego, Sacramento and San Jose come from the
+            data behind the Tax Foundation&apos;s{" "}
+            <a href="https://taxfoundation.org/blog/rental-car-taxes-fees/" rel="noopener">study of rental car taxes and fees</a>,
+            because those airports do not publish the rate themselves. For
             the full breakdown, sources and a worked example at one airport, open its{" "}
             <Link href="/car-rental-fees">airport rental fees</Link> page. For how this on-airport stack compares with the
             peer-to-peer model, see <Link href="/car-rental-vs-turo">car rental vs Turo</Link>. Compiled by{" "}
