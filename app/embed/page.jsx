@@ -6,7 +6,7 @@ import EmbedPreview from "./EmbedPreview";
 export const metadata = {
   title: "Free embeddable car-rental tools",
   description:
-    "Three free tools you can embed on any site: a rental counter-insurance (CDW / excess) calculator and a pickup inspection checklist with a tappable damage diagram.",
+    "Three free tools you can embed on any site: a rental counter-insurance (CDW / excess) calculator, a pickup inspection checklist with a tappable damage diagram, and an airport rental car fee calculator.",
   alternates: { canonical: "/embed" },
 };
 
@@ -77,7 +77,7 @@ export default function EmbedPage() {
           <p className="eyebrow">Free tools</p>
           <h1>Embed our car-rental tools, free</h1>
           <p className="lead">
-            Small tools that answer the questions travellers ask at the rental desk. Drop either onto your own
+            Small tools that answer the questions travellers ask at the rental desk. Drop any of them onto your own
             travel or finance site in one copy-paste. They resize themselves, carry no tracking, and link back here.
           </p>
         </div>
@@ -110,6 +110,7 @@ export default function EmbedPage() {
               <li>Paste the snippet wherever you can add raw HTML (most blog platforms allow a custom-HTML block).</li>
               <li>The tiny script lets the widget auto-resize to its own height, so it never scrolls inside the frame.</li>
               <li>Figures in the insurance calculator are typical, approximate benchmarks, not live quotes. Keep them labelled as such.</li>
+              <li>The airport fee calculator uses each airport's published facility charge and concession fee, in US dollars. State and local taxes are not included.</li>
               <li>A link back to CarPriceRadar is appreciated but not required.</li>
             </ul>
             <p style={{ margin: 0 }}>
