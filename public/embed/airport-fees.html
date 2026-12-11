@@ -96,7 +96,7 @@
     more.href = "https://carpriceradar.com/car-rental-fees/" + r.s;
     send();
   }
-  function send(){ var h = document.documentElement.scrollHeight; try{ window.parent.postMessage({carpriceradarWidget:"airport-fees",height:h},"*"); }catch(e){} }
+  function send(){ if (window.parent === window) return; var h = document.body.scrollHeight; try{ window.parent.postMessage({carpriceradarWidget:"airport-fees",height:h},"*"); }catch(e){} }
   [ap,rate,days].forEach(function(e){ e.addEventListener("input",calc); e.addEventListener("change",calc); });
   window.addEventListener("load",send); calc();
 })();
