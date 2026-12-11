@@ -6,7 +6,7 @@ import EmbedPreview from "./EmbedPreview";
 export const metadata = {
   title: "Free embeddable car-rental tools",
   description:
-    "Two free tools you can embed on any site: a rental counter-insurance (CDW / excess) calculator and a pickup inspection checklist with a tappable damage diagram.",
+    "Three free tools you can embed on any site: a rental counter-insurance (CDW / excess) calculator and a pickup inspection checklist with a tappable damage diagram.",
   alternates: { canonical: "/embed" },
 };
 
@@ -28,6 +28,15 @@ const TOOLS = [
     blurb:
       "A printable pre-drive checklist (fuel policy, existing damage, tyres, spare, paperwork, photos) plus a tappable top-down car diagram for marking every scratch before you drive off. Evergreen, no data to go stale.",
     height: 980,
+  },
+  {
+    slug: "airport-fees",
+    name: "Airport rental car fee calculator",
+    short: "Airport fee calculator",
+    category: "FinanceApplication",
+    blurb:
+      "Pick a US airport, your daily rate and the rental length, and see what the airport adds on top: the customer facility charge and the concession recovery fee, from each airport's published schedule where we could confirm it. State and local taxes are not included.",
+    height: 640,
   },
 ];
 
@@ -68,7 +77,7 @@ export default function EmbedPage() {
           <p className="eyebrow">Free tools</p>
           <h1>Embed our car-rental tools, free</h1>
           <p className="lead">
-            Two small tools that answer the questions travellers ask at the rental desk. Drop either onto your own
+            Small tools that answer the questions travellers ask at the rental desk. Drop either onto your own
             travel or finance site in one copy-paste. They resize themselves, carry no tracking, and link back here.
           </p>
         </div>

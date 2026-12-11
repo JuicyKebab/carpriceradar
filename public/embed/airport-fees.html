@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>What does your airport add to a rental car? Fee calculator</title>
+<style>
+  :root{
+    /* Dose (CarPriceRadar's design): hex equivalents of the site's OKLCH tokens. Light only. */
+    --bg:#faf7ef;--surface:#fffdf1;--surface-2:#e9f8ef;--border:#cbd6c9;
+    --ink:#0c1c16;--ink-soft:#26342f;--ink-faint:#54655d;
+    --brand:#007948;--brand-ink:#005f3a;--accent:#eee4b4;--good:#005f3a;--good-soft:#a9e8c6;--control-border:#54655d;--focus:#006b38;color-scheme:light;
+    --radius:14px;--radius-sm:10px;
+    --font:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-display:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:transparent;color:var(--ink);font-family:var(--font);
+    line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px;
+  }
+  .widget{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:20px;max-width:560px;margin:0 auto;
+    box-shadow:none;
+  }
+  .eyebrow{font-weight:500;color:var(--brand-ink);font-size:.8rem;letter-spacing:0;margin:0 0 6px;}
+  h1{font-family:var(--font-display);font-size:1.32rem;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 4px;}
+  .sub{color:var(--ink-soft);font-size:.9rem;margin:0 0 18px;}
+  .fields{display:grid;gap:13px;}
+  @media(min-width:460px){.fields{grid-template-columns:1fr 1fr;}.field.full{grid-column:1/-1;}}
+  label{display:block;font-weight:500;font-size:.82rem;margin:0 0 5px;color:var(--ink);}
+  select,input[type=number]{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--control-border);
+    border-radius:var(--radius-sm);padding:10px 12px;appearance:none;
+  }
+  select:focus,input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent);}
+  select:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .result{margin-top:18px;border-top:1px solid var(--border);padding-top:18px;}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+  .col{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 10px;text-align:center;}
+  .col.win{background:var(--good-soft);border-color:var(--good);}
+  .col .lbl{font-size:.74rem;font-weight:500;color:var(--ink-soft);line-height:1.25;min-height:2.4em;display:flex;align-items:center;justify-content:center;}
+  .col .amt{font-family:var(--font-mono);font-size:1.3rem;font-weight:500;letter-spacing:0;margin-top:4px;font-variant-numeric:tabular-nums;}
+  .col .amt small{font-family:var(--font);font-size:.68rem;font-weight:400;color:var(--ink-faint);display:block;letter-spacing:0;}
+  .verdict{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;}
+  .verdict .v-head{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:1rem;margin:0 0 4px;}
+  .verdict p{margin:0;color:var(--ink-soft);font-size:.9rem;}
+  .save{color:var(--good);font-weight:700;}
+  .caveat{display:flex;gap:8px;margin-top:12px;font-size:.82rem;color:var(--ink-soft);background:color-mix(in srgb,var(--accent) 55%,var(--surface));border-radius:var(--radius-sm);padding:10px 12px;}
+  .caveat-mark{flex:0 0 auto;display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:700;font-size:.78rem;line-height:1;}
+  .caveat b{color:var(--ink);}
+  .cta{display:block;text-align:center;margin-top:16px;background:linear-gradient(var(--brand),var(--brand-ink));color:var(--surface);font-weight:500;font-size:.95rem;padding:13px 18px;border-radius:var(--radius-sm);text-decoration:none;box-shadow:0 0 0 1px var(--brand-ink),0 3px 0 var(--brand-ink);transition:transform .12s ease-out;}
+  .cta:hover{background:var(--brand-ink);}
+  .cta:active{transform:translateY(3px);box-shadow:0 0 0 1px var(--brand-ink);}
+  .cta:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+  @media(prefers-reduced-motion:reduce){.cta{transition:none;}.cta:active{transform:none;}}
+  .foot{margin-top:14px;font-size:.72rem;color:var(--ink-faint);line-height:1.45;}
+  .foot a{color:var(--brand-ink);font-weight:500;text-underline-offset:.16em;}
+</style>
+</head>
+<body>
+<div class="widget">
+  <p class="eyebrow">Airport rental car fees</p>
+  <h1>What does this airport add to your rental?</h1>
+  <p class="sub">Pick an airport, your daily rate and the rental length. We add the published airport facility charge and concession fee.</p>
+  <div class="fields">
+    <div class="field full"><label for="ap">Airport</label><select id="ap"></select></div>
+    <div class="field"><label for="rate">Base rate per day</label><input id="rate" type="number" min="1" max="1000" value="50" inputmode="decimal" /></div>
+    <div class="field"><label for="days">Rental days</label><input id="days" type="number" min="1" max="60" value="5" inputmode="numeric" /></div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+  <p class="sub" style="margin:14px 0 0;font-size:.78rem">
+    Airport charges only, in US dollars. State and local taxes come on top and are not included. Rates come from each airport&rsquo;s published schedule where we could confirm it.
+    Built by <a id="more" href="https://carpriceradar.com/car-rental-fee-index" target="_blank" rel="noopener">CarPriceRadar</a>.
+  </p>
+</div>
+<script>
+(function(){
+  var D = [{"s":"atlanta","n":"Atlanta (ATL)","p":11.11,"c":8.5,"cap":0,"only":""},{"s":"austin","n":"Austin (AUS)","p":11,"c":6.75,"cap":0,"only":""},{"s":"baltimore","n":"Baltimore (BWI)","p":0,"c":5.75,"cap":0,"only":"cfc"},{"s":"boston-logan","n":"Boston (BOS)","p":0,"c":6,"cap":0,"only":"cfc"},{"s":"chicago-ohare","n":"Chicago (ORD)","p":10,"c":8,"cap":0,"only":""},{"s":"dallas-fort-worth","n":"Dallas (DFW)","p":10,"c":7.5,"cap":0,"only":""},{"s":"denver","n":"Denver (DEN)","p":0,"c":6,"cap":0,"only":"cfc"},{"s":"detroit-metro","n":"Detroit (DTW)","p":11,"c":6,"cap":0,"only":""},{"s":"fort-lauderdale","n":"Fort Lauderdale (FLL)","p":10,"c":3.95,"cap":0,"only":""},{"s":"fort-myers","n":"Fort Myers (RSW)","p":0,"c":5,"cap":0,"only":"cfc"},{"s":"honolulu","n":"Honolulu (HNL)","p":11.11,"c":4.5,"cap":0,"only":""},{"s":"houston-hobby","n":"Houston (HOU)","p":0,"c":4,"cap":0,"only":"cfc"},{"s":"houston-intercontinental","n":"Houston (IAH)","p":0,"c":3,"cap":0,"only":"cfc"},{"s":"las-vegas-harry-reid","n":"Las Vegas (LAS)","p":10,"c":5.5,"cap":0,"only":""},{"s":"los-angeles-lax","n":"Los Angeles (LAX)","p":11.11,"c":9,"cap":5,"only":""},{"s":"miami","n":"Miami (MIA)","p":0,"c":5.35,"cap":0,"only":"cfc"},{"s":"minneapolis-saint-paul","n":"Minneapolis (MSP)","p":11.11,"c":5.9,"cap":0,"only":""},{"s":"nashville","n":"Nashville (BNA)","p":0,"c":10,"cap":0,"only":"cfc"},{"s":"new-york-jfk","n":"New York (JFK)","p":14.29,"c":0,"cap":0,"only":"pct"},{"s":"new-york-lga","n":"New York (LGA)","p":14.29,"c":0,"cap":0,"only":"pct"},{"s":"newark","n":"Newark (EWR)","p":14.29,"c":8.04,"cap":0,"only":""},{"s":"orlando","n":"Orlando (MCO)","p":11,"c":9,"cap":7,"only":""},{"s":"philadelphia","n":"Philadelphia (PHL)","p":0,"c":8,"cap":0,"only":"cfc"},{"s":"phoenix-sky-harbor","n":"Phoenix (PHX)","p":11.11,"c":6,"cap":0,"only":""},{"s":"portland","n":"Portland (PDX)","p":10,"c":6,"cap":10,"only":""},{"s":"raleigh-durham","n":"Raleigh (RDU)","p":0,"c":5,"cap":0,"only":"cfc"},{"s":"sacramento","n":"Sacramento (SMF)","p":11.11,"c":9,"cap":5,"only":""},{"s":"salt-lake-city","n":"Salt Lake City (SLC)","p":10,"c":5,"cap":12,"only":""},{"s":"san-diego","n":"San Diego (SAN)","p":11.11,"c":12,"cap":5,"only":""},{"s":"san-francisco","n":"San Francisco (SFO)","p":11.11,"c":0,"cap":0,"only":"pct"},{"s":"san-jose","n":"San Jose (SJC)","p":11.11,"c":9,"cap":5,"only":""},{"s":"santa-ana-sna","n":"Santa Ana (SNA)","p":11,"c":0,"cap":0,"only":"pct"},{"s":"seattle-tacoma","n":"Seattle (SEA)","p":11.11,"c":3.55,"cap":0,"only":""},{"s":"tampa","n":"Tampa (TPA)","p":11.11,"c":5.95,"cap":0,"only":""},{"s":"west-palm-beach","n":"West Palm Beach (DJT)","p":0,"c":6,"cap":0,"only":"cfc"}];
+  var ap = document.getElementById("ap"), rate = document.getElementById("rate"), days = document.getElementById("days"), out = document.getElementById("out"), more = document.getElementById("more");
+  D.forEach(function(r,i){ var o=document.createElement("option"); o.value=i; o.textContent=r.n; ap.appendChild(o); });
+  function money(x){ return "$" + x.toFixed(2); }
+  function calc(){
+    var r = D[ap.value], b = Math.max(1, parseFloat(rate.value)||0), d = Math.max(1, Math.min(60, parseInt(days.value,10)||0));
+    var base = b*d, conc = base*r.p/100, cd = r.cap ? Math.min(d, r.cap) : d, cfc = r.c*cd, extra = conc+cfc, tot = base+extra;
+    var lines = "";
+    if (r.p) lines += "<li>Concession recovery fee, "+r.p+"% of the base rate: <b>"+money(conc)+"</b></li>";
+    if (r.c) lines += "<li>Customer facility charge, "+money(r.c)+" per day"+(r.cap?" (max "+r.cap+" days)":"")+": <b>"+money(cfc)+"</b></li>";
+    out.innerHTML = '<div class="verdict"><p class="v-head">Airport charges add about '+money(extra)+' ('+Math.round(extra/base*100)+'%)</p>' +
+      '<p>Base '+money(base)+' becomes about <b>'+money(tot)+'</b> before state and local tax.</p><ul style="margin:8px 0 0;padding-left:18px;color:var(--ink-soft);font-size:.88rem">'+lines+'</ul></div>';
+    more.href = "https://carpriceradar.com/car-rental-fees/" + r.s;
+    send();
+  }
+  function send(){ var h = document.documentElement.scrollHeight; try{ window.parent.postMessage({carpriceradarWidget:"airport-fees",height:h},"*"); }catch(e){} }
+  [ap,rate,days].forEach(function(e){ e.addEventListener("input",calc); e.addEventListener("change",calc); });
+  window.addEventListener("load",send); calc();
+})();
+</script>
+</body>
+</html>
