@@ -55,6 +55,7 @@ const datasetJsonLd = {
     "car hire fees by airport",
   ],
   isAccessibleForFree: true,
+  temporalCoverage: "2026",
   variableMeasured: [
     "airport concession recovery fee (%)",
     "customer facility charge ($/day)",
