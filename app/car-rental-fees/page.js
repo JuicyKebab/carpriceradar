@@ -35,6 +35,12 @@ const datasetJsonLd = {
   url: `${SITE.domain}/car-rental-fees`,
   keywords: ["car rental fees", "airport concession recovery fee", "customer facility charge", "car hire surcharges"],
   isAccessibleForFree: true,
+  variableMeasured: [
+    "airport concession recovery fee (%)",
+    "customer facility charge ($/day)",
+    "peak season",
+    "seasonal climate",
+  ],
 };
 
 export default function CarRentalFees() {
