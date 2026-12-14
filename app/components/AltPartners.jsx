@@ -5,12 +5,17 @@ import { activeTpPartners } from "@/lib/tpPartners";
 export default function AltPartners({ qs, marginTop = 12 }) {
   if (!activeTpPartners.length) return null;
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop }}>
-      {activeTpPartners.map((p) => (
-        <a key={p.key} href={`/go/${p.key}?${qs}`} className="btn ghost" rel="sponsored nofollow" target="_blank">
-          {p.label}
-        </a>
-      ))}
-    </div>
+    <>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop }}>
+        {activeTpPartners.map((p) => (
+          <a key={p.key} href={`/go/${p.key}?${qs}`} className="btn ghost" rel="sponsored nofollow" target="_blank">
+            {p.label}
+          </a>
+        ))}
+      </div>
+      <p className="faint" style={{ marginTop: 8 }}>
+        Other partners: we may earn a commission if you book through these links. Prices and terms are theirs.
+      </p>
+    </>
   );
 }
