@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
@@ -273,6 +274,7 @@ export default async function AirportPage({ params }) {
                 <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
                   Compare live prices at {a.iata} &rarr; on DiscoverCars
                 </a>
+                <AltPartners qs={`a=${a.slug}`} marginTop={16} />
                 <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
                   You&apos;ll compare and book on DiscoverCars.com. Same price as
                   booking direct, we never see your card details, and we only earn a
