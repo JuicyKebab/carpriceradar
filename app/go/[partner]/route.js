@@ -30,7 +30,7 @@ function resolveTarget(sp, partner) {
 export async function GET(req, { params }) {
   const { partner } = await params;
   const sp = req.nextUrl.searchParams;
-  const target = partner === "dc" || partner === "eb" || partner === "qq" ? resolveTarget(sp, partner) : null;
+  const target = partner === "dc" || tpLink(partner, "x") ? resolveTarget(sp, partner) : null;
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const placement = sp.get("p") === "bottom" ? "bottom" : "top";
