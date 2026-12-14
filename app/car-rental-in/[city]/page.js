@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hasEconomyBookings } from "@/lib/economybookings";
+import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { READY_AIRPORTS, formatDistance } from "@/lib/airports";
 import { AIRPORT_DETAILS } from "@/lib/airportDetails";
@@ -335,11 +335,7 @@ export default async function CityPage({ params }) {
             <a href={bookUrlBottom} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
               Compare live prices in {c.city} &rarr; on DiscoverCars
             </a>
-            {hasEconomyBookings && (
-              <a href={`/go/eb?a=${primary.slug}&p=bottom`} className="btn ghost" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12, marginLeft: 10 }}>
-                Also compare on EconomyBookings
-              </a>
-            )}
+            <AltPartners qs={`a=${primary.slug}&p=bottom`} marginTop={12} />
             <p className="faint" style={{ marginTop: 8 }}>
               Free for you. Same price as booking direct. We only earn a commission if you book.
             </p>

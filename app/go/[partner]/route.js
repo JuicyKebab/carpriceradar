@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getAirport } from "@/lib/airports";
 import { getCountry } from "@/lib/countries";
 import { discoverCarsLink, discoverCarsCountryLink } from "@/lib/discovercars";
-import { economyBookingsLink, hasEconomyBookings } from "@/lib/economybookings";
+import { tpLink } from "@/lib/tpPartners";
 
 export const dynamic = "force-dynamic";
 
@@ -12,17 +12,17 @@ const BOTS = /bot|crawl|spider|preview|facebookexternalhit|slurp|headless/i;
 
 // Only slugs we own resolve, so this can never be used as an open redirect.
 function resolveTarget(sp, partner) {
-  const eb = partner === "eb";
-  if (eb && !hasEconomyBookings) return null;
+  const tp = partner !== "dc";
+  if (tp && !tpLink(partner, "x")) return null;
   const airport = sp.get("a");
   if (airport) {
     const a = getAirport(airport);
-    return a && { kind: "airport", slug: a.slug, url: eb ? economyBookingsLink(a.slug) : discoverCarsLink(a) };
+    return a && { kind: "airport", slug: a.slug, url: tp ? tpLink(partner, a.slug) : discoverCarsLink(a) };
   }
   const country = sp.get("c");
   if (country) {
     const c = getCountry(country);
-    return c && { kind: "country", slug: c.slug, url: eb ? economyBookingsLink(c.slug) : discoverCarsCountryLink(c) };
+    return c && { kind: "country", slug: c.slug, url: tp ? tpLink(partner, c.slug) : discoverCarsCountryLink(c) };
   }
   return null;
 }
@@ -30,7 +30,7 @@ function resolveTarget(sp, partner) {
 export async function GET(req, { params }) {
   const { partner } = await params;
   const sp = req.nextUrl.searchParams;
-  const target = partner === "dc" || partner === "eb" ? resolveTarget(sp, partner) : null;
+  const target = partner === "dc" || partner === "eb" || partner === "qq" ? resolveTarget(sp, partner) : null;
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const placement = sp.get("p") === "bottom" ? "bottom" : "top";
