@@ -8,7 +8,7 @@ export default function AltPartners({ qs, marginTop = 12 }) {
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop }}>
       {activeTpPartners.map((p) => (
         <a key={p.key} href={`/go/${p.key}?${qs}`} className="btn ghost" rel="sponsored nofollow" target="_blank">
-          Also compare on {p.name}
+          {p.label}
         </a>
       ))}
     </div>
