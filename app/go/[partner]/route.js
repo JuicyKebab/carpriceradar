@@ -33,7 +33,7 @@ export async function GET(req, { params }) {
   const target = partner === "dc" || tpLink(partner, "x") ? resolveTarget(sp, partner) : null;
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
-  const placement = sp.get("p") === "bottom" ? "bottom" : "top";
+  const placement = ["bottom", "mid", "fees"].includes(sp.get("p")) ? sp.get("p") : "top";
   if (SUPABASE_URL && SERVICE_KEY && !BOTS.test(req.headers.get("user-agent") || "")) {
     try {
       await fetch(`${SUPABASE_URL}/rest/v1/affiliate_clicks`, {

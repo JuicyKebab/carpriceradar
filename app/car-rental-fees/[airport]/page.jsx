@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookCard from "@/app/components/BookCard";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, getAirport, currencySymbol } from "@/lib/airports";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
@@ -123,6 +124,19 @@ export default async function AirportFeePage({ params }) {
           </div>
         </section>
       )}
+
+      {/* Booking CTA right after the fee breakdown, where the intent peaks */}
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <BookCard
+            slug={a.slug}
+            iata={a.iata}
+            p="fees"
+            heading={`See the all-in price at ${a.iata}`}
+            text={`These fees are added to the rate you are quoted. Compare current prices across suppliers at ${a.name} for your exact dates and check what the total comes to.`}
+          />
+        </div>
+      </section>
 
       {/* The source-backed fee prose, where we have it */}
       {details?.airportFee && (

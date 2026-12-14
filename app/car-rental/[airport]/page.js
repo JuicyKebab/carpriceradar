@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookCard from "@/app/components/BookCard";
 import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
@@ -274,12 +275,12 @@ export default async function AirportPage({ params }) {
                 <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
                   Compare live prices at {a.iata} &rarr; on DiscoverCars
                 </a>
-                <AltPartners qs={`a=${a.slug}`} marginTop={16} />
                 <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
                   You&apos;ll compare and book on DiscoverCars.com. Same price as
                   booking direct, we never see your card details, and we only earn a
                   commission if you book.
                 </p>
+                <AltPartners qs={`a=${a.slug}`} marginTop={16} />
               </div>
             )}
           </div>
@@ -437,7 +438,19 @@ export default async function AirportPage({ params }) {
         </section>
       )}
 
-      {/* FAQ */}
+      {/* Mid-page booking CTA, then FAQ */}
+      <section>
+        <div className="wrap">
+          <BookCard
+            slug={a.slug}
+            iata={a.iata}
+            p="mid"
+            heading={`Ready to book at ${a.iata}?`}
+            text={`Compare current prices across suppliers at ${a.name} for your exact dates, then pick the one that fits.`}
+          />
+        </div>
+      </section>
+
       <section>
         <div className="wrap">
           <div className="section-head"><h2>Car rental at {a.city} ({a.iata}): common questions</h2></div>
