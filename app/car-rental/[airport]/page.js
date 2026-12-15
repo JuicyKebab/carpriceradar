@@ -8,6 +8,7 @@ import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { buildFeeTable } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
+import { delayStatsLink } from "@/lib/sisterSites";
 import { metroKey, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
@@ -339,6 +340,15 @@ export default async function AirportPage({ params }) {
               <dt className="k">Terminals</dt>
               <dd className="v">{a.terminals.join(", ")}</dd>
             </div>
+            {delayStatsLink(a.slug) && (
+              <div className="info-row">
+                <dt className="k">Flight delays</dt>
+                <dd className="v">
+                  A late flight can mean a late pickup. Our sister site AmIOwed shows{" "}
+                  <a href={delayStatsLink(a.slug)}>how often flights into {a.city} ({a.iata}) were delayed or cancelled</a>, and when you are owed compensation.
+                </dd>
+              </div>
+            )}
             </dl>
           </div>
         </div>
