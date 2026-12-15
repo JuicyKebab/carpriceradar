@@ -8,7 +8,7 @@ import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { buildFeeTable } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
-import { delayStatsLink } from "@/lib/sisterSites";
+import { delayStatsLink, esimLink } from "@/lib/sisterSites";
 import { metroKey, isCityReady } from "@/lib/cities";
 import { SITE } from "@/lib/site";
 
@@ -346,6 +346,15 @@ export default async function AirportPage({ params }) {
                 <dd className="v">
                   A late flight can mean a late pickup. Our sister site AmIOwed shows{" "}
                   <a href={delayStatsLink(a.slug)}>how often flights into {a.city} ({a.iata}) were delayed or cancelled</a>, and when you are owed compensation.
+                </dd>
+              </div>
+            )}
+            {esimLink(a) && (
+              <div className="info-row">
+                <dt className="k">Mobile data</dt>
+                <dd className="v">
+                  Navigating by phone uses data, and roaming in {a.country.startsWith("United") ? "the " : ""}{a.country} can get expensive. Our sister site GBScout compares{" "}
+                  <a href={esimLink(a)}>travel eSIM prices for {a.country.startsWith("United") ? "the " : ""}{a.country}</a>.
                 </dd>
               </div>
             )}
