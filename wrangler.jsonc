@@ -8,6 +8,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "carpriceradar", "database_id": "bbf0bb6f-38e2-436f-8a79-c851bbddbc29", "migrations_dir": "migrations" }
+  ],
   "routes": [
     { "pattern": "carpriceradar.com", "custom_domain": true },
     { "pattern": "www.carpriceradar.com", "custom_domain": true }
