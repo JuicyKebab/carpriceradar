@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getAirport } from "@/lib/airports";
 import { getCountry } from "@/lib/countries";
 import { discoverCarsLink, discoverCarsCountryLink } from "@/lib/discovercars";
@@ -6,8 +7,6 @@ import { tpLink } from "@/lib/tpPartners";
 
 export const dynamic = "force-dynamic";
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const BOTS = /bot|crawl|spider|preview|facebookexternalhit|slurp|headless/i;
 
 // Only slugs we own resolve, so this can never be used as an open redirect.
@@ -34,22 +33,20 @@ export async function GET(req, { params }) {
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const placement = ["bottom", "mid", "fees"].includes(sp.get("p")) ? sp.get("p") : "top";
-  if (SUPABASE_URL && SERVICE_KEY && !BOTS.test(req.headers.get("user-agent") || "")) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/affiliate_clicks`, {
-        method: "POST",
-        headers: {
-          apikey: SERVICE_KEY,
-          Authorization: `Bearer ${SERVICE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({ partner, kind: target.kind, slug: target.slug, placement }),
-        signal: AbortSignal.timeout(1500),
-      });
-    } catch {
-      // A failed log must never block the redirect.
-    }
+  const h = req.headers;
+  const ua = h.get("user-agent") || "";
+  const sfs = h.get("sec-fetch-site");
+  const sfm = h.get("sec-fetch-mode");
+  // A real click is a same-site browser navigation. Scripts rarely send these headers.
+  // Suspects are logged (not dropped) so reports can filter: where suspect = 0.
+  const suspect = BOTS.test(ua) || !["same-origin", "same-site"].includes(sfs) || sfm !== "navigate" ? 1 : 0;
+  try {
+    const { env } = getCloudflareContext();
+    await env.DB.prepare(
+      "insert into affiliate_clicks (partner,kind,slug,placement,suspect,ua,sec_fetch_site,sec_fetch_mode,country) values (?,?,?,?,?,?,?,?,?)"
+    ).bind(partner, target.kind, target.slug, placement, suspect, ua.slice(0, 200), sfs, sfm, h.get("cf-ipcountry")).run();
+  } catch {
+    // A failed log must never block the redirect.
   }
 
   const res = NextResponse.redirect(target.url, 302);
