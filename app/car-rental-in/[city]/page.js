@@ -2,14 +2,47 @@ import Link from "next/link";
 import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { READY_AIRPORTS, formatDistance } from "@/lib/airports";
-import { AIRPORT_DETAILS } from "@/lib/airportDetails";
+import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
 import { BUILT_CITIES, READY_CITIES, getCity, isCityReady, readyAirportsForCity } from "@/lib/cities";
 import { getCityDetails } from "@/lib/cityDetails";
 import { SITE } from "@/lib/site";
 
-const YEAR = new Date().getFullYear();
+// The first ready airport for a city with a sourced fee we can state as a
+// number (concession % and/or facility charge). VAT-only entries are skipped:
+// VAT is already in the quoted rate, so it is not an airport add-on.
+function cityFee(c, slug) {
+  const ready = readyAirportsForCity(slug);
+  for (const a of ready.length ? ready : c.airports) {
+    const f = AIRPORT_FEES[a.slug];
+    if (!f) continue;
+    const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+    let short = null, long = null;
+    const pct = f.concessionPct != null ? `${f.concessionPct}%` : null;
+    if (f.cfcPerDay != null) {
+      short = pct ? `${pct} + ${money(f.cfcPerDay)}/day` : `${money(f.cfcPerDay)}/day`;
+      long = pct
+        ? `a ${pct} concession recovery fee plus a ${money(f.cfcPerDay)} per day facility charge`
+        : `a ${money(f.cfcPerDay)} per day customer facility charge`;
+    } else if (f.cfcPerContract != null) {
+      short = pct ? `${pct} + ${money(f.cfcPerContract)}` : money(f.cfcPerContract);
+      long = pct
+        ? `a ${pct} concession recovery fee plus a ${money(f.cfcPerContract)} facility charge per rental`
+        : `a ${money(f.cfcPerContract)} facility charge per rental`;
+    } else if (pct) {
+      short = pct;
+      long = `a ${pct} concession recovery fee`;
+    }
+    // Without a confirmed concession %, the facility charge is not the whole
+    // airport add-on, so name it as what it is instead of "adds … in fees".
+    if (short) {
+      const frag = pct ? `${a.iata} adds ${short} in fees` : `${a.iata} facility charge ${short}`;
+      return { iata: a.iata, name: a.name, frag, long, partial: !pct };
+    }
+  }
+  return null;
+}
 
 function driveTime(mins) {
   if (mins < 60) return `${mins} min`;
@@ -33,15 +66,25 @@ export async function generateMetadata({ params }) {
   const { city: slug } = await params;
   const c = getCity(slug);
   if (!c) return {};
-  // Lead with the validated head term "car rental in [city]"; keep it within
-  // ~60 chars so Google only trims the brand suffix (same tiering the airport
-  // template uses).
-  const long = `Car rental in ${c.city} (${YEAR}): compare prices & fees`;
-  const short = `Car rental in ${c.city} (${YEAR})`;
-  const title = long.length <= 60 ? long : short.length <= 60 ? short : `Car rental in ${c.city}`;
+  // Lead with the head term "car rental in [city]" and, where we have a
+  // sourced US airport fee, put that figure in the title: it is the one fact
+  // in the SERP no OTA shows. No year in the title, because static pages would
+  // keep a stale year until the next build. Keep it within ~60 chars.
+  const fee = cityFee(c, slug);
+  const options = fee
+    ? [
+        `Car rental in ${c.city}: ${fee.frag}`,
+        `${c.city} car rental: ${fee.frag}`,
+      ]
+    : [];
+  options.push(`Car rental in ${c.city}: airport fees & pickup guide`, `Car rental in ${c.city}`);
+  const title = options.find((t) => t.length <= 60) || options[options.length - 1];
+  const description = fee
+    ? `Renting at ${fee.name} (${fee.iata}) adds ${fee.long}${fee.partial ? ", plus any other airport fees," : ""} on top of the base rate. See every airport fee, where to pick up and how long the drives are, then compare rates for your dates.`
+    : `Car rental in ${c.city}, served by ${servedByText(c, slug)}: airport fees, where to pick up and how long the drives are, so you can compare rates for your dates without surprises at the counter.`;
   return {
     title: { absolute: title },
-    description: `Car rental in ${c.city}: see the real airport fees and pickup logistics (served by ${servedByText(c, slug)}), compare supplier rates for your dates on DiscoverCars, and avoid the surcharges that inflate the rate.`,
+    description,
     alternates: { canonical: `/car-rental-in/${c.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Held out of the index until the city has at least one indexable airport.
