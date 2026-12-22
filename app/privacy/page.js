@@ -50,9 +50,18 @@ export default function Privacy() {
 
           <h2>Analytics</h2>
           <p className="muted">
-            If we use privacy-friendly, aggregate analytics to see which pages
-            are useful, it is to improve the site, not to profile you. We do not
-            sell or share any visitor data.
+            Only if you choose "Accept all" or turn on analytics in the cookie
+            preferences, the site loads Google Analytics 4. It then sets cookies
+            whose names start with _ga and sends Google data about your visit:
+            the pages you view, how you got here, your device and browser type,
+            and an approximate location. Google Analytics 4 does not log or store
+            full IP addresses. We use the reports only to see which pages are
+            useful, and advertising features are turned off. The legal basis is
+            your consent. Google Ireland Limited processes this data for us; it
+            can be transferred to the United States under the EU-US Data Privacy
+            Framework. You can withdraw consent at any time with the Cookies
+            button at the bottom of every page; the _ga cookies are then removed.
+            We do not sell or share any visitor data.
           </p>
 
           <h2>Changes and contact</h2>
