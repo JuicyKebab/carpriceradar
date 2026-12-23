@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import * as CC from "vanilla-cookieconsent";
 
-const GA_ID = ""; // GA4 meet-ID (G-...); leeg = GA laadt nooit
+const GA_ID = "G-WPE5WW22WD"; // GA4 meet-ID
 
 // GA4 loads only after the visitor accepts analytics: without consent no request goes to Google.
 // Ads signals stay denied. Withdrawing consent denies analytics and autoClear removes the _ga cookies.
