@@ -3,15 +3,26 @@
 import { useEffect } from "react";
 import * as CC from "vanilla-cookieconsent";
 
-// Wire consent to Google Consent Mode v2. gtag is called only if present, so
-// this is a no-op until GA is added, and starts gating analytics the moment it is.
+const GA_ID = "G-WPE5WW22WD"; // GA4 meet-ID
+
+// GA4 loads only after the visitor accepts analytics: without consent no request goes to Google.
+// Ads signals stay denied. Withdrawing consent denies analytics and autoClear removes the _ga cookies.
+function loadGA() {
+  if (!GA_ID || window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(s);
+}
+
 function applyConsent() {
-  const analytics = CC.acceptedCategory("analytics");
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("consent", "update", {
-      analytics_storage: analytics ? "granted" : "denied",
-    });
-  }
+  if (CC.acceptedCategory("analytics")) loadGA();
+  else if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
 }
 
 const TR = {
@@ -68,7 +79,7 @@ export default function CookieConsent() {
       },
       categories: {
         necessary: { enabled: true, readOnly: true },
-        analytics: {},
+        analytics: { autoClear: { cookies: [{ name: /^_ga/ }] } },
       },
       language: { default: "en", translations: TR },
       onFirstConsent: applyConsent,

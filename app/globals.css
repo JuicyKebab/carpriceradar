@@ -149,7 +149,7 @@ details.faq[open] summary { margin-bottom: 8px; }
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 /* Hide revisit button while the banner is still shown. */
-body:has(#cc-main .cm--show) .cpr-cc-revisit { display: none; }
+html.show--consent .cpr-cc-revisit, html.show--preferences .cpr-cc-revisit { display: none; }
 #cc-main { --cc-z-index: 2147483647; }
 
 /* fee rows rendered as a description list: no visual change */

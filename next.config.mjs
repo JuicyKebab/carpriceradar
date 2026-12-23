@@ -8,13 +8,14 @@ const nextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     ];
-    // No third-party scripts/analytics/external images on this site (self-hosted only).
+    // Only third party: Google Analytics, loaded after cookie consent (see CookieConsent.jsx).
     // 'unsafe-inline' is required: Next streams its RSC payload and hydration
     // bootstrap as inline <script> tags; without it the page never hydrates and the
     // price-alert form falls back to a native GET (verified in Chrome, 2026-12-03).
     const siteCsp =
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
-      "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; " +
+      "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; " +
+      "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; " +
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; " +
       "base-uri 'self'; form-action 'self'; frame-ancestors 'self';";
     return [
       {
