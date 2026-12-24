@@ -19,7 +19,7 @@ export default function robots() {
           "CCBot",
         ],
         allow: "/",
-        disallow: ["/mcp$"],
+        disallow: ["/go/", "/mcp$"],
       },
     ],
     sitemap: `${SITE.domain}/sitemap.xml`,

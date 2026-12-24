@@ -49,8 +49,15 @@ export async function GET(req, { params }) {
     // A failed log must never block the redirect.
   }
 
-  const res = NextResponse.redirect(target.url, 302);
+  // Suspects get a plain page instead of the redirect: crawlers and scripts would otherwise
+  // inflate the partner's click count (Travelpayouts counts every hit on its link).
+  const res = suspect
+    ? new NextResponse(
+        `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Continue</title><p><a href="${target.url.replace(/"/g, "&quot;")}" rel="sponsored nofollow noopener">Continue to compare prices</a></p>`,
+        { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+      )
+    : NextResponse.redirect(target.url, 302);
   res.headers.set("Cache-Control", "no-store");
-  res.headers.set("X-Robots-Tag", "noindex");
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;
 }
