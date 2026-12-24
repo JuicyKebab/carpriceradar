@@ -1,6 +1,6 @@
 # CarPriceRadar
 
-Airport car-rental price tracker. Next.js 16 (App Router) + Supabase, deployed on
+Airport car-rental price tracker. Next.js 16 (App Router) + Cloudflare D1, deployed on
 **Cloudflare Workers** via the OpenNext adapter. pSEO: one page per airport with
 live price, price history, and pickup logistics.
 
@@ -17,11 +17,9 @@ Runs fine without any env vars — prices/history just stay empty.
 | Var | What |
 |-----|------|
 | `NEXT_PUBLIC_DC_MARKER` | Discover Cars affiliate marker (`a_aid`). Self-serve signup, no company needed. |
-| `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Read price history. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Write daily snapshots (cron only). |
 | `CRON_SECRET` | Protects `/api/snapshot`. |
 
-Create the table once: run `supabase/schema.sql` in the Supabase SQL editor.
+Tables live in D1 (`migrations/`): `npx wrangler d1 migrations apply carpriceradar --remote`.
 
 ## Deploy (Cloudflare)
 
@@ -36,9 +34,6 @@ Set production secrets (not in wrangler.jsonc):
 
 ```bash
 npx wrangler secret put NEXT_PUBLIC_DC_MARKER
-npx wrangler secret put SUPABASE_URL
-npx wrangler secret put SUPABASE_ANON_KEY
-npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 npx wrangler secret put CRON_SECRET
 ```
 
@@ -60,8 +55,8 @@ Until then, leave the trigger out so deploys don't register a no-op cron.
 ## Structure
 
 - `lib/airports.js` — airport seed + data-gate (`status: "ready"`) + nearby lookup
-- `lib/priceHistory.js` — Supabase read/write + sparkline (no chart lib, no SDK)
+- `lib/priceHistory.js` — D1 read/write + sparkline (no chart lib)
 - `lib/discovercars.js` — affiliate deep link
 - `app/car-rental/[airport]/page.js` — the pSEO template
 - `app/api/snapshot/route.js` — daily snapshot writer (feed TODO)
-- `supabase/schema.sql` — the one table
+- `migrations/` — D1 tables (affiliate clicks, price history)
