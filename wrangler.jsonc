@@ -16,8 +16,7 @@
     { "pattern": "www.carpriceradar.com", "custom_domain": true }
   ]
   // Secrets (set with `npx wrangler secret put NAME`, not here):
-  //   NEXT_PUBLIC_DC_MARKER  SUPABASE_URL  SUPABASE_ANON_KEY
-  //   SUPABASE_SERVICE_ROLE_KEY  CRON_SECRET
+  //   NEXT_PUBLIC_DC_MARKER  CRON_SECRET
   //
   // Daily price snapshot: add once fetchLivePrices() is implemented ->
   //   "triggers": { "crons": ["0 10 * * *"] }
