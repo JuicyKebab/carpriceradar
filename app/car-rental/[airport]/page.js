@@ -6,9 +6,10 @@ import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
-import { buildFeeTable, feeHeadline } from "@/lib/feeTable";
+import { buildFeeTable, feeHeadline, tripFee } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { RENTAL_PICKUP, PICKUP_CHECKED } from "@/lib/rentalPickup";
+import { RENTAL_DEPTH, DEPTH_CHECKED } from "@/lib/rentalDepth";
 import { pillarForAirport } from "@/lib/countries";
 import { delayStatsLink, esimLink } from "@/lib/sisterSites";
 import { metroKey, isCityReady } from "@/lib/cities";
@@ -85,6 +86,52 @@ function metaDescription(a) {
 }
 
 // Airport-specific FAQ — real questions, answered from this airport's own data.
+// Extra questions answered only from data we hold for this airport; a
+// question without data is left out rather than answered vaguely.
+function dataFaq(a) {
+  const out = [];
+  const f = AIRPORT_FEES[a.slug];
+  const h = feeHeadline(f);
+  const sym = currencySymbol(a.currency);
+  const week = f && typeof f.vatPct !== "number" ? tripFee(f, 50, 7) : null;
+  const atLeast = f && typeof f.concessionPct !== "number" ? "at least " : "";
+  const p = RENTAL_PICKUP[a.slug];
+  if (p) {
+    out.push({
+      q: `What is the address of the ${a.iata} rental car center?`,
+      a: `${p.address ? `The airport gives ${p.address}.` : `The airport describes it as: ${p.location}.`} We checked this on the airport's own rental car page on ${PICKUP_CHECKED.label}.`,
+    });
+  }
+  if (h) {
+    out.push({
+      q: `How much are the airport fees for a rental car at ${a.iata}?`,
+      a: `Renting at the airport adds ${h.long}${h.partial ? ", plus other airport fees we have no confirmed rate for" : ""}, before tax.${week != null ? ` On a ${sym}50 a day car, that comes to ${atLeast}${sym}${week.toFixed(2)} over a week.` : ""}`,
+      link: { href: `/car-rental-fees/${a.slug}`, label: `Full ${a.iata} fee breakdown` },
+    });
+  }
+  if (week != null) {
+    out.push({
+      q: `Is it cheaper to rent a car away from ${a.iata}?`,
+      a: `Often, because a branch in town does not charge the airport fees: on a ${sym}50 a day week that is ${atLeast}${sym}${week.toFixed(2)} you would not pay. Some off-airport branches add a smaller fee of their own, and a taxi or rideshare to the branch can eat the saving on a short trip.`,
+    });
+  }
+  const late = (RENTAL_DEPTH[a.slug]?.suppliers || []).filter((x) => x.afterHoursReturn);
+  if (late.length) {
+    out.push({
+      q: `Can I return a rental car after hours at ${a.iata}?`,
+      a: late.map((x) => `${x.brand}: ${x.afterHoursReturn.replace(/\.$/, "")}.`).join(" ") + " Other brands: check your rental agreement before you plan a late drop-off.",
+    });
+  }
+  if (a.countryCode === "US") {
+    out.push({
+      q: `Can I rent a car at ${a.iata} if I am under 25?`,
+      a: `Usually, yes. Most major US companies rent from 21, some from 20, and add a daily young-driver fee until you turn 25. In New York and Michigan, state law makes rental companies rent to younger drivers too.`,
+      link: { href: "/car-rental-under-25", label: "Young-driver fees explained" },
+    });
+  }
+  return out;
+}
+
 function buildFaq(a) {
   return [
     {
@@ -107,6 +154,7 @@ function buildFaq(a) {
       q: `Which car type should I rent at ${a.iata}?`,
       a: `For city trips a compact or economy car is usually enough and cheapest. If you are heading to ${a.popularRoutes[0]} or ${a.popularRoutes[1]}, size up for the luggage and distance. Compare the rate per car type on DiscoverCars before deciding.`,
     },
+    ...dataFaq(a),
     {
       q: `Does it cost more to book through ${SITE.name} than going direct?`,
       a: `No. We charge you nothing and add no fee. If you book through one of our partner links they pay us a commission, not you, and that is what funds this site.`,
@@ -149,6 +197,7 @@ export default async function AirportPage({ params }) {
   const feeTable = buildFeeTable(AIRPORT_FEES[a.slug], feeSym, a.slug);
   const feesData = AIRPORT_FEES[a.slug];
   const pickup = RENTAL_PICKUP[a.slug];
+  const depth = RENTAL_DEPTH[a.slug];
   const headline = feeHeadline(feesData);
   // On/off-airport framing only applies to the US-style model (a concession fee
   // and/or a per-day CFC that an off-airport branch avoids). Omit for VAT-only
@@ -442,6 +491,71 @@ export default async function AirportPage({ params }) {
       </section>
 
       {/* Returning the car — targets "rental car return [airport]" intent */}
+      {depth && (depth.terminals?.length > 0 || depth.suppliers?.length > 0) && (
+        <section>
+          <div className="wrap">
+            {depth.terminals?.length > 0 && (
+              <>
+                <div className="section-head"><h2>Where to go from each {a.iata} terminal</h2></div>
+                <div className="card">
+                  <dl className="info-list">
+                    {depth.terminals.map((t) => (
+                      <div className="info-row" key={t.terminal}>
+                        <dt className="k">{t.terminal}</dt>
+                        <dd className="v">
+                          {t.where}.{" "}
+                          <a href={t.url} rel="noopener" className="faint">Source</a>
+                          {t.frequency && (
+                            <>
+                              <br />
+                              <span className="faint">How often: {t.frequency}</span>
+                            </>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </>
+            )}
+            {depth.suppliers?.length > 0 && (
+              <>
+                <div className="section-head" style={{ marginTop: depth.terminals?.length ? 28 : 0 }}>
+                  <h2>Rental counter hours at {a.iata}</h2>
+                </div>
+                <div className="card" style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
+                    <thead>
+                      <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border)" }}>
+                        <th scope="col" style={{ padding: "8px 10px" }}>Brand</th>
+                        <th scope="col" style={{ padding: "8px 10px" }}>Counter hours</th>
+                        <th scope="col" style={{ padding: "8px 10px" }}>After-hours return</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {depth.suppliers.map((x) => (
+                        <tr key={x.brand} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
+                          <th scope="row" style={{ padding: "8px 10px", textAlign: "left", fontWeight: 600 }}>
+                            <a href={x.url} rel="noopener">{x.brand}</a>
+                          </th>
+                          <td style={{ padding: "8px 10px" }}>{x.hours || "Not listed"}</td>
+                          <td style={{ padding: "8px 10px" }}>{x.afterHoursReturn || "Not listed"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+            <p className="faint" style={{ marginTop: 12 }}>
+              Taken from the airport&apos;s and each brand&apos;s own pages on{" "}
+              <time dateTime={DEPTH_CHECKED.iso}>{DEPTH_CHECKED.label}</time>. Hours change on holidays and at short
+              notice, so check your booking for a late arrival.
+            </p>
+          </div>
+        </section>
+      )}
+
       <section>
         <div className="wrap">
           <div className="section-head"><h2>Returning your rental car at {a.city} Airport ({a.iata})</h2></div>
@@ -554,7 +668,15 @@ export default async function AirportPage({ params }) {
           {faq.map((f) => (
             <details className="faq" key={f.q}>
               <summary>{f.q}</summary>
-              <p className="muted" style={{ margin: 0 }}>{f.a}</p>
+              <p className="muted" style={{ margin: 0 }}>
+                {f.a}
+                {f.link && (
+                  <>
+                    {" "}
+                    <Link href={f.link.href}>{f.link.label}</Link>.
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>
