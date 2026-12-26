@@ -74,8 +74,8 @@ function metaDescription(a) {
   const h = feeHeadline(AIRPORT_FEES[a.slug]);
   const options = [];
   if (p?.address) {
-    if (h && !h.partial) options.push(`${a.iata} rental cars are picked up at ${p.address}. Airport fees: ${h.short}. How pickup and return work, and supplier rates compared.`);
-    options.push(`${a.iata} rental cars are picked up at ${p.address}. How pickup, return and airport fees work, with supplier rates compared.`);
+    if (h && !h.partial) options.push(`Pick up your ${a.iata} rental car at ${p.address}. Airport fees: ${h.short}. How pickup and return work, with rates compared.`);
+    options.push(`Pick up your ${a.iata} rental car at ${p.address}. How pickup, return and airport fees work, with rates compared.`);
   }
   options.push(
     `Car rental at ${a.name} (${a.iata}): where the rental car center is, how pickup, return and fees work, and live supplier rates.`,
@@ -253,7 +253,7 @@ export default async function AirportPage({ params }) {
                     <dt className="k">Airport fees</dt>
                     <dd className="v">
                       {headline.short}
-                      {headline.partial ? " facility charge, plus a concession fee" : ""}{" "}
+                      {headline.partial ? " facility charge, plus other airport fees" : ""}{" "}
                       <Link href={`/car-rental-fees/${a.slug}`} className="faint">Full fee breakdown</Link>
                     </dd>
                   </div>
@@ -299,7 +299,7 @@ export default async function AirportPage({ params }) {
                     </>
                   )}
                   <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 14 }}>
-                    {trend === "down" ? `Lock in this rate at ${a.iata}` : `Compare live prices at ${a.iata}`} &rarr; on DiscoverCars
+                    {trend === "down" ? `Lock in this rate at ${a.iata}` : `Compare live prices at ${a.iata}`} on DiscoverCars &rarr;
                   </a>
                   <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
                     You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
@@ -334,7 +334,7 @@ export default async function AirportPage({ params }) {
                   your exact dates, then book the one that fits. We add nothing on top and run no countdown tricks.
                 </p>
                 <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
-                  Compare live prices at {a.iata} &rarr; on DiscoverCars
+                  Compare live prices at {a.iata} on DiscoverCars &rarr;
                 </a>
                 <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
                   You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
@@ -374,9 +374,9 @@ export default async function AirportPage({ params }) {
               {a.iata} ranks in the <Link href="/car-rental-fee-index">airport fee index</Link>.
             </p>
             <p className="faint" style={{ marginTop: 14 }}>
-              Fees &amp; data last reviewed {SITE.feesReviewed}. Each figure names its source. Figures marked
-              &quot;About&quot; are commonly quoted amounts we have not yet matched to the airport&apos;s own
-              schedule. Confirm the exact amount at pickup, as rates change.
+              Fees &amp; data last reviewed {SITE.feesReviewed}. Every figure names its source.
+              &quot;About&quot; means a widely quoted amount we haven&apos;t yet checked against the airport&apos;s
+              own schedule. Rates change, so check the total at pickup.
             </p>
           </div>
         </section>
@@ -393,7 +393,11 @@ export default async function AirportPage({ params }) {
                 <dt className="k">{pickup.address ? "Address" : "Location"}</dt>
                 <dd className="v">
                   {pickup.address || pickup.location}
-                  {pickup.hours247 ? `. The airport lists the ${pickup.via} as open 24 hours a day.` : ""}
+                  {pickup.hours247
+                    ? pickup.via === "rental car center"
+                      ? ". The airport says the rental car center is open around the clock."
+                      : `. The airport says the ${pickup.via} runs around the clock.`
+                    : ""}
                   <br />
                   <span className="faint">
                     Checked <time dateTime={PICKUP_CHECKED.iso}>{PICKUP_CHECKED.label}</time> on the{" "}

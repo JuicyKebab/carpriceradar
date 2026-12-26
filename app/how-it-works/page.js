@@ -57,7 +57,7 @@ export default function HowItWorks() {
         <div className="wrap" style={{ maxWidth: 680 }}>
           <h2>How we make money</h2>
           <p className="muted">
-            When you book through one of our partner links, the rental company
+            When you book through one of our partner links, the booking partner
             pays {SITE.name} a commission. We add no fee to your booking. We do not take payment to rank one supplier over
             another, and the fees and pickup detail you see here are the same whether
             you book or not.
