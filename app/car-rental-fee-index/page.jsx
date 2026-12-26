@@ -2,7 +2,8 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { READY_AIRPORTS, currencySymbol } from "@/lib/airports";
 import { AIRPORT_FEES } from "@/lib/airportDetails";
-import { perDayFeeBite } from "@/lib/feeTable";
+import { perDayFeeBite, tripFee } from "@/lib/feeTable";
+import { FEE_CHANGES } from "@/lib/feeChanges";
 
 // Every ready airport that has a structured fee entry. We only ever read the
 // transcribed AIRPORT_FEES numbers — no prose is parsed and nothing is averaged
@@ -15,7 +16,7 @@ const COVERED = READY_AIRPORTS.map((a) => ({ a, f: AIRPORT_FEES[a.slug] })).filt
 // $50/day base rate gains per day once the documented fees are applied.
 const BASE = 50;
 const RANKED = COVERED
-  .map((r) => ({ ...r, bite: perDayFeeBite(r.f, BASE) }))
+  .map((r) => ({ ...r, bite: perDayFeeBite(r.f, BASE), week: tripFee(r.f, BASE, 7) }))
   .filter((r) => r.bite != null)
   .sort((x, y) => y.bite - x.bite);
 
@@ -56,6 +57,12 @@ const datasetJsonLd = {
   ],
   isAccessibleForFree: true,
   temporalCoverage: "2026",
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  distribution: {
+    "@type": "DataDownload",
+    encodingFormat: "text/csv",
+    contentUrl: `${SITE.domain}/car-rental-fee-index.csv`,
+  },
   variableMeasured: [
     "airport concession recovery fee (%)",
     "customer facility charge ($/day)",
@@ -86,6 +93,9 @@ function Cell({ v }) {
 }
 function addedLabel(r, sym) {
   return `${typeof r.f.concessionPct === "number" ? "" : "at least "}+${sym}${r.bite.toFixed(2)}`;
+}
+function weekLabel(r, sym) {
+  return `${typeof r.f.concessionPct === "number" ? "" : "at least "}+${sym}${r.week.toFixed(2)}`;
 }
 
 export default function FeeIndex() {
@@ -158,6 +168,7 @@ export default function FeeIndex() {
                   <th scope="col" style={th}>Concession fee</th>
                   <th scope="col" style={th}>Facility charge</th>
                   <th scope="col" style={{ ...th, whiteSpace: "nowrap", minWidth: 190 }}>Added per day*</th>
+                  <th scope="col" style={{ ...th, whiteSpace: "nowrap" }}>7-day rental*</th>
                 </tr>
               </thead>
               <tbody>
@@ -175,6 +186,7 @@ export default function FeeIndex() {
                         <span style={{ fontWeight: 800, fontSize: 16 }}>{addedLabel(r, sym)}</span>
                         <span className="fi-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((r.bite / MAX_BITE) * 100))}%` }} /></span>
                       </td>
+                      <td style={{ ...td, whiteSpace: "nowrap" }}>{weekLabel(r, sym)}</td>
                     </tr>
                   );
                 })}
@@ -194,6 +206,7 @@ export default function FeeIndex() {
                   <span className="fi-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((r.bite / MAX_BITE) * 100))}%` }} /></span>
                   <p className="fi-line">Concession fee: {pct(r.f)}</p>
                   <p className="fi-line">Facility charge: <Cell v={cfc(r.f, sym)} /></p>
+                  <p className="fi-line">7-day rental: {weekLabel(r, sym)}</p>
                 </li>
               );
             })}
@@ -202,8 +215,10 @@ export default function FeeIndex() {
             *Added per day on a {topSym}{BASE}/day base rate: the documented concession fee ({topSym}
             {BASE} × the percentage) plus the per-day facility charge, before state and local tax. A flat
             per-rental facility charge (for example San Francisco&apos;s) is shown in the facility column but not in
-            the per-day total, because it is billed once rather than daily. Rows marked &quot;at least&quot; have no
-            confirmed concession fee, so treat them as a lower bound.
+            the per-day total, because it is billed once rather than daily. The 7-day column is the whole week: the
+            concession fee on all seven days, the facility charge up to its day cap, and a flat per-rental charge once.
+            Capped and flat charges are why a short trip and a week can rank airports differently. Rows marked
+            &quot;at least&quot; have no confirmed concession fee, so treat them as a lower bound.
           </p>
         </div>
       </section>
@@ -256,6 +271,30 @@ export default function FeeIndex() {
           </div>
         </section>
       )}
+
+      <section>
+        <div className="wrap">
+          <div className="section-head"><h2>Download the data</h2></div>
+          <p className="muted" style={{ maxWidth: 680 }}>
+            Every airport in this index, one row each, with the concession fee, facility charge, day cap, the per-day
+            and 7-day totals on a {topSym}{BASE}/day base, and the review date:{" "}
+            <a href="/car-rental-fee-index.csv" download>car-rental-fee-index.csv</a>. Free to reuse under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> with a link to this page.
+          </p>
+          {FEE_CHANGES.length > 0 && (
+            <>
+              <h3 style={{ marginTop: 24 }}>What changed</h3>
+              <ul className="muted" style={{ maxWidth: 680, paddingLeft: 20 }}>
+                {FEE_CHANGES.map((c) => (
+                  <li key={c.date + c.text} style={{ marginBottom: 6 }}>
+                    <time dateTime={c.date}>{c.label}</time>: {c.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
 
       <section>
         <div className="wrap">
