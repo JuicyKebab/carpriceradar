@@ -3,6 +3,7 @@ import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { READY_AIRPORTS, formatDistance } from "@/lib/airports";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
+import { feeHeadline } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { pillarForAirport } from "@/lib/countries";
 import { BUILT_CITIES, READY_CITIES, getCity, isCityReady, readyAirportsForCity } from "@/lib/cities";
@@ -16,30 +17,12 @@ function cityFee(c, slug) {
   const ready = readyAirportsForCity(slug);
   for (const a of ready.length ? ready : c.airports) {
     const f = AIRPORT_FEES[a.slug];
-    if (!f) continue;
-    const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
-    let short = null, long = null;
-    const pct = f.concessionPct != null ? `${f.concessionPct}%` : null;
-    if (f.cfcPerDay != null) {
-      short = pct ? `${pct} + ${money(f.cfcPerDay)}/day` : `${money(f.cfcPerDay)}/day`;
-      long = pct
-        ? `a ${pct} concession recovery fee plus a ${money(f.cfcPerDay)} per day facility charge`
-        : `a ${money(f.cfcPerDay)} per day customer facility charge`;
-    } else if (f.cfcPerContract != null) {
-      short = pct ? `${pct} + ${money(f.cfcPerContract)}` : money(f.cfcPerContract);
-      long = pct
-        ? `a ${pct} concession recovery fee plus a ${money(f.cfcPerContract)} facility charge per rental`
-        : `a ${money(f.cfcPerContract)} facility charge per rental`;
-    } else if (pct) {
-      short = pct;
-      long = `a ${pct} concession recovery fee`;
-    }
+    const h = feeHeadline(f);
+    if (!h) continue;
     // Without a confirmed concession %, the facility charge is not the whole
     // airport add-on, so name it as what it is instead of "adds … in fees".
-    if (short) {
-      const frag = pct ? `${a.iata} adds ${short} in fees` : `${a.iata} facility charge ${short}`;
-      return { iata: a.iata, name: a.name, frag, long, partial: !pct };
-    }
+    const frag = h.partial ? `${a.iata} facility charge ${h.short}` : `${a.iata} adds ${h.short} in fees`;
+    return { iata: a.iata, name: a.name, frag, long: h.long, partial: h.partial };
   }
   return null;
 }
