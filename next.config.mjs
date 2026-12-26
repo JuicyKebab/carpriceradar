@@ -3,6 +3,16 @@ const nextConfig = {
   poweredByHeader: false,
   // Two root layouts ((en) and (de)) need global-not-found.js for unmatched URLs.
   experimental: { globalNotFound: true },
+  // Metadata images inside the (en) route group get a hashed URL. Keep the old
+  // un-hashed URLs working for social previews cached before the move. The
+  // hash follows the file path, so it stays the same until the files move;
+  // check `next build` output for the current names if they ever do.
+  async redirects() {
+    return [
+      { source: "/opengraph-image", destination: "/opengraph-image-35z9bs", permanent: true },
+      { source: "/car-rental/:airport/opengraph-image", destination: "/car-rental/:airport/opengraph-image-1wc8v8", permanent: true },
+    ];
+  },
   async headers() {
     const base = [
       { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
