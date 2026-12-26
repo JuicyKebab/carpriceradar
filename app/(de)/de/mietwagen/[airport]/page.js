@@ -8,7 +8,7 @@ import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { SITE } from "@/lib/site";
 import { feeSource } from "@/lib/feeSources";
 import { DE_SLUGS, AIRPORTS_DE, PLACE_DE, MONTH_DE } from "@/lib/de/airportsDe";
-import { buildFeeTableDe, feeShortDe, weekFeeDe, usd, perDayFeeBite } from "@/lib/de/fees";
+import { buildFeeTableDe, feeShortDe, weekFeeDe, usd, perDayFeeBite, feeAnswerDe } from "@/lib/de/fees";
 import { dateDe, monthYearDe } from "@/lib/de/dates";
 import BookCardDe from "@/app/components/BookCardDe";
 
@@ -103,8 +103,9 @@ export default async function GermanAirportPage({ params }) {
   const checked = dateDe(DEPTH_CHECKED.iso);
   const others = DE_SLUGS.filter((s) => s !== slug).map((s) => ({ slug: s, a: getAirport(s), de: AIRPORTS_DE[s] }));
   const weekText = week
-    ? `Bei einer Woche zu 50 $ pro Tag kommen ${week.floor ? "mindestens " : ""}${usd(week.amount)} an Flughafengebühren dazu, vor Steuern.`
+    ? `Eine Woche zu 50\u00a0$ pro Tag kostet am ${a.iata} ${week.floor ? "mindestens " : ""}${usd(week.amount)} mehr an Flughafengebühren, die Steuern nicht mitgerechnet.`
     : null;
+  const feeAnswer = feeAnswerDe(fees, slug, a.iata);
 
   const faq = [
     pickupLine && {
@@ -114,14 +115,7 @@ export default async function GermanAirportPage({ params }) {
         ? `Abholort: ${pickupLine}. ${de.center.split(". ")[0].replace(/\.$/, "")}.`
         : de.center.split(". ").slice(0, 2).join(". ").replace(/\.?$/, "."),
     },
-    short && {
-      q: `Welche Flughafengebühren fallen am ${a.iata} an?`,
-      a: short.partial
-        ? `Am ${a.iata} kommt eine Customer Facility Charge von ${feeIsEstimate ? "etwa " : ""}${short.text} auf den Mietpreis, dazu weitere Flughafengebühren und Steuern.`
-        : fees.cfcNone
-          ? `Am ${a.iata} kommt eine Konzessionsgebühr von ${feeIsEstimate ? "etwa " : ""}${short.text} des Grundpreises auf den Mietpreis. Eine Customer Facility Charge weist der Flughafen nicht aus. Steuern von Bundesstaat und Stadt kommen hinzu.`
-          : `Am ${a.iata} kommen ${feeIsEstimate ? "etwa " : ""}${short.text} auf den Mietpreis: die Konzessionsgebühr in Prozent des Grundpreises und die Customer Facility Charge für das Mietwagenzentrum. Steuern von Bundesstaat und Kommune kommen hinzu.`,
-    },
+    feeAnswer && { q: `Welche Flughafengebühren fallen am ${a.iata} an?`, a: feeAnswer },
     weekText && { q: `Was kosten die Flughafengebühren am ${a.iata} bei einer Woche Miete?`, a: weekText },
     {
       q: "Sind die Flughafengebühren im Mietpreis enthalten?",
@@ -175,13 +169,12 @@ export default async function GermanAirportPage({ params }) {
         <div className="wrap">
           <h1>Mietwagen am Flughafen {de.city} ({a.iata}): Gebühren und Abholung</h1>
           <p className="lead">
-            Wo Sie den Mietwagen am {de.name} abholen, welche Flughafengebühren auf den Mietpreis kommen und worauf Sie bei Maut
-            und Rückgabe achten sollten.
+            Wo der Mietwagen am {de.name} steht, was der Flughafen auf den Mietpreis aufschlägt und was bei Maut und Rückgabe gilt.
           </p>
           <p className="faint" style={{ marginTop: 10 }}>
-            {SITE.author.name ? `Recherchiert von ${SITE.author.name} aus` : "Recherchiert aus"} Unterlagen der Flughäfen, der
-            Mietwagenstudie der Tax Foundation und veröffentlichten Gebührenübersichten; jede Zahl nennt ihre Quelle. Gebühren
-            geprüft: {monthYearDe(SITE.feesReviewed)}. Abholung und Öffnungszeiten geprüft: <time dateTime={DEPTH_CHECKED.iso}>{checked}</time>.{" "}
+            {SITE.author.name ? `Zusammengestellt von ${SITE.author.name} aus` : "Zusammengestellt aus"} Unterlagen der Flughäfen, einer
+            Studie der Tax Foundation und veröffentlichten Gebührenlisten. Bei jeder Zahl steht, woher sie kommt. Gebühren
+            geprüft im {monthYearDe(SITE.feesReviewed)}, Abholung und Öffnungszeiten am <time dateTime={DEPTH_CHECKED.iso}>{checked}</time>.{" "}
             <a href={`/car-rental/${slug}`} hrefLang="en" lang="en">This page in English</a>
           </p>
           {(pickupLine || short) && (
@@ -382,8 +375,8 @@ export default async function GermanAirportPage({ params }) {
                 <dt className="k">Rückgabe</dt>
                 <dd className="v">
                   Folgen Sie auf der Zufahrt den Schildern „Rental Car Return“. Die meisten Anbieter nehmen das Auto dort zurück, wo Sie
-                  es abgeholt haben. Zum Terminal geht es auf demselben Weg zurück. Planen Sie Zeit fürs Tanken, die Rückgabe und den
-                  Weg zum Terminal ein.
+                  es abgeholt haben, und zum Terminal geht es auf demselben Weg zurück. Tanken, Übergabe und der Weg zum Terminal
+                  brauchen zusammen mehr Zeit, als man denkt.
                 </dd>
               </div>
             </dl>
@@ -398,8 +391,8 @@ export default async function GermanAirportPage({ params }) {
             <div className="card">
               {climate && (
                 <p className="muted" style={{ marginTop: 0 }}>
-                  Tagsüber um {climate.hotHigh}&nbsp;°C im {MONTH_DE[climate.hotMonth]} und um {climate.coldHigh}&nbsp;°C im{" "}
-                  {MONTH_DE[climate.coldMonth]}.
+                  Im {MONTH_DE[climate.hotMonth]} werden es tagsüber um {climate.hotHigh}&nbsp;°C, im {MONTH_DE[climate.coldMonth]} um{" "}
+                  {climate.coldHigh}&nbsp;°C.
                 </p>
               )}
               {drives.length > 0 && (
@@ -450,7 +443,7 @@ export default async function GermanAirportPage({ params }) {
               <Link key={o.slug} href={`/de/mietwagen/${o.slug}`} className="card airport-card">
                 <span className="iata">{o.a.iata}</span>
                 <span className="city">{o.de.city}</span>
-                <span className="country">{feeShortDe(AIRPORT_FEES[o.slug])?.text || o.a.region}</span>
+                <span className="country">{o.a.region}</span>
               </Link>
             ))}
           </div>

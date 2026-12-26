@@ -60,21 +60,22 @@ export default function GermanHub() {
       <section className="hero" style={{ paddingBottom: 20 }}>
         <div className="wrap">
           <p className="eyebrow">Mietwagen USA</p>
-          <h1>Flughafengebühren beim Mietwagen in den USA: was wirklich dazukommt</h1>
+          <h1>Flughafengebühren beim Mietwagen in den USA</h1>
           <p className="lead">
-            Auf einen Mietwagen am US-Flughafen kommen Gebühren, die im Grundpreis oft fehlen. Hier stehen sie für die 12 Flughäfen,
-            an denen deutsche Urlauber am häufigsten landen, jeweils mit Quelle und dem Weg zum Mietwagen.
+            Wer in den USA am Flughafen ein Auto mietet, zahlt mehr als den Grundpreis, denn der Flughafen schlägt eigene Gebühren
+            auf. Hier stehen sie für zwölf Flughäfen, die bei deutschen Urlaubern besonders gefragt sind, mit Quelle und dem Weg zum
+            Mietwagen.
           </p>
           <p className="faint" style={{ marginTop: 10 }}>
             Gebühren geprüft: {monthYearDe(SITE.feesReviewed)}.{" "}
-            <a href="/car-rental-fee-index" hrefLang="en" lang="en">All 44 US airports in our fee index (English)</a>
+            <a href="/car-rental-fee-index" hrefLang="en" lang="en">Every US airport in our fee index (English)</a>
           </p>
         </div>
       </section>
 
       <section id="flughaefen" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="section-head"><h2>Die Gebühren an 12 US-Flughäfen</h2></div>
+          <div className="section-head"><h2>Zwölf Flughäfen im Vergleich</h2></div>
           <div className="card" style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
               <caption className="faint" style={{ textAlign: "left", padding: "0 10px 10px" }}>
@@ -115,9 +116,11 @@ export default function GermanHub() {
           <p className="muted">
             Laut dem <a href={NTTO_URL} rel="noopener">Marktprofil Deutschland</a> der US-Tourismusbehörde NTTO mieteten 2019, im
             letzten Jahr vor der Pandemie, 41,8&nbsp;% der deutschen USA-Besucher ein Auto. Die meisten reisten über New York (18,8&nbsp;%),
-            Newark (9,4&nbsp;%), Miami (8,7&nbsp;%), San Francisco (8,6&nbsp;%) und Los Angeles (8,3&nbsp;%) ein. Dazu kommen die
-            Flughäfen der Regionen, die deutsche Urlauber laut derselben Erhebung oft besuchen: Florida mit Orlando, Fort Myers,
-            Tampa und Fort Lauderdale, dazu San Diego, Las Vegas und Phoenix für den Südwesten.
+            Newark (9,4&nbsp;%), Miami (8,7&nbsp;%), San Francisco (8,6&nbsp;%) und Los Angeles (8,3&nbsp;%) ein. Die übrigen sieben
+            liegen dort, wo deutsche Urlauber laut derselben Erhebung oft hinfahren: Orlando, Fort Myers, Tampa und Fort Lauderdale
+            in Florida, San Diego in Kalifornien, dazu Las Vegas und Phoenix als Startpunkte für den Grand Canyon. Atlanta (6,1&nbsp;%) und
+            Chicago (5,7&nbsp;%) sind als Einreiseflughäfen größer als einige davon, stehen aber noch nicht in dieser Übersicht. Sie
+            finden beide im <a href="/car-rental-fee-index" hrefLang="en" lang="en">englischen Gebührenindex</a>.
           </p>
         </div>
       </section>

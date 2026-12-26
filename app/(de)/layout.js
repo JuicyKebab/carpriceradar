@@ -41,7 +41,7 @@ function Footer() {
     <footer className="ds-foot">
       <div className="container">
         <p className="ds-foot-statement">
-          Aktuelle Preise öffnen sich bei DiscoverCars. Wir ergänzen die Gebühren und die Abholung am Flughafen.
+          Preise vergleichen Sie bei DiscoverCars. Von uns kommt, was dort meist fehlt: die Flughafengebühren mit Quelle und der Weg zum Mietwagen.
         </p>
         <p className="ds-foot-disclosure">
           Buchungslinks führen zu unseren Partnern, die uns eine Provision zahlen können. Ihr Preis ändert sich dadurch nicht.
