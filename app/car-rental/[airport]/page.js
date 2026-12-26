@@ -88,6 +88,16 @@ function metaDescription(a) {
 // Airport-specific FAQ — real questions, answered from this airport's own data.
 // Extra questions answered only from data we hold for this airport; a
 // question without data is left out rather than answered vaguely.
+// "Alamo, Avis: rule." once per distinct rule, instead of one line per brand.
+function groupBy(rows) {
+  const by = new Map();
+  for (const x of rows) {
+    const rule = x.afterHoursReturn.replace(/\.$/, "");
+    by.set(rule, [...(by.get(rule) || []), x.brand]);
+  }
+  return [...by].map(([rule, brands]) => `${brands.join(", ")}: ${rule}.`);
+}
+
 function dataFaq(a) {
   const out = [];
   const f = AIRPORT_FEES[a.slug];
@@ -119,7 +129,7 @@ function dataFaq(a) {
   if (late.length) {
     out.push({
       q: `Can I return a rental car after hours at ${a.iata}?`,
-      a: late.map((x) => `${x.brand}: ${x.afterHoursReturn.replace(/\.$/, "")}.`).join(" ") + " Other brands: check your rental agreement before you plan a late drop-off.",
+      a: groupBy(late).join(" ") + " Other brands: check your rental agreement before you plan a late drop-off.",
     });
   }
   if (a.countryCode === "US") {
@@ -198,6 +208,11 @@ export default async function AirportPage({ params }) {
   const feesData = AIRPORT_FEES[a.slug];
   const pickup = RENTAL_PICKUP[a.slug];
   const depth = RENTAL_DEPTH[a.slug];
+  // After-hours column: shown once below the table when every brand has the
+  // same rule, dropped when no brand has one.
+  const ahRules = [...new Set((depth?.suppliers || []).map((x) => x.afterHoursReturn))];
+  const ahShared = ahRules.length === 1 && ahRules[0] ? ahRules[0] : null;
+  const ahColumn = !ahShared && ahRules.some(Boolean);
   const headline = feeHeadline(feesData);
   // On/off-airport framing only applies to the US-style model (a concession fee
   // and/or a per-day CFC that an off-airport branch avoids). Omit for VAT-only
@@ -496,7 +511,9 @@ export default async function AirportPage({ params }) {
           <div className="wrap">
             {depth.terminals?.length > 0 && (
               <>
-                <div className="section-head"><h2>Where to go from each {a.iata} terminal</h2></div>
+                <div className="section-head">
+                  <h2>{depth.terminals.length > 1 ? `Where to go from each ${a.iata} terminal` : `Where to go at ${a.iata}`}</h2>
+                </div>
                 <div className="card">
                   <dl className="info-list">
                     {depth.terminals.map((t) => (
@@ -529,7 +546,7 @@ export default async function AirportPage({ params }) {
                       <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border)" }}>
                         <th scope="col" style={{ padding: "8px 10px" }}>Brand</th>
                         <th scope="col" style={{ padding: "8px 10px" }}>Counter hours</th>
-                        <th scope="col" style={{ padding: "8px 10px" }}>After-hours return</th>
+                        {ahColumn && <th scope="col" style={{ padding: "8px 10px" }}>After-hours return</th>}
                       </tr>
                     </thead>
                     <tbody>
@@ -538,12 +555,19 @@ export default async function AirportPage({ params }) {
                           <th scope="row" style={{ padding: "8px 10px", textAlign: "left", fontWeight: 600 }}>
                             <a href={x.url} rel="noopener">{x.brand}</a>
                           </th>
-                          <td style={{ padding: "8px 10px" }}>{x.hours || "Not listed"}</td>
-                          <td style={{ padding: "8px 10px" }}>{x.afterHoursReturn || "Not listed"}</td>
+                          <td style={{ padding: "8px 10px", whiteSpace: (x.hours || "").length <= 24 ? "nowrap" : "normal" }}>
+                            {x.hours || "Not listed"}
+                          </td>
+                          {ahColumn && <td style={{ padding: "8px 10px" }}>{x.afterHoursReturn || "Not listed"}</td>}
                         </tr>
                       ))}
                     </tbody>
                   </table>
+                  {ahShared && (
+                    <p className="muted" style={{ margin: "12px 10px 0" }}>
+                      After-hours return, all brands above: {ahShared.replace(/\.$/, "")}.
+                    </p>
+                  )}
                 </div>
               </>
             )}
