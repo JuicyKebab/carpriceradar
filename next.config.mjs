@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Two root layouts ((en) and (de)) need global-not-found.js for unmatched URLs.
+  experimental: { globalNotFound: true },
   async headers() {
     const base = [
       { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },

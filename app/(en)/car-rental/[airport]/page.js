@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DE_SLUGS } from "@/lib/de/airportsDe";
 import BookCard from "@/app/components/BookCard";
 import FeeRows from "@/app/components/FeeRows";
 import AltPartners from "@/app/components/AltPartners";
@@ -61,7 +62,12 @@ export async function generateMetadata({ params }) {
     // than that plus the brand suffix, left to Google's truncation to drop.
     title: { absolute: title },
     description: metaDescription(a),
-    alternates: { canonical: `/car-rental/${a.slug}` },
+    alternates: {
+      canonical: `/car-rental/${a.slug}`,
+      ...(DE_SLUGS.includes(a.slug)
+        ? { languages: { en: `/car-rental/${a.slug}`, de: `/de/mietwagen/${a.slug}`, "x-default": `/car-rental/${a.slug}` } }
+        : {}),
+    },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Queued airports are built but held back from the index until promoted.
     ...(a.status === "ready" ? {} : { robots: { index: false, follow: true } }),
@@ -298,6 +304,12 @@ export default async function AirportPage({ params }) {
             <p className="faint" style={{ marginTop: 10 }}>
               Researched by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
               published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}.
+              {DE_SLUGS.includes(a.slug) && (
+                <>
+                  {" "}
+                  <a href={`/de/mietwagen/${a.slug}`} hrefLang="de" lang="de">Diese Seite auf Deutsch</a>
+                </>
+              )}
             </p>
           )}
           {(pickup || headline) && (
