@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 import { READY_AIRPORTS, currencySymbol } from "@/lib/airports";
 import { AIRPORT_FEES } from "@/lib/airportDetails";
 import { perDayFeeBite, tripFee } from "@/lib/feeTable";
+import { basis } from "@/lib/feeSources";
 import { FEE_CHANGES } from "@/lib/feeChanges";
 
 // Every ready airport that has a structured fee entry. We only ever read the
@@ -33,9 +34,9 @@ const top = RANKED[0];
 const topSym = top ? currencySymbol(top.a.currency) : "$";
 
 export const metadata = {
-  title: "Airport car rental fee index 2026: where fees cost you most",
+  title: { absolute: "Airport car rental fee index: where fees cost you most" },
   description:
-    "We documented the real on-airport car-rental fees (concession recovery fees and customer facility charges) at every airport we cover, and ranked them. Here is where the fees sting most, and where they barely register.",
+    "Concession fees and facility charges at US airports, ranked, with a 7-day total, the source of every figure and a free CSV download.",
   alternates: { canonical: "/car-rental-fee-index" },
   openGraph: { title: `Airport car rental fee index 2026 | ${SITE.name}`, type: "article" },
 };
@@ -115,14 +116,14 @@ export default function FeeIndex() {
           <h1>Airport car rental fee index 2026: where fees cost you most</h1>
           <p className="lead">
             The rate a booking site quotes you is rarely the rate you pay. On-airport rentals pile on an airport
-            concession recovery fee and a customer facility charge before any tax. We pulled the published fees at{" "}
-            {COVERED.length} airports, transcribed the real numbers, and ranked the {RANKED.length} with a recurring
-            daily charge. Here is where the fees sting most, and where they barely register.
+            concession recovery fee and a customer facility charge before any tax. We collected the fees at{" "}
+            {COVERED.length} airports, marked which figures come from the airport itself, and ranked the{" "}
+            {RANKED.length} with a recurring daily charge. Here is where the fees sting most, and where they barely register.
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Compiled by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the rental
-              suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}. Free to
+              Compiled by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
+              published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}. Free to
               cite with a link back.
             </p>
           )}
@@ -169,6 +170,7 @@ export default function FeeIndex() {
                   <th scope="col" style={th}>Facility charge</th>
                   <th scope="col" style={{ ...th, whiteSpace: "nowrap", minWidth: 190 }}>Added per day*</th>
                   <th scope="col" style={{ ...th, whiteSpace: "nowrap" }}>7-day rental*</th>
+                  <th scope="col" style={{ ...th, whiteSpace: "nowrap" }}>Basis†</th>
                 </tr>
               </thead>
               <tbody>
@@ -187,6 +189,7 @@ export default function FeeIndex() {
                         <span className="fi-bar" aria-hidden="true"><span style={{ width: `${Math.max(2, Math.round((r.bite / MAX_BITE) * 100))}%` }} /></span>
                       </td>
                       <td style={{ ...td, whiteSpace: "nowrap" }}>{weekLabel(r, sym)}</td>
+                      <td style={{ ...td, whiteSpace: "nowrap" }}>{basis(r.a.slug, r.f)}</td>
                     </tr>
                   );
                 })}
@@ -207,6 +210,7 @@ export default function FeeIndex() {
                   <p className="fi-line">Concession fee: {pct(r.f)}</p>
                   <p className="fi-line">Facility charge: <Cell v={cfc(r.f, sym)} /></p>
                   <p className="fi-line">7-day rental: {weekLabel(r, sym)}</p>
+                  <p className="fi-line">Basis: {basis(r.a.slug, r.f)}</p>
                 </li>
               );
             })}
@@ -219,6 +223,11 @@ export default function FeeIndex() {
             concession fee on all seven days, the facility charge up to its day cap, and a flat per-rental charge once.
             Capped and flat charges are why a short trip and a week can rank airports differently. Rows marked
             &quot;at least&quot; have no confirmed concession fee, so treat them as a lower bound.
+          </p>
+          <p className="faint" style={{ marginTop: 8, maxWidth: 680 }}>
+            †Basis: &quot;Sourced&quot; means every figure in the row comes from the airport&apos;s own document or
+            the Tax Foundation study; &quot;Estimate&quot; means the figures are commonly quoted amounts we have not
+            yet matched to the airport&apos;s schedule. Each airport&apos;s fee page names the source per fee.
           </p>
         </div>
       </section>
@@ -299,8 +308,10 @@ export default function FeeIndex() {
       <section>
         <div className="wrap">
           <p className="muted" style={{ maxWidth: 680 }}>
-            Every figure here is transcribed from the airport authority&apos;s or the rental supplier&apos;s own
-            published schedule at the time of research, and fees change, so always confirm the amount at checkout. The
+            Some figures come from the airport&apos;s own documents (Denver, Nashville, Salt Lake City, Los Angeles,
+            San Diego and San Jose facility charges); the rest are commonly quoted amounts, marked
+            &quot;Estimate&quot; in the Basis column until we match them to the airport&apos;s schedule. Fees change,
+            so always confirm the amount at checkout. The
             concession rates for New York (JFK and LaGuardia), Newark, San Diego, Sacramento and San Jose come from the
             data behind the Tax Foundation&apos;s{" "}
             <a href="https://taxfoundation.org/blog/rental-car-taxes-fees/" rel="noopener">study of rental car taxes and fees</a>,

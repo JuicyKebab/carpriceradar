@@ -12,7 +12,7 @@ export default function BookCard({ slug, iata, heading, text, p }) {
         Compare live prices at {iata} &rarr; on DiscoverCars
       </a>
       <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
-        Free for you. Same price as booking direct. We only earn a commission if you book.
+        Free for you. We add no fee of our own. We only earn a commission if you book.
       </p>
       <AltPartners qs={qs} marginTop={12} />
     </div>

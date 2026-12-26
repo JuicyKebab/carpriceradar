@@ -5,7 +5,7 @@ import { AIRPORT_DETAILS } from "@/lib/airportDetails";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 
 export const metadata = {
-  title: "Airport car rental fees, compared across airports",
+  title: { absolute: "Airport car rental fees, compared across airports" },
   description:
     "On-airport car rental surcharges compared: concession recovery fees, customer facility charges, peak season and climate, across the airports we cover.",
   alternates: { canonical: "/car-rental-fees" },

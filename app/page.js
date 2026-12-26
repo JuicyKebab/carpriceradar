@@ -86,7 +86,7 @@ export default function Home() {
         <div className="ds-light" aria-hidden="true"><span /><span /><span /><span /></div>
         <div className="container ds-hero-in">
           <div className="ds-hero-text">
-            <h1>Compare airport car rental prices, and know exactly where to go when you land</h1>
+            <h1>Know the airport rental car fees and where to pick up, before you land</h1>
             <p className="ds-hero-lead">
               We don&apos;t sell the rental. We pull up the part the booking page
               leaves off: how far the rental center sits from your gate, what the
@@ -95,7 +95,7 @@ export default function Home() {
               dates and lock the rate.
             </p>
             <div className="ds-actions">
-              <Link href="/car-rental" className="ds-btn ds-btn--primary">Compare airport car rental prices</Link>
+              <Link href="/car-rental" className="ds-btn ds-btn--primary">Find your airport</Link>
               <Link href="/how-it-works" className="ds-btn">How it works</Link>
             </div>
             <p className="ds-hero-note">
