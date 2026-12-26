@@ -8,7 +8,7 @@ import { DE_SLUGS } from "@/lib/de/airportsDe";
 // Bump when page content actually changes. A per-request `new Date()` makes
 // every URL look modified on every crawl, so Google learns to ignore lastmod.
 const CONTENT_UPDATED = new Date("2026-10-05");
-const DE_ADDED = new Date("2026-12-27");
+const DE_ADDED = new Date("2026-12-26");
 
 // hreflang pair for an English page and its German version. Google wants every
 // URL in a pair to list all versions, itself included.
