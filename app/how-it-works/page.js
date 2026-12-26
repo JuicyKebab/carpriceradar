@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "How it works",
   description:
-    "How CarPriceRadar documents airport fees and the pickup detail other sites skip, sends you to DiscoverCars to compare live prices, and makes money without it costing you anything.",
+    "How CarPriceRadar sources airport rental fees and pickup details, where the booking links go, and how the site earns without adding a fee to your rental.",
   alternates: { canonical: "/how-it-works" },
 };
 

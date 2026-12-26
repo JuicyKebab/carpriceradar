@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "Car rental vs Turo: how the fees really differ",
   description:
-    "Traditional on-airport car rental and Turo (peer-to-peer) charge for the airport in completely different ways. A neutral breakdown of the two fee structures, with sourced examples. Reviewed " +
+    "On-airport car rental and Turo charge for the airport in different ways. Both fee structures side by side, with sourced examples. Reviewed " +
     SITE.feesReviewed +
     ".",
   alternates: { canonical: "/car-rental-vs-turo" },

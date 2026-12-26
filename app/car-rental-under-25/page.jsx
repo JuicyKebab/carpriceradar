@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "Car rental under 25: young-driver fees explained",
   description:
-    "What drivers under 25 actually pay to rent a car: the young-driver surcharge, who waives it, and the age thresholds (25, sometimes 21), with cited typical ranges. Reviewed " +
+    "What drivers under 25 pay to rent a car: the young-driver surcharge, who waives it and the age limits, with cited ranges. Reviewed " +
     SITE.feesReviewed +
     ".",
   alternates: { canonical: "/car-rental-under-25" },

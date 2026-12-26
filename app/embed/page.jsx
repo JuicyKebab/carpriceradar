@@ -6,7 +6,7 @@ import EmbedPreview from "./EmbedPreview";
 export const metadata = {
   title: "Free embeddable car-rental tools",
   description:
-    "Three free tools you can embed on any site: a rental counter-insurance (CDW / excess) calculator, a pickup inspection checklist with a tappable damage diagram, and an airport rental car fee calculator.",
+    "Three free embeddable tools: a rental counter insurance (CDW and excess) calculator, a pickup damage checklist and an airport rental car fee calculator.",
   alternates: { canonical: "/embed" },
 };
 

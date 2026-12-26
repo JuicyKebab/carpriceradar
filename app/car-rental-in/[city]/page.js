@@ -62,9 +62,19 @@ export async function generateMetadata({ params }) {
     : [];
   options.push(`Car rental in ${c.city}: airport fees & pickup guide`, `Car rental in ${c.city}`);
   const title = options.find((t) => t.length <= 60) || options[options.length - 1];
-  const description = fee
-    ? `Renting at ${fee.name} (${fee.iata}) adds ${fee.long}${fee.partial ? ", plus any other airport fees," : ""} on top of the base rate. See every airport fee, where to pick up and how long the drives are, then compare rates for your dates.`
-    : `Car rental in ${c.city}, served by ${servedByText(c, slug)}: airport fees, where to pick up and how long the drives are, so you can compare rates for your dates without surprises at the counter.`;
+  // Longest option that fits ~155 chars, so Google shows it whole.
+  const adds = fee ? `${fee.iata} adds ${fee.long}${fee.partial ? " plus other airport fees" : ""}.` : null;
+  const descs = fee
+    ? [
+        `Car rental in ${c.city}: ${adds} Every airport fee, where to pick up and drive times, with rates for your dates.`,
+        `Car rental in ${c.city}: ${adds} Airport fees, pickup and drive times compared.`,
+        `${c.city} car rental: ${adds} Fees, pickup and drive times.`,
+      ]
+    : [
+        `Car rental in ${c.city}, served by ${servedByText(c, slug)}: airport fees, where to pick up and drive times, with rates for your dates.`,
+        `Car rental in ${c.city}: airport fees, where to pick up and drive times, with live rates for your dates.`,
+      ];
+  const description = descs.find((d) => d.length <= 155) || descs[descs.length - 1];
   return {
     title: { absolute: title },
     description,

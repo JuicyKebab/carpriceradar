@@ -12,8 +12,8 @@ const TOOLS = [
 
 export async function generateMetadata() {
   return {
-    title: "CarPriceRadar MCP server: AI access to car rental airport data",
-    description: "Free MCP server (Streamable HTTP) for car rental airport logistics: surcharges, peak season, suppliers and money-saving tips. Tools: get_airport, list_airports.",
+    title: { absolute: "CarPriceRadar MCP server: car rental airport data for AI" },
+    description: "Free MCP server (Streamable HTTP) with car rental airport data: fees, pickup, peak season and suppliers. Tools: get_airport and list_airports.",
     alternates: { canonical: `${SITE}/mcp-server` },
   };
 }
