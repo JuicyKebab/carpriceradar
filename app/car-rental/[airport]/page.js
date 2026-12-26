@@ -7,6 +7,7 @@ import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
 import { buildFeeTable } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
+import { RENTAL_PICKUP, PICKUP_CHECKED } from "@/lib/rentalPickup";
 import { pillarForAirport } from "@/lib/countries";
 import { delayStatsLink, esimLink } from "@/lib/sisterSites";
 import { metroKey, isCityReady } from "@/lib/cities";
@@ -129,6 +130,7 @@ export default async function AirportPage({ params }) {
   const feeSym = currencySymbol(a.currency);
   const feeTable = buildFeeTable(AIRPORT_FEES[a.slug], feeSym);
   const feesData = AIRPORT_FEES[a.slug];
+  const pickup = RENTAL_PICKUP[a.slug];
   // On/off-airport framing only applies to the US-style model (a concession fee
   // and/or a per-day CFC that an off-airport branch avoids). Omit for VAT-only
   // EU airports and where no fee numbers exist.
@@ -328,6 +330,20 @@ export default async function AirportPage({ params }) {
           <div className="section-head"><h2>{a.city} ({a.iata}) rental car center: where it is and how to get there</h2></div>
           <div className="card">
             <dl className="info-list">
+            {pickup && (
+              <div className="info-row">
+                <dt className="k">{pickup.address ? "Address" : "Location"}</dt>
+                <dd className="v">
+                  {pickup.address || pickup.location}
+                  {pickup.hours247 ? ". The airport says the shuttle or train runs 24 hours a day." : ""}
+                  <br />
+                  <span className="faint">
+                    Checked <time dateTime={PICKUP_CHECKED.iso}>{PICKUP_CHECKED.label}</time> on the{" "}
+                    <a href={pickup.sourceUrl} rel="noopener">airport&apos;s official rental car page</a>.
+                  </span>
+                </dd>
+              </div>
+            )}
             <div className="info-row">
               <dt className="k">Rental center</dt>
               <dd className="v">{a.rentalCenter}</dd>
