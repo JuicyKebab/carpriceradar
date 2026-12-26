@@ -13,6 +13,11 @@ import { SITE } from "@/lib/site";
 // out of the index via robots below and out of the sitemap.
 const FEE_AIRPORTS = BUILT_AIRPORTS.filter((a) => AIRPORT_FEES[a.slug]);
 
+const ordinal = (n) => {
+  const s = ["th", "st", "nd", "rd"], v = n % 100;
+  return n === 1 ? "The" : n + (s[(v - 20) % 10] || s[v] || s[0]);
+};
+
 // Same ranking as the fee index: ready airports by daily fee on a $50/day base.
 const BASE = 50;
 const RANKED = READY_AIRPORTS.map((a) => ({ slug: a.slug, bite: perDayFeeBite(AIRPORT_FEES[a.slug], BASE) }))
@@ -75,7 +80,7 @@ export default async function AirportFeePage({ params }) {
     typeof fees.vatPct !== "number" &&
     (typeof fees.concessionPct === "number" || typeof fees.cfcPerDay === "number" || typeof fees.cfcPerContract === "number");
 
-  const title = `${a.city} Airport (${a.iata}) car rental fees: what you will really pay`;
+  const title = `${a.city} Airport (${a.iata}) car rental fees: what you'll really pay`;
   const week = typeof fees.vatPct === "number" ? null : tripFee(fees, BASE, 7);
   const atLeast = typeof fees.concessionPct !== "number";
   const rank = RANKED.findIndex((r) => r.slug === a.slug) + 1;
@@ -142,17 +147,16 @@ export default async function AirportFeePage({ params }) {
                   <div className="info-row">
                     <dt className="k">7-day rental</dt>
                     <dd className="v">
-                      On a {sym}{BASE}/day base rate, a week at {a.iata} picks up {atLeast ? "at least " : ""}
-                      {sym}{week.toFixed(2)} in airport fees, before tax.
+                      Rent for a week at {sym}{BASE} a day and the airport fees add {atLeast ? "at least " : ""}
+                      {sym}{week.toFixed(2)}, before tax.
                     </dd>
                   </div>
                   {rank > 0 && (
                     <div className="info-row">
                       <dt className="k">How {a.iata} ranks</dt>
                       <dd className="v">
-                        Number {rank} of {RANKED.length} airports in our{" "}
-                        <Link href="/car-rental-fee-index">car rental fee index</Link>, ranked on the daily airport fee
-                        (1 = highest).
+                        {ordinal(rank)} highest daily airport fee of the {RANKED.length} airports in our{" "}
+                        <Link href="/car-rental-fee-index">car rental fee index</Link>.
                       </dd>
                     </div>
                   )}
@@ -160,25 +164,25 @@ export default async function AirportFeePage({ params }) {
                     <div className="info-row">
                       <dt className="k">Off-airport pickup</dt>
                       <dd className="v">
-                        A city branch skips these airport fees, so on paper the same week costs up to {sym}
-                        {week.toFixed(2)} less. Some off-airport branches charge smaller fees of their own, and
-                        getting there costs time or a fare.
+                        Rent from a branch in town and you skip these fees, up to {sym}{week.toFixed(2)} on
+                        the same week. Some off-airport branches add a smaller fee of their own, and you still have
+                        to get there.
                       </dd>
                     </div>
                   )}
                 </dl>
               </div>
             )}
-            {showOnOffAirport && (
+            {showOnOffAirport && week == null && (
               <p className="muted" style={{ marginTop: 14, maxWidth: 640 }}>
                 On-airport pickups add a concession recovery fee{typeof fees.cfcPerDay === "number" || typeof fees.cfcPerContract === "number" ? " and a customer facility charge" : ""} on
                 top of the base rate. An off-airport branch avoids {typeof fees.cfcPerDay === "number" || typeof fees.cfcPerContract === "number" ? "both" : "it"}, which is why a city pickup can come in lower for the same car.
               </p>
             )}
             <p className="faint" style={{ marginTop: 14 }}>
-              Fees &amp; data last reviewed {SITE.feesReviewed}. Each figure names its source. Figures marked
-              &quot;About&quot; are commonly quoted amounts we have not yet matched to the airport&apos;s own
-              schedule. Confirm the exact amount at pickup, as rates change.
+              Fees &amp; data last reviewed {SITE.feesReviewed}. Every figure names its source.
+              &quot;About&quot; means a widely quoted amount we haven&apos;t yet checked against the airport&apos;s
+              own schedule. Rates change, so check the total at pickup.
             </p>
           </div>
         </section>

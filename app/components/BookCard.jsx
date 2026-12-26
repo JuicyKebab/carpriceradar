@@ -9,7 +9,7 @@ export default function BookCard({ slug, iata, heading, text, p }) {
       <div className="big" style={{ fontSize: "1.4rem" }}>{heading}</div>
       <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>{text}</p>
       <a href={`/go/dc?${qs}`} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
-        Compare live prices at {iata} &rarr; on DiscoverCars
+        Compare live prices at {iata} on DiscoverCars &rarr;
       </a>
       <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
         Free for you. We add no fee of our own. We only earn a commission if you book.

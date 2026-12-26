@@ -16,8 +16,7 @@ export default function Disclosure() {
           <p className="eyebrow">Transparency</p>
           <h1>Affiliate disclosure</h1>
           <p className="lead">
-            {SITE.name} is reader-supported. Here is exactly how that works, in
-            plain terms.
+            {SITE.name} is reader-supported. Here&apos;s how that works.
           </p>
         </div>
       </section>
@@ -46,8 +45,9 @@ export default function Disclosure() {
           <h2>What it does not change</h2>
           <p className="muted">
             No partner pays for placement, and none of them sees or edits our
-            fee data. The airport fees, taxes and pickup details on this site
-            come from airport and state sources that we cite on each page. We
+            fee data. The fees and pickup details on this site come from airport
+            documents, the Tax Foundation&apos;s rental car study and widely
+            quoted figures, and each fee says which one it is. We
             earn the same commission whatever an airport charges, so we have no
             reason to make a fee look bigger or smaller than it is. We do not
             track or publish live rental prices; the price you see is the one
@@ -57,8 +57,8 @@ export default function Disclosure() {
           <h2>Why we tell you this</h2>
           <p className="muted">
             Because you should know when a link makes us money. US Federal Trade
-            Commission guidelines require it, and it is simply the honest thing
-            to do. Assume any booking link on this site is an affiliate link.
+            Commission guidelines require it too. Assume any booking link on
+            this site is an affiliate link.
           </p>
 
           <p className="muted">

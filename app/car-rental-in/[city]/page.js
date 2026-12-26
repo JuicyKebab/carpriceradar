@@ -66,9 +66,9 @@ export async function generateMetadata({ params }) {
   const adds = fee ? `${fee.iata} adds ${fee.long}${fee.partial ? " plus other airport fees" : ""}.` : null;
   const descs = fee
     ? [
-        `Car rental in ${c.city}: ${adds} Every airport fee, where to pick up and drive times, with rates for your dates.`,
-        `Car rental in ${c.city}: ${adds} Airport fees, pickup and drive times compared.`,
-        `${c.city} car rental: ${adds} Fees, pickup and drive times.`,
+        `Car rental in ${c.city}: ${adds} Where to pick up, how the drives look and rates for your dates.`,
+        `Car rental in ${c.city}: ${adds} Where to pick up and rates for your dates.`,
+        `${c.city} car rental: ${adds} Pickup and rates.`,
       ]
     : [
         `Car rental in ${c.city}, served by ${servedByText(c, slug)}: airport fees, where to pick up and drive times, with rates for your dates.`,
@@ -178,7 +178,7 @@ export default async function CityPage({ params }) {
               that fits. We add nothing on top and run no countdown tricks.
             </p>
             <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
-              Compare live prices in {c.city} &rarr; on DiscoverCars
+              Compare live prices in {c.city} on DiscoverCars &rarr;
             </a>
             <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
               You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
@@ -375,7 +375,7 @@ export default async function CityPage({ params }) {
               Compare current prices across suppliers for your exact dates on DiscoverCars.
             </p>
             <a href={bookUrlBottom} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 12 }}>
-              Compare live prices in {c.city} &rarr; on DiscoverCars
+              Compare live prices in {c.city} on DiscoverCars &rarr;
             </a>
             <p className="faint" style={{ marginTop: 8 }}>
               Free for you. We add no fee of our own. We only earn a commission if you book.
