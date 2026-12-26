@@ -3,7 +3,7 @@ import { READY_AIRPORTS } from "@/lib/airports";
 import { AIRPORT_FEES } from "@/lib/airportDetails";
 import { perDayFeeBite } from "@/lib/feeTable";
 import { SITE } from "@/lib/site";
-import "./_dose/home.css";
+import "../_dose/home.css";
 
 // Homepage in the Dose theme (Hallmark). The nav, footer and site-wide styles
 // come from the root layout and app/_dose/site.css; home.css holds the sections.

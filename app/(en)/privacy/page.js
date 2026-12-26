@@ -5,7 +5,10 @@ export const metadata = {
   title: "Privacy policy",
   description:
     "What CarPriceRadar does and does not collect. No accounts, no selling your data, minimal tracking.",
-  alternates: { canonical: "/privacy" },
+  alternates: {
+    canonical: "/privacy",
+    languages: { en: "/privacy", de: "/de/datenschutz", "x-default": "/privacy" },
+  },
 };
 
 export default function Privacy() {

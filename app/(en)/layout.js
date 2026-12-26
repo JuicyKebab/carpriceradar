@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { Schibsted_Grotesk, Instrument_Sans, DM_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
-import "./_dose/site.css";
+import "../_dose/site.css";
 import { SITE } from "@/lib/site";
-import CookieConsent from "./components/CookieConsent";
+import CookieConsent from "../components/CookieConsent";
+import { fontClasses } from "../fonts";
 
-// Dose theme (Hallmark). next/font downloads the Google faces at build time and
-// serves them from our own origin: no runtime requests to Google.
-const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["700"], variable: "--ff-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-body", display: "swap" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(SITE.domain),
@@ -69,6 +64,7 @@ function Footer() {
           <a href="https://www.facebook.com/profile.php?id=61595340780773" target="_blank" rel="me noopener">Facebook</a>
           <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
           <Link href="/mcp-server">MCP server</Link>
+          <a href="/de" hrefLang="de" lang="de">Mietwagen USA (Deutsch)</a>
         </nav>
         <p className="ds-foot-legal">© {"2026"} {SITE.name}</p>
       </div>
@@ -94,7 +90,7 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={fontClasses}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="skip-link">Skip to content</a>
