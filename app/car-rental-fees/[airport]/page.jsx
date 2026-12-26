@@ -3,7 +3,7 @@ import BookCard from "@/app/components/BookCard";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, getAirport, currencySymbol } from "@/lib/airports";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
-import { buildFeeTable } from "@/lib/feeTable";
+import { buildFeeTable, feeHeadline } from "@/lib/feeTable";
 import { SITE } from "@/lib/site";
 
 // One page per airport that HAS a structured fee entry. Airports without one are
@@ -19,13 +19,26 @@ export async function generateMetadata({ params }) {
   const { airport: slug } = await params;
   const a = getAirport(slug);
   if (!a || !AIRPORT_FEES[a.slug]) return {};
-  // Keep the keyword part inside ~60 chars so Google only trims the brand suffix.
-  const long = `${a.city} Airport (${a.iata}) car rental fees 2026`;
-  const short = `${a.city} (${a.iata}) car rental fees 2026`;
-  const title = long.length <= 60 ? long : short;
+  // Put the sourced fee figure in the title (the fact searchers want and OTAs
+  // do not show), within ~60 chars so Google only trims the brand suffix. No
+  // year: static pages would keep a stale year until the next build.
+  const h = feeHeadline(AIRPORT_FEES[a.slug]);
+  const fig = h ? (h.partial ? `${h.short} facility charge` : h.short) : null;
+  const options = fig
+    ? [
+        `${a.city} Airport (${a.iata}) car rental fees: ${fig}`,
+        `${a.city} (${a.iata}) car rental fees: ${fig}`,
+        `${a.iata} car rental fees: ${fig}`,
+      ]
+    : [];
+  options.push(`${a.city} Airport (${a.iata}) car rental fees`, `${a.city} (${a.iata}) car rental fees`);
+  const title = options.find((t) => t.length <= 60) || options[options.length - 1];
+  const lead = h
+    ? `Renting at ${a.name} (${a.iata}) adds ${h.long}${h.partial ? ", plus any other airport fees," : ""} on top of the base rate.`
+    : `What you'll really pay to rent a car at ${a.name} (${a.iata}).`;
   return {
     title: { absolute: title },
-    description: `What you'll really pay to rent a car at ${a.name} (${a.iata}): the airport concession recovery fee, customer facility charge and taxes, with a worked example. Reviewed ${SITE.feesReviewed}.`,
+    description: `${lead} Every fee and tax, with a worked example. Reviewed ${SITE.feesReviewed}.`,
     alternates: { canonical: `/car-rental-fees/${a.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     ...(a.status === "ready" ? {} : { robots: { index: false, follow: true } }),
