@@ -1,11 +1,12 @@
 import Link from "next/link";
 import BookCard from "@/app/components/BookCard";
+import FeeRows from "@/app/components/FeeRows";
 import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
 import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, nearbyAirports, currencySymbol, formatDistance } from "@/lib/airports";
 import { getPriceHistory, sparklinePath } from "@/lib/priceHistory";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
-import { buildFeeTable } from "@/lib/feeTable";
+import { buildFeeTable, feeHeadline } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { RENTAL_PICKUP, PICKUP_CHECKED } from "@/lib/rentalPickup";
 import { pillarForAirport } from "@/lib/countries";
@@ -58,12 +59,29 @@ export async function generateMetadata({ params }) {
     // <title> Google sees is exactly this (already tuned to <=60 chars) rather
     // than that plus the brand suffix, left to Google's truncation to drop.
     title: { absolute: title },
-    description: `Car rental at ${a.name} (${a.iata}): find the rental car center, see how pickup, return and fees work, and compare supplier rates on DiscoverCars.`,
+    description: metaDescription(a),
     alternates: { canonical: `/car-rental/${a.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Queued airports are built but held back from the index until promoted.
     ...(a.status === "ready" ? {} : { robots: { index: false, follow: true } }),
   };
+}
+
+// Lead with the official pickup address where we have one: it is the fact a
+// searcher is after and booking sites bury it. Falls back past ~158 chars.
+function metaDescription(a) {
+  const p = RENTAL_PICKUP[a.slug];
+  const h = feeHeadline(AIRPORT_FEES[a.slug]);
+  const options = [];
+  if (p?.address) {
+    if (h && !h.partial) options.push(`${a.iata} rental cars are picked up at ${p.address}. Airport fees: ${h.short}. How pickup and return work, and supplier rates compared.`);
+    options.push(`${a.iata} rental cars are picked up at ${p.address}. How pickup, return and airport fees work, with supplier rates compared.`);
+  }
+  options.push(
+    `Car rental at ${a.name} (${a.iata}): where the rental car center is, how pickup, return and fees work, and live supplier rates.`,
+    `${a.city} (${a.iata}) car rental: where the rental car center is, how pickup, return and airport fees work, and live supplier rates.`
+  );
+  return options.find((d) => d.length <= 158) || options[options.length - 1];
 }
 
 // Airport-specific FAQ — real questions, answered from this airport's own data.
@@ -91,7 +109,7 @@ function buildFaq(a) {
     },
     {
       q: `Does it cost more to book through ${SITE.name} than going direct?`,
-      a: `No. You pay the same price the rental company lists either way. If you book through one of our partner links they pay us a commission, not you, and that is what funds this site.`,
+      a: `No. We charge you nothing and add no fee. If you book through one of our partner links they pay us a commission, not you, and that is what funds this site.`,
     },
   ];
 }
@@ -128,9 +146,10 @@ export default async function AirportPage({ params }) {
   const drives = drivesData?.drives || [];
   const details = AIRPORT_DETAILS[a.slug];
   const feeSym = currencySymbol(a.currency);
-  const feeTable = buildFeeTable(AIRPORT_FEES[a.slug], feeSym);
+  const feeTable = buildFeeTable(AIRPORT_FEES[a.slug], feeSym, a.slug);
   const feesData = AIRPORT_FEES[a.slug];
   const pickup = RENTAL_PICKUP[a.slug];
+  const headline = feeHeadline(feesData);
   // On/off-airport framing only applies to the US-style model (a concession fee
   // and/or a per-day CFC that an off-airport branch avoids). Omit for VAT-only
   // EU airports and where no fee numbers exist.
@@ -158,6 +177,22 @@ export default async function AirportPage({ params }) {
           { "@type": "ListItem", position: 3, name: `${a.city} (${a.iata})`, item: `${SITE.domain}/car-rental/${a.slug}` },
         ],
       },
+      ...(pickup?.address
+        ? [
+            {
+              "@type": "Place",
+              name: `${a.name} rental car center`,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: pickup.address,
+                addressRegion: a.region,
+                addressCountry: a.countryCode,
+              },
+              containedInPlace: { "@type": "Airport", name: a.name, iataCode: a.iata },
+              url: pickup.sourceUrl,
+            },
+          ]
+        : []),
       // Only claim an offer when we have real price data — never fabricate.
       ...(latest
         ? [
@@ -189,7 +224,7 @@ export default async function AirportPage({ params }) {
 
       <section className="hero" style={{ paddingTop: 8, paddingBottom: 24 }}>
         <div className="wrap">
-          <h1>{a.city} Airport ({a.iata}) car rental prices</h1>
+          <h1>{a.city} Airport ({a.iata}) car rental: pickup, fees and return</h1>
           <p className="lead">
             {latest
               ? `Prices at ${a.name} move week to week. See the trend, then compare suppliers before you book.`
@@ -197,9 +232,34 @@ export default async function AirportPage({ params }) {
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Researched by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the
-              rental suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}.
+              Researched by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
+              published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}.
             </p>
+          )}
+          {(pickup || headline) && (
+            <div className="card" style={{ marginTop: 18, maxWidth: 680 }}>
+              <dl className="info-list">
+                {pickup && (
+                  <div className="info-row">
+                    <dt className="k">Rental car pickup</dt>
+                    <dd className="v">
+                      {pickup.address || pickup.location}{" "}
+                      <a href="#pickup" className="faint">How to get there</a>
+                    </dd>
+                  </div>
+                )}
+                {headline && (
+                  <div className="info-row">
+                    <dt className="k">Airport fees</dt>
+                    <dd className="v">
+                      {headline.short}
+                      {headline.partial ? " facility charge, plus a concession fee" : ""}{" "}
+                      <Link href={`/car-rental-fees/${a.slug}`} className="faint">Full fee breakdown</Link>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
           )}
         </div>
       </section>
@@ -242,9 +302,8 @@ export default async function AirportPage({ params }) {
                     {trend === "down" ? `Lock in this rate at ${a.iata}` : `Compare live prices at ${a.iata}`} &rarr; on DiscoverCars
                   </a>
                   <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
-                    You&apos;ll compare and book on DiscoverCars.com. Same price as
-                    booking direct, we never see your card details, and we only earn a
-                    commission if you book.
+                    You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
+                    never see your card details, and we only earn a commission if you book.
                   </p>
                 </div>
                 <div>
@@ -272,15 +331,14 @@ export default async function AirportPage({ params }) {
                 </div>
                 <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
                   On DiscoverCars you see current prices across suppliers and car types at {a.name}, for
-                  your exact dates, then book the one that fits. No markup, no countdown
-                  tricks.
+                  your exact dates, then book the one that fits. We add nothing on top and run no countdown tricks.
                 </p>
                 <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
                   Compare live prices at {a.iata} &rarr; on DiscoverCars
                 </a>
                 <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
-                  You&apos;ll compare and book on DiscoverCars.com. Same price as
-                  booking direct, we never see your card details, and we only earn a
+                  You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
+                  never see your card details, and we only earn a
                   commission if you book.
                 </p>
                 <AltPartners qs={`a=${a.slug}`} marginTop={16} />
@@ -299,12 +357,7 @@ export default async function AirportPage({ params }) {
             <div className="section-head"><h2>What a rental really costs at {a.city} ({a.iata})</h2></div>
             <div className="card">
               <dl className="info-list">
-                {feeTable.rows.map((r) => (
-                  <div className="info-row" key={r.k}>
-                    <dt className="k">{r.k}</dt>
-                    <dd className="v">{r.v}</dd>
-                  </div>
-                ))}
+                <FeeRows rows={feeTable.rows} />
               </dl>
               {feeTable.example && (
                 <p className="muted" style={{ marginTop: 16, marginBottom: 0 }}>{feeTable.example}</p>
@@ -316,9 +369,14 @@ export default async function AirportPage({ params }) {
                 top of the base rate. An off-airport branch avoids {typeof feesData.cfcPerDay === "number" || typeof feesData.cfcPerContract === "number" ? "both" : "it"}, which is why a city pickup can come in lower for the same car.
               </p>
             )}
+            <p className="muted" style={{ marginTop: 14 }}>
+              <Link href={`/car-rental-fees/${a.slug}`}>Full {a.iata} fee breakdown</Link>, with a 7-day total and how{" "}
+              {a.iata} ranks in the <Link href="/car-rental-fee-index">airport fee index</Link>.
+            </p>
             <p className="faint" style={{ marginTop: 14 }}>
-              Fees &amp; data last reviewed {SITE.feesReviewed}. Figures are transcribed from each airport
-              authority&apos;s and the rental suppliers&apos; own published schedules; confirm the exact amount at pickup, as rates change.
+              Fees &amp; data last reviewed {SITE.feesReviewed}. Each figure names its source. Figures marked
+              &quot;About&quot; are commonly quoted amounts we have not yet matched to the airport&apos;s own
+              schedule. Confirm the exact amount at pickup, as rates change.
             </p>
           </div>
         </section>
@@ -327,7 +385,7 @@ export default async function AirportPage({ params }) {
       {/* Pickup + driving detail — the proprietary, airport-specific depth */}
       <section>
         <div className="wrap">
-          <div className="section-head"><h2>{a.city} ({a.iata}) rental car center: where it is and how to get there</h2></div>
+          <div className="section-head" id="pickup"><h2>{a.city} ({a.iata}) rental car center: where it is and how to get there</h2></div>
           <div className="card">
             <dl className="info-list">
             {pickup && (
@@ -335,7 +393,7 @@ export default async function AirportPage({ params }) {
                 <dt className="k">{pickup.address ? "Address" : "Location"}</dt>
                 <dd className="v">
                   {pickup.address || pickup.location}
-                  {pickup.hours247 ? ". The airport says the shuttle or train runs 24 hours a day." : ""}
+                  {pickup.hours247 ? `. The airport lists the ${pickup.via} as open 24 hours a day.` : ""}
                   <br />
                   <span className="faint">
                     Checked <time dateTime={PICKUP_CHECKED.iso}>{PICKUP_CHECKED.label}</time> on the{" "}

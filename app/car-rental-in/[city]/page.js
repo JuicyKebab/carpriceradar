@@ -148,8 +148,8 @@ export default async function CityPage({ params }) {
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Researched by {SITE.author.name}, {SITE.author.role}, from each airport authority&apos;s and the
-              rental suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}.
+              Researched by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
+              published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}.
             </p>
           )}
         </div>
@@ -165,13 +165,14 @@ export default async function CityPage({ params }) {
             </div>
             <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>
               On DiscoverCars you see current prices across suppliers and car types for your exact dates, then book the one
-              that fits. No markup, no countdown tricks.
+              that fits. We add nothing on top and run no countdown tricks.
             </p>
             <a href={bookUrl} className="btn accent" rel="sponsored nofollow" target="_blank" style={{ marginTop: 16 }}>
               Compare live prices in {c.city} &rarr; on DiscoverCars
             </a>
             <p className="faint" style={{ marginTop: 8, maxWidth: 560 }}>
-              You&apos;ll compare and book on DiscoverCars.com. Same price as booking direct, we never see
+              You&apos;ll compare and book on DiscoverCars.com. We add no fee of our own, we
+                  never see
               your card details, and we only earn a commission if you book.
             </p>
           </div>
@@ -269,6 +270,11 @@ export default async function CityPage({ params }) {
                     </div>
                   ))}
                   </dl>
+                  {AIRPORT_FEES[a.slug] && READY_AIRPORTS.some((b) => b.slug === a.slug) && (
+                    <p className="muted" style={{ marginTop: 12, marginBottom: 0 }}>
+                      <Link href={`/car-rental-fees/${a.slug}`}>{a.iata} fee breakdown</Link>: every airport fee with its source.
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -362,7 +368,7 @@ export default async function CityPage({ params }) {
               Compare live prices in {c.city} &rarr; on DiscoverCars
             </a>
             <p className="faint" style={{ marginTop: 8 }}>
-              Free for you. Same price as booking direct. We only earn a commission if you book.
+              Free for you. We add no fee of our own. We only earn a commission if you book.
             </p>
             <AltPartners qs={`a=${primary.slug}&p=bottom`} marginTop={12} />
           </div>

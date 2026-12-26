@@ -111,7 +111,7 @@ export default async function CountryPage({ params }) {
               Compare live prices in {c.name}
             </a>
             <p className="faint" style={{ marginTop: 8 }}>
-              Free for you. Same price as booking direct. We only earn a commission if you book.
+              Free for you. We add no fee of our own. We only earn a commission if you book.
             </p>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default async function CountryPage({ params }) {
               Compare live prices in {c.name}
             </a>
             <p className="faint" style={{ marginTop: 8 }}>
-              Free for you. Same price as booking direct. We only earn a commission if you book.
+              Free for you. We add no fee of our own. We only earn a commission if you book.
             </p>
             <AltPartners qs={`c=${c.slug}&p=bottom`} marginTop={12} />
           </div>
@@ -190,7 +190,7 @@ export default async function CountryPage({ params }) {
           <details className="faq">
             <summary>{`Does it cost more to book through ${SITE.name} than going direct?`}</summary>
             <p className="muted" style={{ margin: 0 }}>
-              No. You pay the same price the rental company lists either way. If you book through one of our partner links they pay us a commission, not you.
+              No. We charge you nothing and add no fee. If you book through one of our partner links they pay us a commission, not you.
             </p>
           </details>
         </div>

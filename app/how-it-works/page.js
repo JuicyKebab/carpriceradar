@@ -13,7 +13,7 @@ export default function HowItWorks() {
       <section className="hero" style={{ paddingBottom: 20 }}>
         <div className="wrap">
           <p className="eyebrow">How it works</p>
-          <h1>Prices you can actually trust</h1>
+          <h1>What we check, and how we earn</h1>
           <p className="lead">
             Most rental sites show you one number and a countdown timer. We show
             the airport fees and the pickup detail they skip, then send you to
@@ -27,11 +27,11 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="grid cols-3">
             <div className="card">
-              <h3>1. Compare live rates on DiscoverCars</h3>
+              <h3>1. Know the fees</h3>
               <p className="muted">
-                For each airport we link you to our booking partner, DiscoverCars,
-                where you see current prices across the main car types for your
-                exact dates, so you are comparing the same thing.
+                For each airport we list the concession fee and facility charge
+                that get added to the quoted rate, with the source of every
+                figure, so the total does not surprise you at the counter.
               </p>
             </div>
             <div className="card">
@@ -45,8 +45,8 @@ export default function HowItWorks() {
             <div className="card">
               <h3>3. You decide</h3>
               <p className="muted">
-                Book the rate that fits your dates and move on, without the fake
-                urgency. Either way you are not guessing.
+                Compare live rates for your dates on DiscoverCars, our booking
+                partner, and book the one that fits, without the fake urgency.
               </p>
             </div>
           </div>
@@ -58,8 +58,7 @@ export default function HowItWorks() {
           <h2>How we make money</h2>
           <p className="muted">
             When you book through one of our partner links, the rental company
-            pays {SITE.name} a commission. You pay the same price you would have
-            paid going direct. We do not take payment to rank one supplier over
+            pays {SITE.name} a commission. We add no fee to your booking. We do not take payment to rank one supplier over
             another, and the fees and pickup detail you see here are the same whether
             you book or not.
           </p>

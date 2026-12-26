@@ -4,9 +4,9 @@ import { READY_COUNTRIES } from "@/lib/countries";
 import { READY_CITIES } from "@/lib/cities";
 
 export const metadata = {
-  title: "Car rental prices by airport",
+  title: "Car rental fees and pickup by airport",
   description:
-    "Browse airport car-rental fees and pickup details by airport. Pick an airport to see the fees, the rental-center logistics that catch travellers out, and a link to compare live prices on DiscoverCars.",
+    "Car rental fees and pickup by airport: where the rental center is, what gets added to the quoted rate, and live rates on DiscoverCars.",
   alternates: { canonical: "/car-rental" },
 };
 
@@ -22,7 +22,7 @@ export default function CarRentalHub() {
       <section className="hero" style={{ paddingBottom: 20 }}>
         <div className="wrap">
           <p className="eyebrow">All airports</p>
-          <h1>Car rental prices by airport</h1>
+          <h1>Car rental fees and pickup by airport</h1>
           <p className="lead">
             Choose an airport to see its fees and exactly how pickup works there,
             then compare current rates by car type for your dates on DiscoverCars.

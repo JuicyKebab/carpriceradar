@@ -1,15 +1,23 @@
 import Link from "next/link";
 import BookCard from "@/app/components/BookCard";
+import FeeRows from "@/app/components/FeeRows";
 import { notFound } from "next/navigation";
-import { BUILT_AIRPORTS, getAirport, currencySymbol } from "@/lib/airports";
+import { BUILT_AIRPORTS, READY_AIRPORTS, getAirport, currencySymbol } from "@/lib/airports";
 import { AIRPORT_DETAILS, AIRPORT_FEES } from "@/lib/airportDetails";
-import { buildFeeTable, feeHeadline } from "@/lib/feeTable";
+import { buildFeeTable, feeHeadline, perDayFeeBite, tripFee } from "@/lib/feeTable";
+import { RENTAL_PICKUP } from "@/lib/rentalPickup";
 import { SITE } from "@/lib/site";
 
 // One page per airport that HAS a structured fee entry. Airports without one are
 // never generated (no empty pages). Non-ready airports are still built, but held
 // out of the index via robots below and out of the sitemap.
 const FEE_AIRPORTS = BUILT_AIRPORTS.filter((a) => AIRPORT_FEES[a.slug]);
+
+// Same ranking as the fee index: ready airports by daily fee on a $50/day base.
+const BASE = 50;
+const RANKED = READY_AIRPORTS.map((a) => ({ slug: a.slug, bite: perDayFeeBite(AIRPORT_FEES[a.slug], BASE) }))
+  .filter((r) => r.bite != null)
+  .sort((x, y) => y.bite - x.bite);
 
 export function generateStaticParams() {
   return FEE_AIRPORTS.map((a) => ({ airport: a.slug }));
@@ -35,10 +43,16 @@ export async function generateMetadata({ params }) {
   const title = options.find((t) => t.length <= 60) || options[options.length - 1];
   const lead = h
     ? `Renting at ${a.name} (${a.iata}) adds ${h.long}${h.partial ? ", plus any other airport fees," : ""} on top of the base rate.`
-    : `What you'll really pay to rent a car at ${a.name} (${a.iata}).`;
+    : `What you'll really pay to rent a car at ${a.name} (${a.iata}): VAT and airport surcharges explained.`;
+  const shortLead = h ? `Renting at ${a.iata} adds ${h.long}${h.partial ? " plus other fees" : ""}.` : lead;
+  const descs = !h ? [lead] : [
+    `${lead} Every fee with its source and a worked example.`,
+    `${shortLead} Every fee with its source and a worked example.`,
+    `${shortLead} Every fee with its source.`,
+  ];
   return {
     title: { absolute: title },
-    description: `${lead} Every fee and tax, with a worked example. Reviewed ${SITE.feesReviewed}.`,
+    description: descs.find((d) => d.length <= 150) || descs[descs.length - 1],
     alternates: { canonical: `/car-rental-fees/${a.slug}` },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     ...(a.status === "ready" ? {} : { robots: { index: false, follow: true } }),
@@ -53,7 +67,7 @@ export default async function AirportFeePage({ params }) {
   if (!fees) notFound();
 
   const sym = currencySymbol(a.currency);
-  const feeTable = buildFeeTable(fees, sym);
+  const feeTable = buildFeeTable(fees, sym, a.slug);
   const details = AIRPORT_DETAILS[a.slug];
   // On/off-airport framing only applies to the US-style model (a concession fee
   // and/or a per-day CFC an off-airport branch avoids). Omit for VAT-only EU.
@@ -61,7 +75,11 @@ export default async function AirportFeePage({ params }) {
     typeof fees.vatPct !== "number" &&
     (typeof fees.concessionPct === "number" || typeof fees.cfcPerDay === "number" || typeof fees.cfcPerContract === "number");
 
-  const title = `${a.city} Airport (${a.iata}) car rental fees (2026): what you'll really pay`;
+  const title = `${a.city} Airport (${a.iata}) car rental fees: what you will really pay`;
+  const week = typeof fees.vatPct === "number" ? null : tripFee(fees, BASE, 7);
+  const atLeast = typeof fees.concessionPct !== "number";
+  const rank = RANKED.findIndex((r) => r.slug === a.slug) + 1;
+  const pickup = RENTAL_PICKUP[a.slug];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -93,13 +111,13 @@ export default async function AirportFeePage({ params }) {
           <h1>{title}</h1>
           <p className="lead">
             The rate you&apos;re quoted for a car at {a.name} ({a.iata}) is not the rate you pay. Here are the
-            on-airport fees that get added, straight from the published schedules, with a worked example so you can see
+            on-airport fees that get added, each with its source, and a worked example so you can see
             what they add up to.
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Compiled by {SITE.author.name}, {SITE.author.role}, from the airport authority&apos;s and the rental
-              suppliers&apos; own published fee schedules. Fees &amp; data last reviewed {SITE.feesReviewed}.
+              Compiled by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
+              published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}.
             </p>
           )}
         </div>
@@ -112,17 +130,45 @@ export default async function AirportFeePage({ params }) {
             <div className="section-head"><h2>The fee breakdown at {a.city} ({a.iata})</h2></div>
             <div className="card">
               <dl className="info-list">
-                {feeTable.rows.map((r) => (
-                  <div className="info-row" key={r.k}>
-                    <dt className="k">{r.k}</dt>
-                    <dd className="v">{r.v}</dd>
-                  </div>
-                ))}
+                <FeeRows rows={feeTable.rows} />
               </dl>
               {feeTable.example && (
                 <p className="muted" style={{ marginTop: 16, marginBottom: 0 }}>{feeTable.example}</p>
               )}
             </div>
+            {week != null && (
+              <div className="card" style={{ marginTop: 14 }}>
+                <dl className="info-list">
+                  <div className="info-row">
+                    <dt className="k">7-day rental</dt>
+                    <dd className="v">
+                      On a {sym}{BASE}/day base rate, a week at {a.iata} picks up {atLeast ? "at least " : ""}
+                      {sym}{week.toFixed(2)} in airport fees, before tax.
+                    </dd>
+                  </div>
+                  {rank > 0 && (
+                    <div className="info-row">
+                      <dt className="k">How {a.iata} ranks</dt>
+                      <dd className="v">
+                        Number {rank} of {RANKED.length} airports in our{" "}
+                        <Link href="/car-rental-fee-index">car rental fee index</Link>, ranked on the daily airport fee
+                        (1 = highest).
+                      </dd>
+                    </div>
+                  )}
+                  {showOnOffAirport && (
+                    <div className="info-row">
+                      <dt className="k">Off-airport pickup</dt>
+                      <dd className="v">
+                        A city branch skips these airport fees, so on paper the same week costs up to {sym}
+                        {week.toFixed(2)} less. Some off-airport branches charge smaller fees of their own, and
+                        getting there costs time or a fare.
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
             {showOnOffAirport && (
               <p className="muted" style={{ marginTop: 14, maxWidth: 640 }}>
                 On-airport pickups add a concession recovery fee{typeof fees.cfcPerDay === "number" || typeof fees.cfcPerContract === "number" ? " and a customer facility charge" : ""} on
@@ -130,10 +176,24 @@ export default async function AirportFeePage({ params }) {
               </p>
             )}
             <p className="faint" style={{ marginTop: 14 }}>
-              Fees &amp; data last reviewed {SITE.feesReviewed}. Figures are transcribed from the airport
-              authority&apos;s and the rental suppliers&apos; own published schedules; confirm the exact amount at
-              pickup, as rates change.
+              Fees &amp; data last reviewed {SITE.feesReviewed}. Each figure names its source. Figures marked
+              &quot;About&quot; are commonly quoted amounts we have not yet matched to the airport&apos;s own
+              schedule. Confirm the exact amount at pickup, as rates change.
             </p>
+          </div>
+        </section>
+      )}
+
+      {pickup && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="card">
+              <div className="faint">Where you pick up at {a.iata}</div>
+              <p style={{ margin: "6px 0 0" }}>
+                {pickup.address || pickup.location}.{" "}
+                <Link href={`/car-rental/${a.slug}#pickup`}>How to get to the rental car center</Link>
+              </p>
+            </div>
           </div>
         </section>
       )}
