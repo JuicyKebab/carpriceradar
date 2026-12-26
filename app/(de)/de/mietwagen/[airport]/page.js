@@ -43,7 +43,7 @@ function description(a, de) {
   const f = feeShortDe(AIRPORT_FEES[a.slug]);
   const p = RENTAL_PICKUP[a.slug]?.address;
   const opts = [];
-  if (p && f && !f.partial) opts.push(`Mietwagen am Flughafen ${de.city}: Abholung an der ${p}, Gebühren ${f.text}. Mit Maut, Öffnungszeiten und Preisvergleich.`);
+  if (p && f && !f.partial) opts.push(`Mietwagen am Flughafen ${de.city}: Abholung ${p}, Gebühren ${f.text}. Mit Maut, Öffnungszeiten und Preisvergleich.`);
   if (f && !f.partial) opts.push(`Mietwagen am Flughafen ${de.city} (${a.iata}): Gebühren ${f.text}, so kommen Sie zum Mietwagenzentrum, dazu Maut und Rückgabe.`);
   opts.push(`Mietwagen am Flughafen ${de.city} (${a.iata}): wo Sie das Auto abholen, welche Flughafengebühren anfallen und worauf Sie bei der Maut achten.`);
   return opts.find((d) => d.length <= 155) || opts[opts.length - 1];
@@ -81,7 +81,7 @@ export default async function GermanAirportPage({ params }) {
   if (!a || !de) notFound();
 
   const fees = AIRPORT_FEES[slug];
-  const feeTable = buildFeeTableDe(fees, slug, de.taxNote);
+  const feeTable = buildFeeTableDe(fees, slug, de.taxNote, de.feeNote);
   const short = feeShortDe(fees);
   const week = weekFeeDe(fees);
   // "etwa" in the hero when any shown component is an estimate.
@@ -108,7 +108,7 @@ export default async function GermanAirportPage({ params }) {
 
   const faq = [
     pickupLine && {
-      q: `Wo hole ich den Mietwagen am Flughafen ${de.city} ab?`,
+      q: `Wo hole ich den Mietwagen am Flughafen ${de.city} (${a.iata}) ab?`,
       // An address gets the first sentence of the route; a described place gets the first two sentences, which already name it.
       a: /^\d/.test(pickupLine)
         ? `Abholort: ${pickupLine}. ${de.center.split(". ")[0].replace(/\.$/, "")}.`
