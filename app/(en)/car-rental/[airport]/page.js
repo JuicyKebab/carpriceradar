@@ -46,6 +46,15 @@ function heroLead(a) {
   return variants[slugHash(a.slug) % variants.length];
 }
 
+// Per-airport titles where GSC shows a different intent than the head term
+// (27 Dec 2026). PHX: most queries are the Rental Car Center address. DEN has
+// no single rental car center (company lots, courtesy shuttle), and the
+// queries are "car rental denver airport" plus "return".
+const TITLE_OVERRIDE = {
+  "phoenix-sky-harbor": "Phoenix Airport Rental Car Center: 1805 E Sky Harbor Cir S",
+  "denver": "Denver Airport (DEN) car rental: shuttle, lots & return",
+};
+
 export function generateStaticParams() {
   return BUILT_AIRPORTS.map((a) => ({ airport: a.slug }));
 }
@@ -57,7 +66,7 @@ export async function generateMetadata({ params }) {
   // Keep the keyword part within ~60 chars so Google only truncates the brand suffix.
   const long = `${a.city} Airport (${a.iata}) car rental, rental car center & return`;
   const short = `${a.city} Airport (${a.iata}) car rental & return`;
-  const title = long.length <= 60 ? long : short.length <= 60 ? short : `${a.city} (${a.iata}) car rental & return`;
+  const title = TITLE_OVERRIDE[slug] || (long.length <= 60 ? long : short.length <= 60 ? short : `${a.city} (${a.iata}) car rental & return`);
   return {
     // `absolute` skips the root layout's "%s | CarPriceRadar" template, so the
     // <title> Google sees is exactly this (already tuned to <=60 chars) rather
