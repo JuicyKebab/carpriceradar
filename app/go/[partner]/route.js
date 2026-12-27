@@ -33,6 +33,15 @@ export async function GET(req, { params }) {
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const placement = ["bottom", "mid", "fees", "de-top", "de-fees", "de-bottom", "es-top", "es-bottom"].includes(sp.get("p")) ? sp.get("p") : "top";
+
+  // Discover Cars SubID: data1 = page slug, data2 = placement. Both travel with the
+  // commission, so the SubID report shows which page and button sold.
+  if (partner === "dc") {
+    const u = new URL(target.url);
+    u.searchParams.set("data1", `${target.kind === "country" ? "c-" : ""}${target.slug}`);
+    u.searchParams.set("data2", placement);
+    target.url = u.toString();
+  }
   const h = req.headers;
   const ua = h.get("user-agent") || "";
   const sfs = h.get("sec-fetch-site");
