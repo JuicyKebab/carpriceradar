@@ -27,7 +27,7 @@ const jsonLd = {
       headline: "Car rental vs Turo: how the fees really differ",
       description:
         "A neutral comparison of the fee structure behind traditional on-airport car rental and Turo peer-to-peer car sharing.",
-      author: { "@type": "Person", name: SITE.author.name },
+      author: { "@id": `${SITE.domain}/#org` },
       publisher: { "@id": `${SITE.domain}/#org` },
       mainEntityOfPage: `${SITE.domain}/car-rental-vs-turo`,
     },
@@ -58,7 +58,7 @@ export default function CarRentalVsTuro() {
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Written by {SITE.author.name}, {SITE.author.role}, from the airport authorities&apos;, rental
+              Written by <a href="/about#editorial">{SITE.author.name}</a>, from the airport authorities&apos;, rental
               suppliers&apos; and Turo&apos;s own published fee pages. Last reviewed {SITE.feesReviewed}. Figures are
               examples the companies publish and change over time, so confirm the amount at checkout.
             </p>

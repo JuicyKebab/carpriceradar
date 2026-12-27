@@ -197,7 +197,7 @@ export default async function GermanAirportPage({ params }) {
             Wo der Mietwagen am {de.name} steht, was der Flughafen auf den Mietpreis aufschlägt und was bei Maut und Rückgabe gilt.
           </p>
           <p className="faint" style={{ marginTop: 10 }}>
-            {SITE.author.name ? `Zusammengestellt von ${SITE.author.name} aus` : "Zusammengestellt aus"} Unterlagen der Flughäfen, einer
+            Zusammengestellt von der CarPriceRadar-Redaktion aus Unterlagen der Flughäfen, einer
             Studie der Tax Foundation und veröffentlichten Gebührenlisten. Bei jeder Zahl steht, woher sie kommt. Gebühren
             geprüft im {monthYearDe(SITE.feesReviewed)}, Abholung und Öffnungszeiten am <time dateTime={DEPTH_CHECKED.iso}>{checked}</time>.{" "}
             <a href={`/car-rental/${slug}`} hrefLang="en" lang="en">This page in English</a>

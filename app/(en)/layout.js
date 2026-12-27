@@ -84,6 +84,8 @@ const siteJsonLd = {
       name: SITE.name,
       url: SITE.domain,
       description: SITE.description,
+      email: "hello@carpriceradar.com",
+      publishingPrinciples: `${SITE.domain}/about#editorial`,
       knowsAbout: ["airport car rental", "car hire", "rental car pickup", "car rental prices", "airport transport"],
       ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
     },
