@@ -35,6 +35,7 @@ const datasetJsonLd = {
   url: `${SITE.domain}/car-rental-fees`,
   keywords: ["car rental fees", "airport concession recovery fee", "customer facility charge", "car hire surcharges"],
   isAccessibleForFree: true,
+  license: "https://creativecommons.org/licenses/by/4.0/",
   variableMeasured: [
     "airport concession recovery fee (%)",
     "customer facility charge ($/day)",
@@ -106,7 +107,8 @@ export default function CarRentalFees() {
 
           <p className="muted" style={{ marginTop: 24, fontSize: 13 }}>
             Figures are the airport&apos;s published fees at the time of research and change over time; always confirm at
-            checkout. Compiled by {SITE.name}. Reuse with a link to this page. Per-airport detail and sources on each{" "}
+            checkout. Compiled by {SITE.name}. Reuse under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> with a link to this page. Per-airport detail and sources on each{" "}
             <Link href="/car-rental">airport page</Link>.
           </p>
         </div>
