@@ -28,6 +28,7 @@ function Header() {
         </Link>
         <nav className="ds-nav-links" aria-label="Primary">
           <Link href="/car-rental">Airports</Link>
+          <Link href="/rent-a-car">Country guides</Link>
           <Link href="/how-it-works">How it works</Link>
         </nav>
       </div>
@@ -49,6 +50,7 @@ function Footer() {
         <nav className="ds-foot-links" aria-label="Footer">
           <Link href="/car-rental">All airports</Link>
           <Link href="/car-rental#by-city">Car rental by city</Link>
+          <Link href="/rent-a-car">Car rental guides by country</Link>
           <Link href="/car-rental-fees">Airport fees compared</Link>
           <Link href="/car-rental-fee-index">Airport fee index</Link>
           <Link href="/car-rental-vs-turo">Car rental vs Turo</Link>

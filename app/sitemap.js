@@ -25,6 +25,7 @@ export default function sitemap() {
   const staticPages = [
     { url: SITE.domain, priority: 1 },
     { url: `${SITE.domain}/car-rental`, priority: 0.9 },
+    { url: `${SITE.domain}/rent-a-car`, priority: 0.8 },
     { url: `${SITE.domain}/car-rental-fees`, priority: 0.6 },
     { url: `${SITE.domain}/car-rental-fee-index`, priority: 0.6 },
     { url: `${SITE.domain}/car-rental-vs-turo`, priority: 0.6 },
