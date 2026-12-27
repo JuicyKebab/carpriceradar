@@ -333,6 +333,12 @@ export default async function AirportPage({ params }) {
               )}
             </p>
           )}
+          {cityIndexed && (
+            <p className="faint" style={{ marginTop: 6 }}>
+              Weighing up more than one airport? See{" "}
+              <Link href={`/car-rental-in/${cityPageSlug}`}>car rental in {a.city}</Link>, across every airport that serves the city.
+            </p>
+          )}
           {(pickup || headline) && (
             <div className="card" style={{ marginTop: 18, maxWidth: 680 }}>
               <dl className="info-list">
