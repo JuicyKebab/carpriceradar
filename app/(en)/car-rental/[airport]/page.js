@@ -4,6 +4,7 @@ import { ES_SLUGS } from "@/lib/es/airportsEs";
 import { airportLanguages, hasTranslation } from "@/lib/langs";
 import BookCard from "@/app/components/BookCard";
 import ExcessCover from "@/app/components/ExcessCover";
+import StickyCta from "@/app/components/StickyCta";
 import FeeRows from "@/app/components/FeeRows";
 import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
@@ -803,6 +804,7 @@ export default async function AirportPage({ params }) {
           </div>
         </section>
       )}
+      <StickyCta href={`/go/dc?a=${a.slug}&p=sticky`} text={`${a.iata} car rental: compare prices for your dates`} button="Compare prices" />
     </main>
   );
 }
