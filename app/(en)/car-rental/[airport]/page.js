@@ -495,6 +495,7 @@ export default async function AirportPage({ params }) {
                       ? ". The airport says the rental car center is open around the clock."
                       : `. The airport says the ${pickup.via} runs around the clock.`
                     : ""}
+                  {pickup.note ? `${pickup.hours247 ? " " : ". "}${pickup.note}.` : ""}
                   <br />
                   <span className="faint">
                     Checked <time dateTime={(pickup.checked || PICKUP_CHECKED).iso}>{(pickup.checked || PICKUP_CHECKED).label}</time> on the{" "}
