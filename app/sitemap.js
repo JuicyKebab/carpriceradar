@@ -28,7 +28,7 @@ const EDITED = {
   terms: "2026-12-27",
   alternatives: "2026-12-27",
   embed: "2026-12-11",
-  airport: "2026-12-27",
+  airport: "2026-12-27", // also brand desk tables (Aena airports)
   fee: "2026-12-27",
   country: "2026-12-27",
   city: "2026-12-27",
