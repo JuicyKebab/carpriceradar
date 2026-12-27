@@ -130,7 +130,7 @@ function dataFaq(a) {
   if (p) {
     out.push({
       q: `What is the address of the ${a.iata} rental car center?`,
-      a: `${p.address ? `The airport gives ${p.address}.` : `The airport describes it as: ${p.location}.`} We checked this on the airport's own rental car page on ${PICKUP_CHECKED.label}.`,
+      a: `${p.address ? `The airport gives ${p.address}.` : `The airport describes it as: ${p.location}.`} We checked this on the airport's own rental car page on ${(p.checked || PICKUP_CHECKED).label}.`,
     });
   }
   if (h) {
@@ -497,7 +497,7 @@ export default async function AirportPage({ params }) {
                     : ""}
                   <br />
                   <span className="faint">
-                    Checked <time dateTime={PICKUP_CHECKED.iso}>{PICKUP_CHECKED.label}</time> on the{" "}
+                    Checked <time dateTime={(pickup.checked || PICKUP_CHECKED).iso}>{(pickup.checked || PICKUP_CHECKED).label}</time> on the{" "}
                     <a href={pickup.sourceUrl} rel="noopener">airport&apos;s official rental car page</a>.
                   </span>
                 </dd>
