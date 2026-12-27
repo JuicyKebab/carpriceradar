@@ -8,7 +8,7 @@ import { DE_SLUGS } from "@/lib/de/airportsDe";
 // Bump when page content actually changes. A per-request `new Date()` makes
 // every URL look modified on every crawl, so Google learns to ignore lastmod.
 const CONTENT_UPDATED = new Date("2026-10-05");
-const DE_ADDED = new Date("2026-12-26");
+const DE_ADDED = new Date("2026-12-27"); // last German content change
 
 // hreflang pair for an English page and its German version. Google wants every
 // URL in a pair to list all versions, itself included.
@@ -56,6 +56,7 @@ export default function sitemap() {
   // German section (/de): hub, privacy and one page per airport in DE_SLUGS.
   const german = [
     { url: `${SITE.domain}/de`, priority: 0.7 },
+    { url: `${SITE.domain}/de/mietwagen-usa-tipps`, priority: 0.6 },
     { url: `${SITE.domain}/de/datenschutz`, priority: 0.2, alternates: pair("/privacy", "/de/datenschutz") },
     ...DE_SLUGS.map((slug) => ({
       url: `${SITE.domain}/de/mietwagen/${slug}`,

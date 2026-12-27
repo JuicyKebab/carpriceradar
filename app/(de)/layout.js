@@ -29,6 +29,7 @@ function Header() {
         <nav className="ds-nav-links" aria-label="Hauptnavigation">
           <Link href="/de#flughaefen">Flughäfen</Link>
           <Link href="/de#gebuehren">Gebühren erklärt</Link>
+          <Link href="/de/mietwagen-usa-tipps">Tipps</Link>
           <a href="/" hrefLang="en" lang="en">English</a>
         </nav>
       </div>
