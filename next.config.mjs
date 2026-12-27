@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // proxy.js strips the trailing slash and the www host in one 301, so a URL
+  // like www.../path/ needs one hop instead of a 308 followed by a 301.
+  skipTrailingSlashRedirect: true,
   // Two root layouts ((en) and (de)) need global-not-found.js for unmatched URLs.
   experimental: { globalNotFound: true },
   // Metadata images inside the (en) route group get a hashed URL. Keep the old

@@ -6,10 +6,15 @@ import { NextResponse } from "next/server";
 // middleware convention) runs before routes on the edge.
 export function proxy(request) {
   const host = request.headers.get("host") || "";
-  if (host === "www.carpriceradar.com") {
-    const url = new URL(request.url);
-    url.host = "carpriceradar.com";
-    url.port = "";
+  const url = new URL(request.url);
+  const www = host === "www.carpriceradar.com";
+  const slash = url.pathname.length > 1 && url.pathname.endsWith("/");
+  if (www || slash) {
+    if (www) {
+      url.host = "carpriceradar.com";
+      url.port = "";
+    }
+    if (slash) url.pathname = url.pathname.replace(/\/+$/, "");
     return NextResponse.redirect(url, 301);
   }
   return NextResponse.next();
