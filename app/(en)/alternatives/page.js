@@ -25,7 +25,7 @@ export default function Alternatives() {
           <h1>Car rental comparison sites, compared</h1>
           <p className="lead">
             Most comparison sites answer one question: what is the cheapest rate.
-            {" "}{SITE.name} answers that too, then adds the part the booking page
+            {" "}{SITE.name} leaves the live price comparison to its booking partner and adds the part the booking page
             skips, such as whether the rental center is a walk or a shuttle ride and
             which toll waits on the drive out. Here is how the main options line up.
           </p>
@@ -59,6 +59,19 @@ export default function Alternatives() {
 
       <section>
         <div className="wrap" style={{ maxWidth: 680 }}>
+          <h2>What to check on any comparison site</h2>
+          <p className="muted">
+            Whichever site you use, compare the total for the whole rental, not the
+            daily rate. Before you book, check five things:
+          </p>
+          <ul className="muted">
+            <li>Whether airport fees and taxes are in the price shown or added at the counter.</li>
+            <li>The insurance excess and the deposit the supplier will hold on your card.</li>
+            <li>The fuel policy: full to full is usually cheapest.</li>
+            <li>Where pickup is: at the terminal, or a shuttle ride away.</li>
+            <li>The cancellation terms, especially for prepaid rates.</li>
+          </ul>
+
           <h2>Where {SITE.name} fits</h2>
           <p className="muted">
             {SITE.name} is not a booking engine, and it does not replace the sites

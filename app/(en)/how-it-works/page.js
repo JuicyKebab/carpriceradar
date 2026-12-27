@@ -1,7 +1,7 @@
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "How it works",
+  title: "How we check airport rental fees",
   description:
     "How CarPriceRadar sources airport rental fees and pickup details, where the booking links go, and how the site earns without adding a fee to your rental.",
   alternates: { canonical: "/how-it-works" },
@@ -55,6 +55,23 @@ export default function HowItWorks() {
 
       <section>
         <div className="wrap" style={{ maxWidth: 680 }}>
+          <h2>How we check the figures</h2>
+          <p className="muted">
+            We source each fee from a primary source where one exists: the airport's
+            own rates and charges, a government or road authority, or the rental
+            company's published terms. Each airport and fee page links its sources,
+            and each country guide shows the date we last checked it. When a figure
+            cannot be confirmed at the source, we leave it out or say so, rather
+            than repeat a number from a blog.
+          </p>
+          <p className="muted">
+            Fees change, usually on 1 January or at the start of an airport's fiscal
+            year. The <a href="/car-rental-fee-index">airport fee index</a> keeps a
+            public changelog of what moved and when. Spot something out of date?
+            Write to <a href="mailto:hello@carpriceradar.com">hello@carpriceradar.com</a> and
+            we correct it.
+          </p>
+
           <h2>How we make money</h2>
           <p className="muted">
             When you book through one of our partner links, the booking partner

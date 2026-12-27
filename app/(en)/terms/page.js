@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Terms of use",
+  title: "Terms of use and booking links",
   description:
     "The terms for using CarPriceRadar. We document airport fees and pickup logistics and link to partners where you compare prices; we are not the seller.",
   alternates: { canonical: "/terms" },
