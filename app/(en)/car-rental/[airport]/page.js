@@ -15,6 +15,7 @@ import { buildFeeTable, feeHeadline, tripFee } from "@/lib/feeTable";
 import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { RENTAL_PICKUP, PICKUP_CHECKED } from "@/lib/rentalPickup";
 import { RENTAL_DEPTH, DEPTH_CHECKED } from "@/lib/rentalDepth";
+import { RENTAL_DESKS, DESKS_CHECKED } from "@/lib/rentalDesks";
 import { pillarForAirport } from "@/lib/countries";
 import { delayStatsLink, esimLink } from "@/lib/sisterSites";
 import { metroKey, isCityReady } from "@/lib/cities";
@@ -229,6 +230,7 @@ export default async function AirportPage({ params }) {
   const feesData = AIRPORT_FEES[a.slug];
   const pickup = RENTAL_PICKUP[a.slug];
   const depth = RENTAL_DEPTH[a.slug];
+  const desks = RENTAL_DESKS[a.slug];
   // After-hours column: shown once below the table when every brand has the
   // same rule, dropped when no brand has one.
   const ahRules = [...new Set((depth?.suppliers || []).map((x) => x.afterHoursReturn))];
@@ -546,6 +548,37 @@ export default async function AirportPage({ params }) {
       </section>
 
       {/* Returning the car — targets "rental car return [airport]" intent */}
+      {desks?.desks?.length > 0 && (
+        <section>
+          <div className="wrap">
+            <div className="section-head"><h2>Where each rental desk is at {a.city} Airport ({a.iata})</h2></div>
+            <div className="card" style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
+                <thead>
+                  <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border)" }}>
+                    <th scope="col" style={{ padding: "8px 10px" }}>Brand</th>
+                    <th scope="col" style={{ padding: "8px 10px" }}>Desk and car park</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {desks.desks.map((x) => (
+                    <tr key={x.brand} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
+                      <th scope="row" style={{ padding: "8px 10px", textAlign: "left", fontWeight: 600 }}>{x.brand}</th>
+                      <td style={{ padding: "8px 10px" }}>{x.where.length ? x.where.join("; ") : "Not listed"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="faint" style={{ marginTop: 12 }}>
+              As listed on the airport&apos;s{" "}
+              <a href={desks.sourceUrl} rel="noopener">official car hire page</a> on{" "}
+              <time dateTime={DESKS_CHECKED.iso}>{DESKS_CHECKED.label}</time>. Your booking confirmation names the desk for your rental.
+            </p>
+          </div>
+        </section>
+      )}
+
       {depth && (depth.terminals?.length > 0 || depth.suppliers?.length > 0) && (
         <section>
           <div className="wrap">
