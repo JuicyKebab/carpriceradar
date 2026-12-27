@@ -74,7 +74,7 @@ export default async function CountryPage({ params }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE.domain },
-          { "@type": "ListItem", position: 2, name: "Car rental", item: `${SITE.domain}/car-rental` },
+          { "@type": "ListItem", position: 2, name: "Country guides", item: `${SITE.domain}/rent-a-car` },
           { "@type": "ListItem", position: 3, name: `${c.name} guide`, item: `${SITE.domain}/rent-a-car/${c.slug}` },
         ],
       },
@@ -87,7 +87,7 @@ export default async function CountryPage({ params }) {
 
       <div className="wrap">
         <nav aria-label="Breadcrumb" className="crumb">
-          <Link href="/">Home</Link> › <Link href="/car-rental">Car rental</Link> › <span aria-current="page">{c.name} guide</span>
+          <Link href="/">Home</Link> › <Link href="/rent-a-car">Country guides</Link> › <span aria-current="page">{c.name} guide</span>
         </nav>
       </div>
 

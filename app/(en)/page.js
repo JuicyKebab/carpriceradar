@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { READY_AIRPORTS } from "@/lib/airports";
+import { READY_COUNTRIES } from "@/lib/countries";
 import { AIRPORT_FEES } from "@/lib/airportDetails";
 import { perDayFeeBite } from "@/lib/feeTable";
 import { SITE } from "@/lib/site";
@@ -132,6 +133,26 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="ds-airports" aria-labelledby="ds-guides">
+        <div className="container">
+          <div className="ds-head">
+            <h2 id="ds-guides">Renting abroad? Read the country guide</h2>
+            <p className="ds-head-line">
+              Licence rules, tolls, insurance and deposits, country by country. <Link href="/rent-a-car">All country guides</Link>
+            </p>
+          </div>
+          <ul className="ds-airport-list">
+            {READY_COUNTRIES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/rent-a-car/${c.slug}`} className="ds-airport">
+                  <span className="ds-city">{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
