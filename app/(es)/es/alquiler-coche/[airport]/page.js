@@ -364,7 +364,7 @@ export default async function SpanishAirportPage({ params }) {
             <div className="card">
               {climate && (
                 <p className="muted" style={{ marginTop: 0 }}>
-                  En {MONTH_ES[climate.hotMonth]} se llega de día a unos {climate.hotHigh}&nbsp;°C; en {MONTH_ES[climate.coldMonth]}, a unos{" "}
+                  En {MONTH_ES[climate.hotMonth]} se alcanzan de día unos {climate.hotHigh}&nbsp;°C; en {MONTH_ES[climate.coldMonth]}, unos{" "}
                   {climate.coldHigh}&nbsp;°C.
                 </p>
               )}
@@ -373,7 +373,7 @@ export default async function SpanishAirportPage({ params }) {
                   {drives.map((d) => (
                     <div className="info-row" key={d.to}>
                       <dt className="k">{PLACE_ES[d.to] || d.to}</dt>
-                      <dd className="v">{kmEs(d.km)}, unas {driveTimeEs(d.mins)} en coche</dd>
+                      <dd className="v">{kmEs(d.km)}, aprox. {driveTimeEs(d.mins)} en coche</dd>
                     </div>
                   ))}
                 </dl>
