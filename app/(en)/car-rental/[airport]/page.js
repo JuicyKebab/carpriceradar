@@ -3,6 +3,7 @@ import { DE_SLUGS } from "@/lib/de/airportsDe";
 import { ES_SLUGS } from "@/lib/es/airportsEs";
 import { airportLanguages, hasTranslation } from "@/lib/langs";
 import BookCard from "@/app/components/BookCard";
+import ExcessCover from "@/app/components/ExcessCover";
 import FeeRows from "@/app/components/FeeRows";
 import AltPartners from "@/app/components/AltPartners";
 import { notFound } from "next/navigation";
@@ -45,6 +46,10 @@ function heroLead(a) {
   ];
   return variants[slugHash(a.slug) % variants.length];
 }
+
+// Non-US airports with the most GSC impressions (24 Sep to 24 Dec 2026) get the
+// excess explainer. DiscoverCars does not state Full Coverage terms for the US.
+const EXCESS_COVER_AIRPORTS = new Set(["edinburgh", "manchester", "palma-mallorca", "cancun", "porto", "dublin", "lisbon", "paris-cdg", "dubai"]);
 
 export function generateStaticParams() {
   return BUILT_AIRPORTS.map((a) => ({ airport: a.slug }));
@@ -690,6 +695,8 @@ export default async function AirportPage({ params }) {
           </div>
         </section>
       )}
+
+      {EXCESS_COVER_AIRPORTS.has(a.slug) && <ExcessCover go={`a=${a.slug}`} place={a.city} />}
 
       {/* Mid-page booking CTA, then FAQ */}
       <section>
