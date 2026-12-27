@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { DE_SLUGS } from "@/lib/de/airportsDe";
+import { ES_SLUGS } from "@/lib/es/airportsEs";
+import { airportLanguages, hasTranslation } from "@/lib/langs";
 import BookCard from "@/app/components/BookCard";
 import FeeRows from "@/app/components/FeeRows";
 import AltPartners from "@/app/components/AltPartners";
@@ -64,9 +66,7 @@ export async function generateMetadata({ params }) {
     description: metaDescription(a),
     alternates: {
       canonical: `/car-rental/${a.slug}`,
-      ...(DE_SLUGS.includes(a.slug)
-        ? { languages: { en: `/car-rental/${a.slug}`, de: `/de/mietwagen/${a.slug}`, "x-default": `/car-rental/${a.slug}` } }
-        : {}),
+      ...(hasTranslation(a.slug) ? { languages: airportLanguages(a.slug) } : {}),
     },
     openGraph: { title: `${title} | ${SITE.name}`, type: "article" },
     // Queued airports are built but held back from the index until promoted.
@@ -308,6 +308,12 @@ export default async function AirportPage({ params }) {
                 <>
                   {" "}
                   <a href={`/de/mietwagen/${a.slug}`} hrefLang="de" lang="de">Diese Seite auf Deutsch</a>
+                </>
+              )}
+              {ES_SLUGS.includes(a.slug) && (
+                <>
+                  {" "}
+                  <a href={`/es/alquiler-coche/${a.slug}`} hrefLang="es" lang="es">Esta página en español</a>
                 </>
               )}
             </p>

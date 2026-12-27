@@ -133,5 +133,9 @@ th { font-weight: 500; font-size: var(--text-sm); color: var(--color-ink-2); tex
   .ds-nav-links { gap: var(--space-md); }
   .ds-foot-statement { font-size: var(--text-xl); }
 }
+/* German and Spanish headers carry more links; on phones drop the in-page anchors
+   and keep the pages and the language switch, so nothing is clipped. */
+@media (max-width: 30rem) { .ds-nav-links .ds-nav-opt { display: none; } }
+@media (max-width: 23rem) { .ds-nav-links .ds-nav-opt2 { display: none; } }
 @media (max-width: 22rem) { .btn, .ds-btn { font-size: var(--text-sm); } }
 @media (prefers-reduced-motion: reduce) { .btn, .ds-btn, a.card, .airport-card { transition: none; } .btn:active, .ds-btn:active { transform: none; } }

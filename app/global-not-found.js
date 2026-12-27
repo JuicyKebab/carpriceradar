@@ -29,6 +29,7 @@ export default function GlobalNotFound() {
                 <Link href="/car-rental" className="btn">All airports</Link>
                 <Link href="/" className="btn ghost">Back to the homepage</Link>
                 <Link href="/de" className="btn ghost" hrefLang="de" lang="de">Auf Deutsch</Link>
+                <Link href="/es" className="btn ghost" hrefLang="es" lang="es">En español</Link>
               </div>
             </div>
           </section>

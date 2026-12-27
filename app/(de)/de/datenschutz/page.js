@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { PRIVACY_LANGUAGES } from "@/lib/langs";
 
 // German version of /privacy. Same content; keep both in step.
 export const metadata = {
@@ -6,7 +7,7 @@ export const metadata = {
   description: "Was CarPriceRadar erhebt und was nicht: keine Konten, kein Verkauf von Daten, Analyse nur mit Ihrer Einwilligung.",
   alternates: {
     canonical: "/de/datenschutz",
-    languages: { en: "/privacy", de: "/de/datenschutz", "x-default": "/privacy" },
+    languages: PRIVACY_LANGUAGES,
   },
 };
 

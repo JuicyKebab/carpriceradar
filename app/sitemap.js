@@ -4,15 +4,22 @@ import { READY_CITIES } from "@/lib/cities";
 import { AIRPORT_FEES } from "@/lib/airportDetails";
 import { SITE } from "@/lib/site";
 import { DE_SLUGS } from "@/lib/de/airportsDe";
+import { ES_SLUGS } from "@/lib/es/airportsEs";
+import { airportLanguages, hasTranslation, PRIVACY_LANGUAGES } from "@/lib/langs";
 
 // Bump when page content actually changes. A per-request `new Date()` makes
 // every URL look modified on every crawl, so Google learns to ignore lastmod.
 const CONTENT_UPDATED = new Date("2026-10-05");
 const DE_ADDED = new Date("2026-12-27"); // last German content change
+const ES_ADDED = new Date("2026-12-27"); // last Spanish content change
 
-// hreflang pair for an English page and its German version. Google wants every
-// URL in a pair to list all versions, itself included.
-const pair = (en, de) => ({ languages: { en: `${SITE.domain}${en}`, de: `${SITE.domain}${de}`, "x-default": `${SITE.domain}${en}` } });
+// hreflang set with absolute URLs. Every URL in a set lists all versions,
+// itself included, so each language version carries the same set.
+const abs = (languages) => ({
+  languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, `${SITE.domain}${v}`])),
+});
+const airportAlt = (slug) => abs(airportLanguages(slug));
+const privacyAlt = abs(PRIVACY_LANGUAGES);
 
 export default function sitemap() {
   const staticPages = [
@@ -25,7 +32,7 @@ export default function sitemap() {
     { url: `${SITE.domain}/how-it-works`, priority: 0.4 },
     { url: `${SITE.domain}/about`, priority: 0.3 },
     { url: `${SITE.domain}/disclosure`, priority: 0.3 },
-    { url: `${SITE.domain}/privacy`, priority: 0.2, alternates: pair("/privacy", "/de/datenschutz") },
+    { url: `${SITE.domain}/privacy`, priority: 0.2, alternates: privacyAlt },
     { url: `${SITE.domain}/terms`, priority: 0.2 },
     { url: `${SITE.domain}/alternatives`, priority: 0.5 },
     { url: `${SITE.domain}/embed`, priority: 0.5 },
@@ -33,7 +40,7 @@ export default function sitemap() {
   const airportPages = READY_AIRPORTS.map((a) => ({
     url: `${SITE.domain}/car-rental/${a.slug}`,
     priority: 0.8,
-    ...(DE_SLUGS.includes(a.slug) ? { alternates: pair(`/car-rental/${a.slug}`, `/de/mietwagen/${a.slug}`) } : {}),
+    ...(hasTranslation(a.slug) ? { alternates: airportAlt(a.slug) } : {}),
   }));
   // Per-airport fee pages — only the indexable (ready) airports that have real
   // fee data. Non-ready fee pages are built but noindex, so they stay out here.
@@ -53,16 +60,18 @@ export default function sitemap() {
     ...p,
     lastModified: CONTENT_UPDATED,
   }));
-  // German section (/de): hub, privacy and one page per airport in DE_SLUGS.
+  // German section (/de): hub, tips, privacy and one page per airport in DE_SLUGS.
   const german = [
     { url: `${SITE.domain}/de`, priority: 0.7 },
     { url: `${SITE.domain}/de/mietwagen-usa-tipps`, priority: 0.6 },
-    { url: `${SITE.domain}/de/datenschutz`, priority: 0.2, alternates: pair("/privacy", "/de/datenschutz") },
-    ...DE_SLUGS.map((slug) => ({
-      url: `${SITE.domain}/de/mietwagen/${slug}`,
-      priority: 0.7,
-      alternates: pair(`/car-rental/${slug}`, `/de/mietwagen/${slug}`),
-    })),
+    { url: `${SITE.domain}/de/datenschutz`, priority: 0.2, alternates: privacyAlt },
+    ...DE_SLUGS.map((slug) => ({ url: `${SITE.domain}/de/mietwagen/${slug}`, priority: 0.7, alternates: airportAlt(slug) })),
   ].map((p) => ({ ...p, lastModified: DE_ADDED }));
-  return [...english, ...german];
+  // Spanish section (/es): hub, privacy and one page per airport in ES_SLUGS.
+  const spanish = [
+    { url: `${SITE.domain}/es`, priority: 0.7 },
+    { url: `${SITE.domain}/es/privacidad`, priority: 0.2, alternates: privacyAlt },
+    ...ES_SLUGS.map((slug) => ({ url: `${SITE.domain}/es/alquiler-coche/${slug}`, priority: 0.7, alternates: airportAlt(slug) })),
+  ].map((p) => ({ ...p, lastModified: ES_ADDED }));
+  return [...english, ...german, ...spanish];
 }
