@@ -5,7 +5,7 @@ import { READY_AIRPORTS } from "@/lib/airports";
 const CONTACT_EMAIL = "hello@carpriceradar.com";
 
 export const metadata = {
-  title: "About",
+  title: "About: airport car rental fee research",
   description:
     "Why CarPriceRadar exists: compare airport car-rental prices across suppliers, with the pickup detail booking sites leave out.",
   alternates: { canonical: "/about" },
