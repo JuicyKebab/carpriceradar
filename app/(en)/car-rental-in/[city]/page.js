@@ -41,6 +41,8 @@ function slugHash(s) {
   return h;
 }
 
+const TITLE_TEST = new Set(["denver", "edinburgh", "philadelphia", "sacramento", "fort-myers", "honolulu", "san-diego", "san-francisco"]);
+
 export function generateStaticParams() {
   return BUILT_CITIES.map((c) => ({ city: c.slug }));
 }
@@ -60,6 +62,10 @@ export async function generateMetadata({ params }) {
         `${c.city} car rental: ${fee.frag}`,
       ]
     : [];
+  // Title test from 27 Dec 2026 (measure in GSC from ~20 Jan 2027): these
+  // cities rank in the top 10 for "car rental [city]" with 0 clicks. Test the
+  // exact head term plus booking intent against the fee-led titles elsewhere.
+  if (TITLE_TEST.has(slug)) options.unshift(`Car rental ${c.city}: ${fee ? `${fee.iata} fees` : "airport fees"}, pickup & live rates`);
   options.push(`Car rental in ${c.city}: airport fees & pickup guide`, `Car rental in ${c.city}`);
   const title = options.find((t) => t.length <= 60) || options[options.length - 1];
   // Longest option that fits ~155 chars, so Google shows it whole.
