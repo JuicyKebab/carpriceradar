@@ -121,7 +121,7 @@ export default async function AirportFeePage({ params }) {
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Compiled by {SITE.author.name}, {SITE.author.role}, from airport documents, the Tax Foundation&apos;s rental car study and
+              Compiled by <a href="/about#editorial">{SITE.author.name}</a>, from airport documents, the Tax Foundation&apos;s rental car study and
               published fee summaries; each figure names its source. Fees &amp; data last reviewed {SITE.feesReviewed}.
             </p>
           )}

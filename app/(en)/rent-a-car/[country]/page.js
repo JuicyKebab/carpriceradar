@@ -87,7 +87,7 @@ export default async function CountryPage({ params }) {
         mainEntityOfPage: `${SITE.domain}/rent-a-car/${c.slug}`,
         dateModified: c.verified,
         inLanguage: "en",
-        ...(SITE.author.name ? { author: { "@type": "Person", name: SITE.author.name } } : {}),
+        author: { "@type": "Organization", name: SITE.name, url: SITE.domain },
         publisher: { "@type": "Organization", name: SITE.name, url: SITE.domain },
       },
     ],

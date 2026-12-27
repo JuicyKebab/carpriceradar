@@ -158,7 +158,7 @@ export default async function SpanishAirportPage({ params }) {
             Dónde está el coche de alquiler en el {es.name}, qué añade el aeropuerto al precio y qué hay que saber de peajes y devolución.
           </p>
           <p className="faint" style={{ marginTop: 10 }}>
-            {SITE.author.name ? `Elaborado por ${SITE.author.name} a partir de` : "Elaborado a partir de"} documentos de los aeropuertos, un
+            Elaborado por la redacción de CarPriceRadar a partir de documentos de los aeropuertos, un
             estudio de la Tax Foundation y tarifarios publicados. Cada cifra indica su fuente. Tasas revisadas en{" "}
             {monthYearEs(SITE.feesReviewed)}; recogida y horarios, el <time dateTime={DEPTH_CHECKED.iso}>{checked}</time>.{" "}
             <a href={`/car-rental/${slug}`} hrefLang="en" lang="en">This page in English</a>

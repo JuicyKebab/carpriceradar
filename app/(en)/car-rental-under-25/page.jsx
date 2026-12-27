@@ -27,7 +27,7 @@ const jsonLd = {
       headline: "Car rental under 25: young-driver fees explained",
       description:
         "An explainer on young-driver surcharges for car rental, with cited typical ranges, age thresholds and which suppliers waive the fee.",
-      author: { "@type": "Person", name: SITE.author.name },
+      author: { "@id": `${SITE.domain}/#org` },
       publisher: { "@id": `${SITE.domain}/#org` },
       mainEntityOfPage: `${SITE.domain}/car-rental-under-25`,
     },
@@ -59,7 +59,7 @@ export default function CarRentalUnder25() {
           </p>
           {SITE.author.name && (
             <p className="faint" style={{ marginTop: 10 }}>
-              Written by {SITE.author.name}, {SITE.author.role}. The ranges below are typical published figures from
+              Written by <a href="/about#editorial">{SITE.author.name}</a>. The ranges below are typical published figures from
               the sources named beside each one, not fees we measured per supplier or per airport. Last reviewed{" "}
               {SITE.feesReviewed}. Amounts vary by company, location and date, so confirm at checkout.
             </p>
