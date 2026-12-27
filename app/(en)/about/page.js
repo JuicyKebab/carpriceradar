@@ -39,11 +39,11 @@ export default function About() {
       <section className="hero" style={{ paddingBottom: 20 }}>
         <div className="wrap">
           <p className="eyebrow">About</p>
-          <h1>Airport car rental without the tricks</h1>
+          <h1>About CarPriceRadar</h1>
           <p className="lead">
-            {SITE.name} shows what a rental car actually costs at the airport in
-            fees, adds the pickup detail booking sites leave out, and links you to
-            DiscoverCars to compare suppliers and car types. You book on facts, not a countdown timer.
+            We look up what airports and rental companies add to the price of a
+            rental car, and where you actually collect it. When you want live
+            rates for your dates, we send you to DiscoverCars.
           </p>
         </div>
       </section>
@@ -52,73 +52,74 @@ export default function About() {
         <div className="wrap" style={{ maxWidth: 680 }}>
           <h2>Who we are</h2>
           <p className="muted">
-            {SITE.name} is an independent site. No rental company, booking site or
-            airport owns it or pays for its content. Pages are researched and
-            written by {SITE.name} editorial, and every page carries that credit.
-            We cover {READY_AIRPORTS.length} airports and {READY_COUNTRIES.length}{" "}
-            country guides, plus a public{" "}
+            {SITE.name} is an independent site. It isn&apos;t owned by a rental
+            company, a booking site or an airport, and none of them pay for what we
+            write. Our pages are credited to {SITE.name} editorial. Right now that
+            covers {READY_AIRPORTS.length} airports, {READY_COUNTRIES.length}{" "}
+            country guides and the{" "}
             <Link href="/car-rental-fee-index">airport fee index</Link>.
           </p>
 
-          <h2>Why this exists</h2>
+          <h2>Why we started</h2>
           <p className="muted">
-            Airport car rental is one of the few things you book where the price
-            swings wildly between suppliers and a countdown timer rushes you into
-            the first number you see. The total at the counter is often higher than
-            the total at checkout, and where to collect the car is something you
-            find out after landing. We write down the fees that get added, where the
-            desks and cars are, and what bites on the way out: the shuttle ride, the
-            toll you can&apos;t dodge, the return that works differently from the pickup.
+            The price you see when you book a rental car at an airport is often not
+            the price you pay at the desk. Airport fees and facility charges get
+            added on top, and they are rarely explained. Finding out where the
+            rental desks are, or whether you need a shuttle, usually happens after
+            you land. We wanted one place that answers both before you book.
           </p>
 
           <h2 id="editorial">Editorial policy</h2>
-          <h3>Where the facts come from</h3>
+          <h3>Sources</h3>
           <p className="muted">
-            We use primary sources first: the airport operator&apos;s own pages and
-            rates and charges, government and road authorities, and the rental
-            companies&apos; published terms. Where an airport does not publish a fee,
-            we may use a widely cited study such as the Tax Foundation&apos;s rental car
-            research, and we say so next to the figure. Each figure on a fee page
-            names its source, and pickup details link the airport&apos;s own car rental page.
+            We start with the airport itself: its car rental page and its published
+            rates and charges. After that come government and road authorities and
+            the rental companies&apos; own terms. Some airports don&apos;t publish
+            their fees. In that case we may use a widely cited study, such as the
+            Tax Foundation&apos;s research on rental car taxes, and we say so next
+            to the number. Every fee names its source, and every pickup block links
+            to the airport page it came from.
           </p>
-          <h3>A date on every check</h3>
+          <h3>Dates</h3>
           <p className="muted">
-            Pickup details show the date we checked them on the airport&apos;s page.
-            Country guides show the date they were last verified. Fee pages show the
-            month the fee data was last reviewed, and the fee index keeps a public
-            changelog of what moved and when. Fees often change on 1 January or at
-            the start of an airport&apos;s fiscal year, so check the date before you rely on a figure.
+            Pickup blocks show the day we checked them. Country guides show when
+            they were last verified, and fee pages show the month. When a fee
+            changes, it goes into the &quot;What changed&quot; list on the fee index.
+            Many airports change their fees on 1 January or at the start of their
+            financial year, so it&apos;s worth looking at the date before you rely
+            on a number.
           </p>
           <h3>What we leave out</h3>
           <p className="muted">
-            When a figure cannot be confirmed at the source, we leave it out or label
-            it as unconfirmed, rather than repeat a number from a blog. We do not
-            invent prices, reviews or ratings. Worked examples, such as a sample
-            daily rate with the fees added, are shown as examples, not as quotes.
+            If we can&apos;t confirm a figure at the source, we leave it out or mark
+            it as unconfirmed. We don&apos;t copy numbers from blogs, and we
+            don&apos;t make up prices, reviews or ratings. Where a page works
+            through an example, like a sample daily rate with the fees added, it is
+            labelled as an example.
           </p>
           <h3>Corrections</h3>
           <p className="muted">
-            Found something wrong or out of date? Email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page
-            and, if you have it, the source. We check it against the source, fix the
-            page and update its date. Fee changes are logged in the{" "}
-            <Link href="/car-rental-fee-index">fee index</Link> changelog.
+            If something is wrong or out of date, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Tell us
+            which page, and send the source if you have one. We check it, fix the
+            page and change its date. Fee corrections also go into the{" "}
+            <Link href="/car-rental-fee-index">fee index</Link>.
           </p>
-          <h3>Independence and money</h3>
+          <h3>How we make money</h3>
           <p className="muted">
-            We earn a commission when you book through a partner link, at no extra
-            cost to you. Partners cannot pay for a better position, a better review
-            or changes to our pages, and the fees and pickup detail are the same
-            whether you book or not. The full detail is on our{" "}
-            <Link href="/disclosure">affiliate disclosure</Link> and{" "}
-            <Link href="/how-it-works">how it works</Link> pages.
+            If you book through one of our partner links, we get a commission. You
+            don&apos;t pay more for it. Partners can&apos;t pay to be placed higher
+            or to change what we write, and the fees and pickup details on a page
+            are the same whether you book or not. More on this in our{" "}
+            <Link href="/disclosure">affiliate disclosure</Link> and on{" "}
+            <Link href="/how-it-works">how it works</Link>.
           </p>
 
           <h2>Contact</h2>
           <p className="muted">
-            Questions, corrections or an airport we should add: email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We read
-            every message.
+            Questions, corrections, or an airport you&apos;d like us to cover?
+            Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We
+            read everything that comes in.
           </p>
         </div>
       </section>
