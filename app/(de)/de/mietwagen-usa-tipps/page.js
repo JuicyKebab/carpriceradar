@@ -47,8 +47,8 @@ const FAQ = [
     a: "Der ADAC empfiehlt ihn. Er gilt nur zusammen mit dem deutschen Führerschein, den Sie also immer mitnehmen müssen.",
   },
   {
-    q: "Kann ich einen Mietwagen in den USA ohne Kreditkarte mieten?",
-    a: "In der Regel nicht. Hertz verlangt eine Karte auf den Namen des Mieters und blockiert bis zu 500 $ zusätzlich zu den erwarteten Kosten. Bei Buchungen über den ADAC wird die Kaution per Kreditkarte auf den Namen des Fahrers hinterlegt; EC-Karte, Bargeld und Prepaid- oder Debitkarten sind dort ausgeschlossen.",
+    q: "Brauche ich für den Mietwagen in den USA eine Kreditkarte?",
+    a: "Planen Sie eine Karte auf den Namen des Hauptfahrers ein. Hertz verlangt eine Karte auf den eigenen Namen des Mieters und kann bis zu 500 $ zusätzlich zu den erwarteten Kosten blockieren. Bei Buchungen über den ADAC wird die Kaution per Kreditkarte auf den Namen des Fahrers hinterlegt; EC-Karte, Bargeld sowie Prepaid- und Debitkarten sind dort ausgeschlossen.",
   },
   {
     q: "Welche Versicherung brauche ich für den Mietwagen in den USA?",
@@ -124,7 +124,7 @@ export default function GermanTips() {
         <div className="wrap" style={{ maxWidth: 760 }}>
           <h2>Kreditkarte und Kaution</h2>
           <p className="muted">
-            Planen Sie eine Kreditkarte auf den Namen des Hauptfahrers ein. Hertz verlangt eine Karte auf den eigenen Namen des Mieters
+            Planen Sie eine Karte auf den Namen des Hauptfahrers ein, am sichersten eine Kreditkarte. Hertz verlangt eine Karte auf den eigenen Namen des Mieters
             und kann bis zu 500 $ zusätzlich zu den erwarteten Mietkosten auf der Karte blockieren.
             <Src href={SRC.hertzCards}>Hertz, Credit and Debit Cards</Src>
           </p>

@@ -87,7 +87,7 @@ function pricierAnswer(fees, slug, iata, week) {
   const est = (part) => (feeSource(slug, part).kind === "estimate" ? "etwa " : "");
   const parts = [];
   if (typeof fees.concessionPct === "number") parts.push(`die Konzessionsgebühr (${est("concession")}${pct(fees.concessionPct)})`);
-  if (typeof fees.cfcPerDay === "number") parts.push(`die Facility Charge (${est("cfc")}${usd(fees.cfcPerDay)} pro Tag)`);
+  if (typeof fees.cfcPerDay === "number") parts.push(`die Facility Charge (${est("cfc")}${usd(fees.cfcPerDay)} pro Tag${fees.cfcCapDays ? `, höchstens ${fees.cfcCapDays} Tage` : ""})`);
   if (typeof fees.cfcPerContract === "number") parts.push(`die Facility Charge (${est("cfc")}${usd(fees.cfcPerContract)} pro Anmietung)`);
   const which = parts.length ? parts.join(" und ") : "eigene Flughafengebühren";
   const weekPart = week

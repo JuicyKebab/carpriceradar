@@ -10,7 +10,7 @@ import { monthYearEs } from "@/lib/es/dates";
 const TITLE = "Alquilar coche en Estados Unidos: tasas de aeropuerto";
 
 export const metadata = {
-  title: { absolute: `${TITLE} | ${SITE.name}` },
+  title: { absolute: TITLE },
   description: `Alquiler de coche en Estados Unidos: tarifa de concesión y Facility Charge en ${ES_SLUGS.length} aeropuertos, con fuente, coste por semana y cómo llegar al coche.`,
   alternates: { canonical: "/es" },
   openGraph: { locale: "es_ES" },
