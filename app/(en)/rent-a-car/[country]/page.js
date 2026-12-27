@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AltPartners from "@/app/components/AltPartners";
+import ExcessCover from "@/app/components/ExcessCover";
 import { notFound } from "next/navigation";
 import { BUILT_COUNTRIES, getCountry } from "@/lib/countries";
 import { getAirport } from "@/lib/airports";
@@ -131,6 +132,7 @@ export default async function CountryPage({ params }) {
       <InfoSection title={`What you need to rent a car in ${c.name}`} rows={c.requirements} />
       <InfoSection title={`How much does it cost to rent a car in ${c.name}?`} rows={c.costs} note={c.costsNote} />
       <InfoSection title={`Car rental insurance in ${c.name}: what each cover does`} rows={c.insurance} note={c.insuranceTip} />
+      {c.slug !== "hawaii" && <ExcessCover go={`c=${c.slug}`} place={c.name} />}
       <InfoSection title={`Which car to rent in ${c.name}`} rows={c.roads} />
       <InfoSection title={`Driving rules and tolls in ${c.name}`} rows={c.rules} />
       <InfoSection title="Picking up your car" rows={c.pickup} />
