@@ -32,7 +32,7 @@ export async function GET(req, { params }) {
   const target = partner === "dc" || tpLink(partner, "x") ? resolveTarget(sp, partner) : null;
   if (!target) return NextResponse.redirect(new URL("/", req.url), 302);
 
-  const placement = ["bottom", "mid", "fees", "cover", "de-top", "de-fees", "de-bottom", "es-top", "es-bottom"].includes(sp.get("p")) ? sp.get("p") : "top";
+  const placement = ["bottom", "mid", "fees", "cover", "sticky", "de-top", "de-fees", "de-bottom", "es-top", "es-bottom"].includes(sp.get("p")) ? sp.get("p") : "top";
   const h = req.headers;
   const ua = h.get("user-agent") || "";
   const sfs = h.get("sec-fetch-site");

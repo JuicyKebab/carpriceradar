@@ -169,3 +169,18 @@ dl.info-list dt, dl.info-list dd { margin: 0; }
   .fi-table-wrap { display: none; }
   .fi-cards { display: block; }
 }
+
+/* Sticky booking bar (StickyCta) */
+.cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; transform: translateY(110%); transition: transform 0.25s ease-out; background: color-mix(in oklab, var(--color-paper) 96%, transparent); border-top: 1px solid var(--color-rule); box-shadow: 0 -6px 20px rgb(0 0 0 / 0.06); }
+.cta-bar.is-on { transform: translateY(0); }
+.cta-bar-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cta-bar-text { margin: 0; font-weight: 600; }
+.cta-bar-btn { min-height: 44px; white-space: nowrap; }
+html.has-cta-bar .cpr-cc-revisit { bottom: 76px; }
+@media (max-width: 640px) {
+  .cta-bar-in { padding: 8px 12px; gap: 10px; }
+  .cta-bar-text { font-size: 14px; line-height: 1.3; }
+  .cta-bar-btn { padding: 0 14px; font-size: 15px; }
+  html.has-cta-bar .cpr-cc-revisit { bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .cta-bar { transition: none; } }
