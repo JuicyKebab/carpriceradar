@@ -78,6 +78,17 @@ export default async function CountryPage({ params }) {
           { "@type": "ListItem", position: 3, name: `${c.name} guide`, item: `${SITE.domain}/rent-a-car/${c.slug}` },
         ],
       },
+      {
+        "@type": "Article",
+        headline: c.metaTitle,
+        description: c.metaDescription,
+        url: `${SITE.domain}/rent-a-car/${c.slug}`,
+        mainEntityOfPage: `${SITE.domain}/rent-a-car/${c.slug}`,
+        dateModified: c.verified,
+        inLanguage: "en",
+        ...(SITE.author.name ? { author: { "@type": "Person", name: SITE.author.name } } : {}),
+        publisher: { "@type": "Organization", name: SITE.name, url: SITE.domain },
+      },
     ],
   };
 
