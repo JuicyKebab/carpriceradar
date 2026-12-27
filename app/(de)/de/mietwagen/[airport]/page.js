@@ -8,7 +8,7 @@ import { AIRPORT_DRIVES } from "@/lib/airportDrives";
 import { SITE } from "@/lib/site";
 import { feeSource } from "@/lib/feeSources";
 import { DE_SLUGS, AIRPORTS_DE, PLACE_DE, MONTH_DE } from "@/lib/de/airportsDe";
-import { buildFeeTableDe, feeShortDe, weekFeeDe, usd, perDayFeeBite, feeAnswerDe } from "@/lib/de/fees";
+import { buildFeeTableDe, feeShortDe, weekFeeDe, usd, pct, perDayFeeBite, feeAnswerDe } from "@/lib/de/fees";
 import { dateDe, monthYearDe } from "@/lib/de/dates";
 import BookCardDe from "@/app/components/BookCardDe";
 
@@ -43,8 +43,13 @@ function description(a, de) {
   const f = feeShortDe(AIRPORT_FEES[a.slug]);
   const p = RENTAL_PICKUP[a.slug]?.address;
   const opts = [];
+  // German searchers use both "Mietwagen" and "Autovermietung"; the first option
+  // that fits carries both.
+  if (p && f && !f.partial) opts.push(`Autovermietung am Flughafen ${de.city}: Abholung ${p}, Gebühren ${f.text}. Mit Maut, Öffnungszeiten und Preisvergleich.`);
+  if (f && !f.partial) opts.push(`Autovermietung am Flughafen ${de.city} (${a.iata}): Gebühren ${f.text}, Weg zum Mietwagen, Maut und Rückgabe.`);
   if (p && f && !f.partial) opts.push(`Mietwagen am Flughafen ${de.city}: Abholung ${p}, Gebühren ${f.text}. Mit Maut, Öffnungszeiten und Preisvergleich.`);
   if (f && !f.partial) opts.push(`Mietwagen am Flughafen ${de.city} (${a.iata}): Gebühren ${f.text}, so kommen Sie zum Mietwagenzentrum, dazu Maut und Rückgabe.`);
+  opts.push(`Autovermietung am Flughafen ${de.city} (${a.iata}): wo Sie den Mietwagen abholen, welche Gebühren anfallen und was bei der Maut gilt.`);
   opts.push(`Mietwagen am Flughafen ${de.city} (${a.iata}): wo Sie das Auto abholen, welche Flughafengebühren anfallen und worauf Sie bei der Maut achten.`);
   return opts.find((d) => d.length <= 155) || opts[opts.length - 1];
 }
@@ -73,6 +78,24 @@ function driveTimeDe(mins) {
 }
 
 const kmDe = (km) => `${km.toLocaleString("de-DE")} km`;
+
+// "Sind Mietwagen am Flughafen teurer?" is the question Google shows for every
+// German airport rental search. Answered from the fee data only: no claims
+// about base prices, which we do not track.
+function pricierAnswer(fees, slug, iata, week) {
+  const est = (part) => (feeSource(slug, part).kind === "estimate" ? "etwa " : "");
+  const parts = [];
+  if (typeof fees.concessionPct === "number") parts.push(`die Konzessionsgebühr (${est("concession")}${pct(fees.concessionPct)})`);
+  if (typeof fees.cfcPerDay === "number") parts.push(`die Facility Charge (${est("cfc")}${usd(fees.cfcPerDay)} pro Tag)`);
+  if (typeof fees.cfcPerContract === "number") parts.push(`die Facility Charge (${est("cfc")}${usd(fees.cfcPerContract)} pro Anmietung)`);
+  const which = parts.length ? parts.join(" und ") : "eigene Flughafengebühren";
+  const weekPart = week
+    ? ` Bei 50 $ pro Tag sind das für eine Woche ${week.floor ? "mindestens " : ""}${usd(week.amount)}.`
+    : "";
+  const verb = parts.length > 1 ? "kommen" : "kommt";
+  const noConc = typeof fees.concessionPct !== "number" ? " Dazu kommt eine Konzessionsgebühr, für die wir keinen bestätigten Satz haben." : "";
+  return `Bei gleichem Grundpreis ja: Am ${iata} ${verb} ${which} hinzu, die eine Station in der Stadt nicht berechnet.${weekPart}${noConc} Ob die Stadt am Ende günstiger ist, hängt vom Grundpreis dort ab und davon, was der Weg zur Station kostet.`;
+}
 
 export default async function GermanAirportPage({ params }) {
   const { airport: slug } = await params;
@@ -115,6 +138,7 @@ export default async function GermanAirportPage({ params }) {
         ? `Abholort: ${pickupLine}. ${de.center.split(". ")[0].replace(/\.$/, "")}.`
         : de.center.split(". ").slice(0, 2).join(". ").replace(/\.?$/, "."),
     },
+    feeAnswer && { q: `Sind Mietwagen am Flughafen ${de.city} teurer als in der Stadt?`, a: pricierAnswer(fees, slug, a.iata, week) },
     feeAnswer && { q: `Welche Flughafengebühren fallen am ${a.iata} an?`, a: feeAnswer },
     weekText && { q: `Was kosten die Flughafengebühren am ${a.iata} bei einer Woche Miete?`, a: weekText },
     {
@@ -243,7 +267,7 @@ export default async function GermanAirportPage({ params }) {
           {de.hours.length > 0 && (
             <>
               <div className="section-head" style={{ marginTop: 28 }}>
-                <h2>Öffnungszeiten der Schalter am {a.iata}</h2>
+                <h2>Autovermietungen am {a.iata}: Öffnungszeiten</h2>
               </div>
               <div className="card" style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
@@ -377,6 +401,13 @@ export default async function GermanAirportPage({ params }) {
                   Folgen Sie auf der Zufahrt den Schildern „Rental Car Return“. Die meisten Anbieter nehmen das Auto dort zurück, wo Sie
                   es abgeholt haben, und zum Terminal geht es auf demselben Weg zurück. Tanken, Übergabe und der Weg zum Terminal
                   brauchen zusammen mehr Zeit, als man denkt.
+                </dd>
+              </div>
+              <div className="info-row">
+                <dt className="k">Führerschein, Kreditkarte, Versicherung</dt>
+                <dd className="v">
+                  Was Sie für die Anmietung in den USA brauchen, steht in unseren{" "}
+                  <Link href="/de/mietwagen-usa-tipps">Tipps zum Mietwagen in den USA</Link>.
                 </dd>
               </div>
             </dl>
