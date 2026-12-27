@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: "Welche Versicherung brauche ich für den Mietwagen in den USA?",
-    a: "Wichtig sind zwei Dinge: ein Schutz für Schäden am Mietwagen (LDW oder CDW) und eine ausreichend hohe Haftpflicht. Die gesetzliche Mindesthaftpflicht ist in den USA niedrig, in Kalifornien zum Beispiel 30.000 $ für Personenschäden einer Person. Deshalb gehört eine Zusatz-Haftpflicht dazu.",
+    a: "Wichtig sind zwei Dinge: ein Schutz für Schäden am Mietwagen (LDW oder CDW) und eine ausreichend hohe Haftpflicht. Die gesetzliche Mindesthaftpflicht kann in den USA niedrig sein, in Kalifornien zum Beispiel 30.000 $ für Personenschäden einer Person. Prüfen Sie deshalb, ob eine Zusatz-Haftpflicht mit höherer Deckung enthalten ist.",
   },
   {
     q: "Wie viel kosten die Flughafengebühren beim Mietwagen?",
@@ -141,21 +141,20 @@ export default function GermanTips() {
           <h2>Versicherung: Schäden am Auto und Haftpflicht</h2>
           <h3 style={{ marginTop: 16 }}>Schäden am Mietwagen (LDW oder CDW)</h3>
           <p className="muted">
-            Die Loss Damage Waiver (LDW), oft auch Collision Damage Waiver (CDW) genannt, ist streng genommen keine Versicherung: Der
-            Vermieter verzichtet darauf, Sie für Schäden am Auto haftbar zu machen. So beschreibt es Hertz.
+            Die Loss Damage Waiver (LDW) ist streng genommen keine Versicherung: Der Vermieter verzichtet darauf, Sie für Schäden am Auto
+            haftbar zu machen. So beschreibt es Hertz. Bei anderen Vermietern kann ein ähnlicher Schutz Collision Damage Waiver (CDW) heißen; was er abdeckt, steht in den Bedingungen.
             <Src href={SRC.hertzProtect}>Hertz, Optional Protection Plans</Src>
           </p>
           <h3 style={{ marginTop: 16 }}>Haftpflicht</h3>
           <p className="muted">
-            Die gesetzliche Mindesthaftpflicht ist in den USA niedrig. In Kalifornien sind es 30.000 $ für Personenschäden einer Person,
+            Die gesetzliche Mindesthaftpflicht kann in den USA niedrig sein. In Kalifornien sind es 30.000 $ für Personenschäden einer Person,
             60.000 $ für mehrere Personen und 15.000 $ für Sachschäden.
             <Src href={SRC.caDmv}>California DMV, Insurance Requirements</Src>
           </p>
           <p className="muted">
-            Der ADAC nennt für seine Mietwagen eine Mindestdeckung von 1 Mio. Euro, ausdrücklich mit Ausnahme der USA und Kanadas, und
-            nimmt dort eine Zusatzversicherung zur Erhöhung der Haftpflicht in seine Pakete auf. Achten Sie bei jedem Angebot darauf, dass
-            eine solche Zusatz-Haftpflicht (bei US-Vermietern oft SLI oder LIS genannt) enthalten ist.
-            <Src href={SRC.adacFaq}>ADAC Autovermietung, häufige Fragen</Src>
+            Achten Sie deshalb bei jedem Angebot darauf, ob eine Zusatz-Haftpflicht mit höherer Deckungssumme enthalten ist; bei Hertz
+            heißt sie Liability Insurance Supplement (LIS). Steht dazu nichts im Angebot, fragen Sie vor der Buchung nach.
+            <Src href={SRC.hertzProtect}>Hertz, Optional Protection Plans</Src>
           </p>
         </div>
       </section>
@@ -178,9 +177,10 @@ export default function GermanTips() {
           <h2>Maut mit dem Mietwagen</h2>
           <p className="muted">
             Viele Mautstraßen sind bargeldlos und rechnen per Transponder oder Kennzeichen ab. Die Mautprogramme der Vermieter kosten
-            meist eine Gebühr zusätzlich zur Maut. Ein Beispiel laut AAA: Avis e-Toll berechnet 6,95 $ für jeden Tag, an dem Maut
-            anfällt, und die Maut selbst zum höchsten Tarif; die Unlimited-Variante kostet eine Tagesgebühr, auch an Tagen ohne Maut.
-            <Src href={SRC.aaaTolls}>AAA, Tolls in a rental car</Src>
+            meist eine Gebühr zusätzlich zur Maut. Laut AAA (März 2026) berechnet Avis rund 6,95 $ für jeden Tag, an dem Maut anfällt,
+            höchstens rund 34,95 $ pro Miete. Pauschalprogramme kosten dagegen meist eine feste Gebühr für jeden Miettag, auch ohne Maut.
+            Die aktuellen Bedingungen stehen beim Vermieter.
+            <Src href={SRC.aaaTolls}>AAA, How to Avoid Hidden Toll Fees When Renting a Car</Src>
           </p>
           <p className="muted">
             Welche Mautstraßen es rund um einen Flughafen gibt und wie dort abgerechnet wird, steht auf der jeweiligen Flughafenseite,
