@@ -65,6 +65,7 @@ function Footer() {
           <a href="https://github.com/JuicyKebab/carpriceradar-mcp" target="_blank" rel="noopener">GitHub</a>
           <Link href="/mcp-server">MCP server</Link>
           <a href="/de" hrefLang="de" lang="de">Mietwagen USA (Deutsch)</a>
+          <a href="/es" hrefLang="es" lang="es">Alquiler de coche en EE. UU. (español)</a>
         </nav>
         <p className="ds-foot-legal">© {"2026"} {SITE.name}</p>
       </div>

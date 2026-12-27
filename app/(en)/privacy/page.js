@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { PRIVACY_LANGUAGES } from "@/lib/langs";
 
 export const metadata = {
   title: "Privacy policy",
@@ -7,7 +8,7 @@ export const metadata = {
     "What CarPriceRadar does and does not collect. No accounts, no selling your data, minimal tracking.",
   alternates: {
     canonical: "/privacy",
-    languages: { en: "/privacy", de: "/de/datenschutz", "x-default": "/privacy" },
+    languages: PRIVACY_LANGUAGES,
   },
 };
 

@@ -11,6 +11,7 @@ import { DE_SLUGS, AIRPORTS_DE, PLACE_DE, MONTH_DE } from "@/lib/de/airportsDe";
 import { buildFeeTableDe, feeShortDe, weekFeeDe, usd, pct, perDayFeeBite, feeAnswerDe } from "@/lib/de/fees";
 import { dateDe, monthYearDe } from "@/lib/de/dates";
 import BookCardDe from "@/app/components/BookCardDe";
+import { airportLanguages } from "@/lib/langs";
 
 // No dynamicParams = false: without an incremental cache, OpenNext on Workers
 // throws NoFallbackError for it. Unknown slugs hit notFound() below instead.
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }) {
     description: description(a, de),
     alternates: {
       canonical: `/de/mietwagen/${slug}`,
-      languages: { en: `/car-rental/${slug}`, de: `/de/mietwagen/${slug}`, "x-default": `/car-rental/${slug}` },
+      languages: airportLanguages(slug),
     },
     openGraph: { title: `${t} | ${SITE.name}`, type: "article", locale: "de_DE" },
   };

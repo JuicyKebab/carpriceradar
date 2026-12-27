@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SITE } from "@/lib/site";
+import { DE_SLUGS } from "@/lib/de/airportsDe";
 
 export const alt = `${SITE.name}: Mietwagen in den USA, Flughafengebühren und Abholung`;
 export const size = { width: 1200, height: 630 };
@@ -32,7 +33,7 @@ export default function Image() {
           Mietwagen USA: Flughafengebühren
         </div>
         <div style={{ fontSize: 30, color: "#26342f", marginTop: 28, display: "flex" }}>
-          Gebühren und Abholung an 12 Flughäfen, vor der Buchung.
+          Gebühren und Abholung an {DE_SLUGS.length} Flughäfen, vor der Buchung.
         </div>
       </div>
     ),

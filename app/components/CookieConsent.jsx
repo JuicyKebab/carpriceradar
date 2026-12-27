@@ -108,9 +108,49 @@ const TR = {
       ],
     },
   },
+  es: {
+    consentModal: {
+      title: "Usamos cookies",
+      description:
+        "CarPriceRadar usa cookies técnicas necesarias. Con su consentimiento también usamos cookies de análisis para mejorar el sitio.",
+      acceptAllBtn: "Aceptar todas",
+      acceptNecessaryBtn: "Solo necesarias",
+      showPreferencesBtn: "Configurar",
+      footer: '<a href="/es/privacidad">Política de privacidad</a>',
+    },
+    preferencesModal: {
+      title: "Preferencias de cookies",
+      acceptAllBtn: "Aceptar todas",
+      acceptNecessaryBtn: "Solo necesarias",
+      savePreferencesBtn: "Guardar preferencias",
+      closeIconLabel: "Cerrar",
+      sections: [
+        {
+          title: "Uso de cookies",
+          description:
+            "Las cookies hacen funcionar el sitio y nos ayudan a mejorarlo. Usted decide por categoría.",
+        },
+        {
+          title: "Técnicas necesarias",
+          description: "Imprescindibles para que el sitio funcione. No se pueden desactivar.",
+          linkedCategory: "necessary",
+        },
+        {
+          title: "Análisis",
+          description: "Nos muestra cómo se usa el sitio para poder mejorarlo.",
+          linkedCategory: "analytics",
+        },
+        {
+          title: "Más información",
+          description:
+            '¿Preguntas sobre nuestras cookies? Lea la <a href="/es/privacidad">política de privacidad</a>.',
+        },
+      ],
+    },
+  },
 };
 
-// lang: "en" or "de", passed by the root layout of each language.
+// lang: "en", "de" or "es", passed by the root layout of each language.
 export default function CookieConsent({ lang = "en" }) {
   useEffect(() => {
     CC.run({
@@ -133,7 +173,7 @@ export default function CookieConsent({ lang = "en" }) {
     <button
       type="button"
       className="cpr-cc-revisit"
-      aria-label={lang === "de" ? "Cookie-Einstellungen" : "Cookie preferences"}
+      aria-label={{ de: "Cookie-Einstellungen", es: "Preferencias de cookies" }[lang] || "Cookie preferences"}
       onClick={() => CC.showPreferences()}
     >
       Cookies
